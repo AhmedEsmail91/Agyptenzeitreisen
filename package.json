@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev -p 4500",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start -p 4500",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
