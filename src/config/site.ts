@@ -10,7 +10,7 @@
 
 export const SITE = {
   /** Fallback only. The live value comes from SiteSettings.companyName. */
-  name: 'Twin for Travel',
+  name: 'Aegyptenreisen',
   /** The logo ships as an image asset and is never recreated in CSS. */
   logo: {
     src: '/brand/logo.png',
@@ -23,7 +23,7 @@ export const SITE = {
 } as const;
 
 export const APP_URL =
-  process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') ?? 'http://localhost:4500';
+  process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') ?? 'https://aegyptenreisen.techengineers.dev';
 
 /** Name of the admin session cookie. Referenced by middleware and the auth module. */
 export const SESSION_COOKIE = 'tft_session';
