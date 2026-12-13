@@ -14,7 +14,7 @@ export type TripStatus = (typeof TRIP_STATUSES)[number];
 /** Statuses the admin sets directly; the rest follow from the dates. */
 export const MANUAL_TRIP_STATUSES = ['DRAFT', 'CANCELLED'] as const;
 
-export const CURRENCIES = ['EGP', 'USD', 'EUR', 'SAR', 'AED'] as const;
+export const CURRENCIES = ['EUR', 'USD', 'CHF', 'EGP', 'SAR', 'AED'] as const;
 export type Currency = (typeof CURRENCIES)[number];
 
 export type TripImage = {

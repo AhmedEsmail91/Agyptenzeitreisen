@@ -53,7 +53,7 @@ export default async function EditTripPage({ params }: PageProps) {
             href={`/ar/trips/${trip.slug}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-md border border-sand px-4 py-2.5 text-body-sm font-semibold text-navy transition-colors duration-150 hover:border-gold hover:bg-gold/8"
+            className="inline-flex items-center gap-2 rounded-md border border-sand px-4 py-2.5 text-body-sm font-semibold text-secondary transition-colors duration-150 hover:border-primary-muted hover:bg-primary-muted/8"
           >
             <Icon name="globe" size={17} />
             {t('viewOnSite')}

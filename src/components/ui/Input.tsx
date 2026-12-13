@@ -31,17 +31,17 @@ export function Checkbox({
   return (
     <label
       className={cn(
-        'flex cursor-pointer items-start gap-3 rounded-md border border-sand bg-surface p-3 transition-colors duration-150 hover:border-gold/50',
+        'flex cursor-pointer items-start gap-3 rounded-md border border-sand bg-surface p-3 transition-colors duration-150 hover:border-primary-muted/50',
         className,
       )}
     >
       <input
         type="checkbox"
-        className="mt-0.5 size-4 shrink-0 accent-gold-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-dark"
+        className="mt-0.5 size-4 shrink-0 accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         {...props}
       />
       <span className="min-w-0">
-        <span className="block text-body-sm font-semibold text-navy">{label}</span>
+        <span className="block text-body-sm font-semibold text-secondary">{label}</span>
         {description ? <span className="block text-caption text-ink-soft">{description}</span> : null}
       </span>
     </label>

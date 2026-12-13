@@ -39,6 +39,24 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  /*
+   * Arabic was retired as a public language in the German relaunch. Old Arabic URLs
+   * (bookmarks, search results, shared links) are sent permanently to the German
+   * equivalent rather than to a 404. The German paths are localized, so each route
+   * is mapped explicitly; anything else lands on the German homepage.
+   */
+  async redirects() {
+    return [
+      { source: '/ar', destination: '/de', permanent: true },
+      { source: '/ar/trips', destination: '/de/reisen', permanent: true },
+      { source: '/ar/trips/:slug', destination: '/de/reisen/:slug', permanent: true },
+      { source: '/ar/previous-trips', destination: '/de/vergangene-reisen', permanent: true },
+      { source: '/ar/about', destination: '/de/ueber-uns', permanent: true },
+      { source: '/ar/contact', destination: '/de/kontakt', permanent: true },
+      { source: '/ar/:path*', destination: '/de', permanent: true },
+    ];
+  },
+
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

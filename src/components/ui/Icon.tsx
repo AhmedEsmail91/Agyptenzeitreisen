@@ -34,6 +34,8 @@ export type IconName =
   | 'plus'
   | 'search'
   | 'star'
+  | 'external'
+  | 'clipboard'
   | 'whatsapp'
   | 'facebook'
   | 'instagram'
@@ -133,6 +135,14 @@ const GLYPHS: Record<IconName, Glyph> = {
   trash: { stroke: ['M4 7h16M9.5 7V5h5v2', 'M6.5 7l.8 12.1a1 1 0 0 0 1 .9h7.4a1 1 0 0 0 1-.9L17.5 7', 'M10 11v5M14 11v5'] },
   plus: { stroke: ['M12 5v14M5 12h14'] },
   search: { stroke: ['M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z', 'M16.2 16.2 21 21'] },
+  external: { stroke: ['M14 4h6v6', 'M20 4l-9 9', 'M18 13.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5.5'] },
+  clipboard: {
+    stroke: [
+      'M9 4h6v3H9z',
+      'M15 5.5h2.5a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1H9',
+      'M9 12h6M9 16h4',
+    ],
+  },
   star: { fill: ['M12 3.6l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5 2.7 1-5.6-4.1-3.9 5.6-.8L12 3.6Z'] },
 
   /* --- brand marks ----------------------------------------------------- */
@@ -181,7 +191,7 @@ export function Icon({ name, size = 20, flipRtl = false, className, ...rest }: I
           d={d}
           fill="none"
           stroke="currentColor"
-          strokeWidth={1.6}
+          strokeWidth={1.8}
           strokeLinecap="round"
           strokeLinejoin="round"
         />

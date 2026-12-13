@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils/cn';
 
 /**
  * The offer sheet's card: white surface, hairline sand border, warm low shadow.
- * `gold` adds the inset gold frame used for emphasised rows.
+ * `accent` adds the inset copper frame used for emphasised rows.
  */
 export function Card({
   children,
@@ -14,14 +14,14 @@ export function Card({
 }: {
   children: ReactNode;
   className?: string;
-  tone?: 'default' | 'gold' | 'sunk' | 'navy';
+  tone?: 'default' | 'accent' | 'sunk' | 'secondary';
   as?: 'div' | 'article' | 'section' | 'li';
 }) {
   const tones = {
     default: 'bg-surface border-sand shadow-card',
-    gold: 'bg-surface border-gold/35 shadow-card u-gold-frame',
+    accent: 'bg-surface border-primary-muted/35 shadow-card u-accent-frame',
     sunk: 'bg-surface-sunk border-sand',
-    navy: 'bg-navy border-navy-light text-cream shadow-lifted',
+    secondary: 'bg-secondary border-secondary-light text-cream shadow-lifted',
   } as const;
 
   return (

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Cairo, Manrope, Playfair_Display } from 'next/font/google';
+import { Lora, Source_Sans_3 } from 'next/font/google';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -17,37 +17,30 @@ import { getSiteSettings } from '@/modules/settings/settings.service';
 import { getEnabledSocialLinks } from '@/modules/social/social.service';
 
 /*
- * Three families, each with a job (docs/BRAND_ANALYSIS.md §2.2):
- *   Playfair Display — Latin display, the editorial warmth of a premium travel brand
- *   Manrope         — Latin body and UI, with the tabular numerals prices need
- *   Cairo           — all Arabic; weight, not style, carries the display/body split
+ * Two families, chosen for legibility first (CLAUDE.md §12):
+ *   Source Sans 3 — body and UI. Open shapes, generous x-height, clear numerals,
+ *                   full German character set; comfortable for older readers.
+ *   Lora          — headings. A calm, moderate-contrast serif that gives the brand
+ *                   warmth without the hairline strokes that blur at a distance.
  *
- * Self-hosted by next/font, so there is no third-party request at runtime and no
- * layout shift from a late webfont.
+ * Self-hosted by next/font: no third-party request at runtime, no layout shift.
  */
-const playfair = Playfair_Display({
-  subsets: ['latin'],
+const sourceSans = Source_Sans_3({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['400', '600', '700'],
+  variable: '--font-source-sans',
+  display: 'swap',
+});
+
+const lora = Lora({
+  subsets: ['latin', 'latin-ext'],
   weight: ['500', '600', '700'],
-  variable: '--font-playfair',
-  display: 'swap',
-});
-
-const manrope = Manrope({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-manrope',
-  display: 'swap',
-});
-
-const cairo = Cairo({
-  subsets: ['arabic', 'latin'],
-  weight: ['400', '500', '600', '700', '900'],
-  variable: '--font-cairo',
+  variable: '--font-lora',
   display: 'swap',
 });
 
 export const viewport: Viewport = {
-  themeColor: '#071a2c',
+  themeColor: '#ffffff',
   width: 'device-width',
   initialScale: 1,
 };
@@ -90,10 +83,10 @@ export async function generateMetadata({
       title,
       description,
       url: `/${locale}`,
+      alternateLocale: LOCALES.filter((entry) => entry !== locale).map((entry) => LOCALE_TAG[entry]),
       images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: companyName }],
     },
     twitter: { card: 'summary_large_image', title, description },
-    icons: { icon: SITE.logo.src, apple: SITE.logo.src },
     robots: { index: true, follow: true },
   };
 }
@@ -119,13 +112,13 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     <html
       lang={locale}
       dir={LOCALE_DIRECTION[locale]}
-      className={`${manrope.variable} ${playfair.variable} ${cairo.variable}`}
+      className={`${sourceSans.variable} ${lora.variable}`}
     >
       <body className="flex min-h-dvh flex-col bg-page text-ink antialiased">
         <NextIntlClientProvider>
           <a
             href="#main"
-            className="sr-only rounded-md bg-navy px-4 py-2 text-cream focus:not-sr-only focus:absolute focus:top-3 focus:z-100 focus:inline-block focus:start-3"
+            className="sr-only rounded-md bg-secondary px-5 py-3 text-body font-semibold text-cream focus:not-sr-only focus:absolute focus:top-3 focus:z-100 focus:inline-block focus:start-3"
           >
             {t('skipToContent')}
           </a>

@@ -1,20 +1,29 @@
 import { getTranslations } from 'next-intl/server';
 
+import { LocaleSwitcher } from './LocaleSwitcher';
 import { MobileMenu } from './MobileMenu';
 import { NavLink } from './NavLink';
-import { LocaleSwitcher } from './LocaleSwitcher';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
+import { Icon } from '@/components/ui/Icon';
 import { Logo } from '@/components/ui/Logo';
 import { MAIN_NAV } from '@/config/navigation';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { pickLocale } from '@/lib/utils/localized';
+import { formatPhoneForDisplay } from '@/lib/utils/whatsapp';
 import type { SiteSettings } from '@/modules/settings/settings.types';
 
 /**
- * A Server Component. Only the two genuinely interactive pieces — the mobile drawer
- * and the locale switcher — are client components. CLAUDE.md §33.
+ * A white header with two rows:
+ *
+ * 1. A slim service bar — the phone number, written out and clickable, and the
+ *    language choice. Older visitors often prefer to call, so the number is never
+ *    more than a glance away.
+ * 2. The brand, five plain navigation links and one clear call to action.
+ *
+ * A Server Component; only the drawer, the active-link marker and the language
+ * switcher are client components. CLAUDE.md §14.
  */
 export async function SiteHeader({
   locale,
@@ -23,46 +32,69 @@ export async function SiteHeader({
   locale: Locale;
   settings: SiteSettings;
 }) {
-  const t = await getTranslations({ locale, namespace: 'nav' });
+  const [t, tCommon] = await Promise.all([
+    getTranslations({ locale, namespace: 'nav' }),
+    getTranslations({ locale, namespace: 'common' }),
+  ]);
 
   const companyName = pickLocale(settings.companyName, locale);
   const tagline = pickLocale(settings.tagline, locale);
+  const phone = settings.contactPhone || settings.whatsappNumber;
 
-  const navItems = MAIN_NAV.map((item) => ({ ...item, label: t(item.labelKey) }));
+  const navItems = MAIN_NAV.map((item) => ({ href: item.href, label: t(item.labelKey) }));
 
   return (
-    <header className="sticky top-0 z-50 border-b border-navy-light/60 bg-navy/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-50 border-b-4 border-primary bg-surface shadow-hairline">
+      <div className="hidden border-b border-sand bg-surface-cool md:block">
+        <Container>
+          <div className="flex min-h-11 items-center justify-between gap-4 py-1">
+            {phone ? (
+              <a
+                href={`tel:${phone.replace(/[^\d+]/g, '')}`}
+                className="flex items-center gap-2 text-body-sm font-semibold text-secondary hover:underline"
+              >
+                <Icon name="phone" size={18} className="text-primary-dark" />
+                <span>{tCommon('callUs')}:</span>
+                <span className="u-numeric">{formatPhoneForDisplay(phone)}</span>
+              </a>
+            ) : (
+              <span />
+            )}
+
+            <LocaleSwitcher />
+          </div>
+        </Container>
+      </div>
+
       <Container>
-        <div className="flex h-18 items-center justify-between gap-4">
+        <div className="flex min-h-20 items-center justify-between gap-4 py-2">
           <Link
             href="/"
-            className="flex shrink-0 items-center gap-3 rounded-md py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light"
+            className="flex min-w-0 shrink items-center gap-3 rounded-md py-1"
           >
-            <Logo companyName={companyName} size={44} priority />
-            <span className="hidden min-w-0 flex-col sm:flex">
-              <span className="truncate text-body-sm font-bold text-cream">{companyName}</span>
+            <Logo companyName={companyName} size={48} priority />
+            <span className="flex min-w-0 flex-col">
+              <span className="truncate font-display text-h3 font-semibold leading-tight text-secondary">
+                {companyName}
+              </span>
               {tagline ? (
-                <span className="u-label truncate text-[0.65rem] text-gold-light/80">{tagline}</span>
+                <span className="hidden truncate text-caption text-ink-soft sm:block">{tagline}</span>
               ) : null}
             </span>
           </Link>
 
-          <nav aria-label={t('home')} className="hidden items-center gap-1 lg:flex">
+          <nav aria-label={t('mainLabel')} className="hidden items-center gap-1 xl:flex">
             {navItems.map((item) => (
               <NavLink key={item.href} href={item.href} label={item.label} />
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
-            <div className="hidden md:block">
-              <LocaleSwitcher onDark />
-            </div>
-
-            <Button as={Link} href="/trips" variant="gold" size="sm" className="hidden sm:inline-flex">
+          <div className="flex shrink-0 items-center gap-2">
+            <Button as={Link} href="/enquiry" variant="primary" className="hidden sm:inline-flex">
               {t('bookNow')}
             </Button>
 
-            <MobileMenu items={navItems} companyName={companyName} />
+            <MobileMenu items={navItems} companyName={companyName} phone={phone} />
           </div>
         </div>
       </Container>

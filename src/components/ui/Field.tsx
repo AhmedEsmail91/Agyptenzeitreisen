@@ -18,7 +18,10 @@ export function Field({
   required = false,
   children,
   className,
+  size = 'default',
 }: {
+  /** `large` is the public-site size: bigger label, hint and error text. */
+  size?: 'default' | 'large';
   label: string;
   hint?: string;
   error?: string;
@@ -38,7 +41,10 @@ export function Field({
 
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
-      <label htmlFor={id} className="text-caption font-semibold text-navy">
+      <label
+        htmlFor={id}
+        className={size === 'large' ? 'text-body font-semibold text-ink' : 'text-caption font-semibold text-secondary'}
+      >
         {label}
         {required ? (
           <span className="text-danger ms-1" aria-hidden>
@@ -55,13 +61,16 @@ export function Field({
       })}
 
       {hint && !error ? (
-        <p id={hintId} className="text-caption text-ink-soft">
+        <p id={hintId} className={size === 'large' ? 'text-body-sm text-ink-soft' : 'text-caption text-ink-soft'}>
           {hint}
         </p>
       ) : null}
 
       {error ? (
-        <p id={errorId} className="text-caption font-medium text-danger">
+        <p
+          id={errorId}
+          className={cn('flex items-start gap-1.5 font-semibold text-danger', size === 'large' ? 'text-body-sm' : 'text-caption')}
+        >
           {error}
         </p>
       ) : null}
@@ -71,7 +80,10 @@ export function Field({
 
 export const CONTROL_CLASS =
   'w-full rounded-md border border-sand bg-surface px-3 py-2.5 text-body-sm text-ink ' +
-  'shadow-inset-sunk transition-colors duration-150 placeholder:text-sand-muted ' +
-  'focus:border-gold focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-1 ' +
-  'focus-visible:outline-gold-dark disabled:cursor-not-allowed disabled:bg-surface-sunk ' +
+  'shadow-inset-sunk transition-colors duration-150 placeholder:text-ink-soft/70 ' +
+  'focus:border-primary-muted focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-1 ' +
+  'focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-surface-sunk ' +
   'aria-[invalid=true]:border-danger';
+
+/** Public-site controls: 56px tall, 18px text, a 2px border that is easy to see. */
+export const CONTROL_LARGE_CLASS = 'min-h-14 border-2 px-4 py-3 text-body';

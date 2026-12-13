@@ -2,7 +2,7 @@
 
 import { useParams, useSearchParams } from 'next/navigation';
 import { useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 import { Icon } from '@/components/ui/Icon';
 import { usePathname, useRouter } from '@/i18n/navigation';
@@ -10,37 +10,32 @@ import { LOCALES, LOCALE_LABEL, type Locale } from '@/i18n/routing';
 import { cn } from '@/lib/utils/cn';
 
 /**
- * Switches locale while staying on the same page.
+ * Switches language while staying on the same page.
  *
- * `usePathname` from the i18n navigation helpers returns the path *without* the
- * locale prefix, so the same route is re-resolved under the new locale rather than
- * sending the visitor back to the homepage.
+ * `usePathname` returns the internal route key (`/trips/[slug]`), and the current
+ * dynamic params come from `useParams`, so the same page is re-resolved under the
+ * other language's URL (`/de/reisen/x` ⇄ `/en/trips/x`). The query string is carried
+ * across so an active trip filter survives the switch.
+ *
+ * Both languages are written out in full — "Deutsch" / "English" — rather than as
+ * flags or two-letter codes, which are easy to misread.
  */
-export function LocaleSwitcher({ onDark = false }: { onDark?: boolean }) {
+export function LocaleSwitcher({ className }: { className?: string }) {
   const t = useTranslations('common');
+  const current = useLocale() as Locale;
   const pathname = usePathname();
   const params = useParams();
   const searchParams = useSearchParams();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
-  const current = (params.locale as Locale) ?? 'ar';
-
   return (
     <div
       role="group"
       aria-label={t('switchLanguage')}
-      className={cn(
-        'inline-flex items-center gap-0.5 rounded-md border p-0.5',
-        onDark ? 'border-cream/25' : 'border-sand',
-        isPending && 'opacity-60',
-      )}
+      className={cn('inline-flex items-center gap-1', isPending && 'opacity-60', className)}
     >
-      <Icon
-        name="globe"
-        size={15}
-        className={cn('mx-1.5', onDark ? 'text-cream/60' : 'text-ink-soft')}
-      />
+      <Icon name="globe" size={18} className="me-1 text-ink-soft" />
 
       {LOCALES.map((locale) => {
         const active = locale === current;
@@ -54,25 +49,20 @@ export function LocaleSwitcher({ onDark = false }: { onDark?: boolean }) {
             disabled={active || isPending}
             onClick={() => {
               startTransition(() => {
-                /*
-                 * `usePathname` returns the path without the locale prefix and with
-                 * dynamic segments already resolved, so the visitor lands on the same
-                 * page. The query string is carried across so an active trip filter
-                 * survives the switch.
-                 */
-                const query = searchParams.toString();
-                router.replace(query ? `${pathname}?${query}` : pathname, { locale });
+                const query = Object.fromEntries(searchParams.entries());
+                router.replace(
+                  // The route key plus its live params: typed loosely because the
+                  // key is only known at runtime. next-intl resolves it per locale.
+                  { pathname, params, query } as unknown as Parameters<typeof router.replace>[0],
+                  { locale },
+                );
               });
             }}
             className={cn(
-              'rounded-sm px-2.5 py-1 text-caption font-semibold transition-colors duration-150',
+              'min-h-10 rounded-md px-3 text-body-sm font-semibold transition-colors duration-150',
               active
-                ? onDark
-                  ? 'bg-cream/15 text-cream'
-                  : 'bg-navy text-cream'
-                : onDark
-                  ? 'text-cream/70 hover:text-cream'
-                  : 'text-ink-soft hover:text-navy',
+                ? 'bg-secondary text-cream disabled:opacity-100'
+                : 'text-secondary underline decoration-sand-muted underline-offset-4 hover:bg-surface-sunk hover:decoration-secondary',
             )}
           >
             {LOCALE_LABEL[locale]}

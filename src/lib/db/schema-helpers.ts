@@ -22,11 +22,11 @@ export function localizedField(options: { required?: boolean; maxLength?: number
 
   return {
     type: new Schema<Localized>(
-      { ar: stringField, en: stringField },
+      { de: stringField, en: stringField },
       { _id: false, versionKey: false },
     ),
     required,
-    default: (): Localized => ({ ar: '', en: '' }),
+    default: (): Localized => ({ de: '', en: '' }),
   };
 }
 
@@ -40,10 +40,10 @@ export function localizedListField(options: { maxItemLength?: number } = {}) {
 
   return {
     type: new Schema<LocalizedList>(
-      { ar: listField, en: listField },
+      { de: listField, en: listField },
       { _id: false, versionKey: false },
     ),
-    default: (): LocalizedList => ({ ar: [], en: [] }),
+    default: (): LocalizedList => ({ de: [], en: [] }),
   };
 }
 

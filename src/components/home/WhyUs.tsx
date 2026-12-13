@@ -7,14 +7,14 @@ import { VALUE_PILLARS } from '@/config/navigation';
 import type { Locale } from '@/i18n/routing';
 
 /**
- * The reference's feature chips, reworked for the web: a gold medallion holding the
- * pictogram, then the claim and its explanation.
+ * Four plain promises, each with a pictogram in a warm medallion, a short title
+ * and one sentence of explanation.
  */
 export async function WhyUs({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: 'home.why' });
 
   return (
-    <section className="border-y border-sand bg-surface-sunk py-18">
+    <section className="border-t border-sand bg-surface py-16 sm:py-20">
       <Container>
         <SectionHeading eyebrow={t('eyebrow')} title={t('title')} subtitle={t('subtitle')} />
 
@@ -22,14 +22,14 @@ export async function WhyUs({ locale }: { locale: Locale }) {
           {VALUE_PILLARS.map((pillar) => (
             <li
               key={pillar.key}
-              className="rounded-lg border border-sand bg-surface p-6 shadow-hairline"
+              className="rounded-lg border border-sand bg-surface-sunk p-6"
             >
-              <span className="mb-4 flex size-12 items-center justify-center rounded-full border border-gold/45 bg-gold/10 text-gold-dark">
-                <Icon name={pillar.icon} size={22} />
+              <span className="mb-4 flex size-14 items-center justify-center rounded-full bg-surface-warm text-primary-dark">
+                <Icon name={pillar.icon} size={28} />
               </span>
 
-              <h3 className="text-h3 text-navy">{t(`items.${pillar.key}.title`)}</h3>
-              <p className="mt-2 text-body-sm text-ink-soft">{t(`items.${pillar.key}.body`)}</p>
+              <h3 className="text-h3 font-display">{t(`items.${pillar.key}.title`)}</h3>
+              <p className="mt-2 text-body text-ink-soft">{t(`items.${pillar.key}.body`)}</p>
             </li>
           ))}
         </ul>

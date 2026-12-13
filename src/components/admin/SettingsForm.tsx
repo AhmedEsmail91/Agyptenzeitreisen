@@ -233,7 +233,7 @@ function Section({
 }) {
   return (
     <section className="rounded-lg border border-sand bg-surface p-5 shadow-hairline sm:p-6">
-      <h2 className="text-h3 font-bold text-navy">{title}</h2>
+      <h2 className="text-h3 font-bold text-secondary">{title}</h2>
       {description ? <p className="mt-1 text-caption text-ink-soft">{description}</p> : null}
       <div className="mt-5 flex flex-col gap-5">{children}</div>
     </section>

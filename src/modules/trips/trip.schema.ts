@@ -41,34 +41,34 @@ function optionalise<S extends Shape>(shape: S): { [K in keyof S]: Optionalised<
 
 function localized(max: number, options: { requireOne?: boolean; label?: string } = {}) {
   const base = z.object({
-    ar: z.string().trim().max(max, `Arabic text must be ${max} characters or fewer`).default(''),
+    de: z.string().trim().max(max, `German text must be ${max} characters or fewer`).default(''),
     en: z.string().trim().max(max, `English text must be ${max} characters or fewer`).default(''),
   });
 
   if (options.requireOne) {
     return base.refine(
-      (value) => value.ar.length > 0 || value.en.length > 0,
+      (value) => value.de.length > 0 || value.en.length > 0,
       `${options.label ?? 'This field'} is required in at least one language`,
     );
   }
 
-  return base.default({ ar: '', en: '' });
+  return base.default({ de: '', en: '' });
 }
 
 function localizedList(maxItemLength = 300, maxItems = 40) {
   return z
     .object({
-      ar: z.array(z.string().trim().min(1).max(maxItemLength)).max(maxItems).default([]),
+      de: z.array(z.string().trim().min(1).max(maxItemLength)).max(maxItems).default([]),
       en: z.array(z.string().trim().min(1).max(maxItemLength)).max(maxItems).default([]),
     })
-    .default({ ar: [], en: [] });
+    .default({ de: [], en: [] });
 }
 
 export const tripImageSchema = z.object({
   url: z.string().min(1, 'Image URL is required'),
   storageKey: z.string().min(1, 'Image storage key is required'),
   alt: z.object({
-    ar: z.string().trim().max(200).default(''),
+    de: z.string().trim().max(200).default(''),
     en: z.string().trim().max(200).default(''),
   }),
   width: z.number().int().positive(),
@@ -111,7 +111,7 @@ const tripFields = {
     .number({ error: 'Enter a price' })
     .min(0, 'The price cannot be negative')
     .max(10_000_000, 'That price looks incorrect'),
-  currency: z.enum(CURRENCIES).default('EGP'),
+  currency: z.enum(CURRENCIES).default('EUR'),
   capacity: z.coerce
     .number({ error: 'Enter a capacity' })
     .int('Capacity must be a whole number')

@@ -49,11 +49,11 @@ export function Modal({
       }}
       aria-labelledby="modal-title"
       aria-describedby={description ? 'modal-description' : undefined}
-      className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-lg border border-sand bg-surface p-0 text-ink shadow-lifted backdrop:bg-navy-dark/60"
+      className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-lg border border-sand bg-surface p-0 text-ink shadow-lifted backdrop:bg-secondary-dark/60"
     >
       <div className="flex items-start justify-between gap-4 border-b border-sand px-5 py-4">
         <div className="min-w-0">
-          <h2 id="modal-title" className="text-h3 font-display text-navy">
+          <h2 id="modal-title" className="text-h3 font-display text-secondary">
             {title}
           </h2>
           {description ? (
@@ -67,7 +67,7 @@ export function Modal({
           type="button"
           onClick={onClose}
           aria-label={closeLabel}
-          className="-me-1 rounded-md p-1.5 text-ink-soft transition-colors duration-150 hover:bg-surface-sunk hover:text-navy"
+          className="-me-1 rounded-md p-1.5 text-ink-soft transition-colors duration-150 hover:bg-surface-sunk hover:text-secondary"
         >
           <Icon name="close" size={18} />
         </button>

@@ -24,15 +24,15 @@ export default async function AdminLoginPage({
   const t = await getTranslations({ locale, namespace: 'admin.login' });
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-navy px-5 py-12">
+    <main className="flex min-h-dvh items-center justify-center bg-secondary px-5 py-12">
       <div className="w-full max-w-md">
         <div className="mb-8 flex flex-col items-center text-center">
           <Logo companyName={SITE.name} size={72} priority />
           <h1 className="mt-5 text-h2 font-bold text-cream">{SITE.name}</h1>
-          <p className="u-label mt-2 text-gold-light">{t('dashboardLabel')}</p>
+          <p className="u-label mt-2 text-primary-light">{t('dashboardLabel')}</p>
         </div>
 
-        <div className="rounded-lg border border-gold/25 bg-surface p-6 shadow-lifted sm:p-8">
+        <div className="rounded-lg border border-primary-muted/25 bg-surface p-6 shadow-lifted sm:p-8">
           <LoginForm nextPath={next} />
         </div>
 

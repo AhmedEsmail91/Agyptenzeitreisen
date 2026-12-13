@@ -28,7 +28,7 @@ import type { TripStatus, TripWithDerived } from '@/modules/trips/trip.types';
 
 const STATUS_TONE: Record<TripStatus, BadgeTone> = {
   DRAFT: 'sand',
-  UPCOMING: 'gold',
+  UPCOMING: 'primary',
   ONGOING: 'success',
   COMPLETED: 'sand',
   CANCELLED: 'danger',
@@ -182,7 +182,7 @@ export function TripTable({ initialTrips }: { initialTrips: TripWithDerived[] })
           body={trips.length === 0 ? t('empty.noTripsBody') : t('empty.noMatchBody')}
           action={
             trips.length === 0 ? (
-              <Button as={Link} href="/admin/trips/create" variant="primary">
+              <Button as={Link} href="/admin/trips/create" variant="secondary">
                 {t('empty.createTrip')}
               </Button>
             ) : (
@@ -259,7 +259,7 @@ export function TripTable({ initialTrips }: { initialTrips: TripWithDerived[] })
                     <td className="px-4 py-3">
                       <Link
                         href={`/admin/trips/${trip.id}/edit`}
-                        className="font-semibold text-navy hover:text-gold-dark hover:underline"
+                        className="font-semibold text-secondary hover:text-primary-dark hover:underline"
                       >
                         {trip.title.en || trip.title.ar}
                       </Link>
@@ -276,7 +276,7 @@ export function TripTable({ initialTrips }: { initialTrips: TripWithDerived[] })
                       {trip.startDate.slice(0, 10)}
                     </td>
 
-                    <td className="u-numeric px-4 py-3 font-semibold text-navy">
+                    <td className="u-numeric px-4 py-3 font-semibold text-secondary">
                       {trip.price.toLocaleString('en-US')} {trip.currency}
                     </td>
 
@@ -307,7 +307,7 @@ export function TripTable({ initialTrips }: { initialTrips: TripWithDerived[] })
                       <div className="flex items-center justify-end gap-1">
                         <Link
                           href={`/admin/trips/${trip.id}/edit`}
-                          className="rounded-md p-2 text-ink-soft transition-colors duration-150 hover:bg-surface-sunk hover:text-navy"
+                          className="rounded-md p-2 text-ink-soft transition-colors duration-150 hover:bg-surface-sunk hover:text-secondary"
                           aria-label={t('editAction', { title: trip.title.en || trip.title.ar })}
                         >
                           <Icon name="image" size={17} />
@@ -371,7 +371,7 @@ function SortableHeader({
       <button
         type="button"
         onClick={onClick}
-        className="inline-flex items-center gap-1.5 hover:text-navy"
+        className="inline-flex items-center gap-1.5 hover:text-secondary"
       >
         {label}
         <Icon
@@ -379,7 +379,7 @@ function SortableHeader({
           size={14}
           className={cn(
             'transition-transform duration-150',
-            active ? (ascending ? 'rotate-180 text-gold-dark' : 'text-gold-dark') : 'opacity-35',
+            active ? (ascending ? 'rotate-180 text-primary-dark' : 'text-primary-dark') : 'opacity-35',
           )}
         />
       </button>
@@ -410,7 +410,7 @@ function ToggleChip({
         'rounded-sm border px-2 py-1 text-caption font-semibold transition-colors duration-150 disabled:opacity-50',
         active
           ? 'border-success/40 bg-success/12 text-success'
-          : 'border-sand bg-surface-sunk text-ink-soft hover:border-gold/50',
+          : 'border-sand bg-surface-sunk text-ink-soft hover:border-primary-muted/50',
       )}
     >
       {active ? activeLabel : inactiveLabel}

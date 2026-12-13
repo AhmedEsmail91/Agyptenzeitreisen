@@ -36,7 +36,7 @@ export async function GalleryStrip({
   if (photos.length === 0) return null;
 
   return (
-    <section className="bg-page py-18">
+    <section className="border-t border-sand bg-surface py-16 sm:py-20">
       <Container>
         <SectionHeading
           eyebrow={t('eyebrow')}
@@ -51,7 +51,7 @@ export async function GalleryStrip({
               key={`${slug}-${image.storageKey}-${index}`}
               className="group relative aspect-square overflow-hidden rounded-md border border-sand bg-surface-sunk"
             >
-              <Link href={`/trips/${slug}`} className="block h-full w-full">
+              <Link href={{ pathname: '/trips/[slug]', params: { slug } }} className="block h-full w-full">
                 <Image
                   src={image.url}
                   alt={pickLocale(image.alt, locale) || tripTitle}
@@ -63,7 +63,7 @@ export async function GalleryStrip({
                   aria-hidden
                   className="u-photo-scrim absolute inset-x-0 bottom-0 h-1/2 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
                 />
-                <span className="absolute bottom-2 truncate text-caption font-semibold text-cream opacity-0 transition-opacity duration-200 group-hover:opacity-100 start-2 end-2">
+                <span className="absolute bottom-2 truncate text-caption font-semibold text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 start-2 end-2">
                   {tripTitle}
                 </span>
               </Link>

@@ -129,7 +129,7 @@ export function SocialManager({ initialLinks }: { initialLinks: SocialLink[] }) 
       {notice ? <Alert tone="success">{notice}</Alert> : null}
 
       <section className="rounded-lg border border-sand bg-surface p-5 shadow-hairline">
-        <h2 className="text-h3 font-bold text-navy">{t('addLink.title')}</h2>
+        <h2 className="text-h3 font-bold text-secondary">{t('addLink.title')}</h2>
 
         {available.length === 0 ? (
           <p className="mt-3 text-body-sm text-ink-soft">{t('addLink.allUsed')}</p>
@@ -200,12 +200,12 @@ export function SocialManager({ initialLinks }: { initialLinks: SocialLink[] }) 
                 )}
               >
                 <div className="flex flex-wrap items-start gap-4">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-gold/10 text-gold-dark">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-primary-muted/40 bg-primary-muted/10 text-primary-dark">
                     <Icon name={PLATFORM_ICON[link.platform]} size={20} />
                   </span>
 
                   <div className="min-w-0 flex-1 space-y-3">
-                    <p className="text-body-sm font-bold text-navy capitalize">{link.platform}</p>
+                    <p className="text-body-sm font-bold text-secondary capitalize">{link.platform}</p>
 
                     <Input
                       dir="ltr"
@@ -262,7 +262,7 @@ export function SocialManager({ initialLinks }: { initialLinks: SocialLink[] }) 
                       onClick={() => move(index, -1)}
                       disabled={busy || index === 0}
                       aria-label={t('moveEarlier', { platform: link.platform })}
-                      className="rounded-md p-2 text-ink-soft hover:bg-surface-sunk hover:text-navy disabled:opacity-30"
+                      className="rounded-md p-2 text-ink-soft hover:bg-surface-sunk hover:text-secondary disabled:opacity-30"
                     >
                       <Icon name="chevronDown" size={16} className="rotate-180" />
                     </button>
@@ -272,7 +272,7 @@ export function SocialManager({ initialLinks }: { initialLinks: SocialLink[] }) 
                       onClick={() => move(index, 1)}
                       disabled={busy || index === links.length - 1}
                       aria-label={t('moveLater', { platform: link.platform })}
-                      className="rounded-md p-2 text-ink-soft hover:bg-surface-sunk hover:text-navy disabled:opacity-30"
+                      className="rounded-md p-2 text-ink-soft hover:bg-surface-sunk hover:text-secondary disabled:opacity-30"
                     >
                       <Icon name="chevronDown" size={16} />
                     </button>

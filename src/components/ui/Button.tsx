@@ -3,33 +3,36 @@ import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 
 /**
- * Variants map to the brand's roles, not to abstract colours:
- * `primary` is the navy call to action, `gold` the accented one, `outline` and
- * `ghost` the quiet ones, `onDark` the version used inside navy bands.
+ * Variants map to roles, not to abstract colours:
+ * `primary` is the main call to action (copper, white bold text),
+ * `secondary` the deep-blue secondary action, `outline` and `ghost` the quiet ones,
+ * `onDark` the version used on secondary-blue surfaces.
+ *
+ * Every size is at least 44px tall — comfortable for older hands and touch screens.
  */
-export type ButtonVariant = 'primary' | 'gold' | 'outline' | 'ghost' | 'onDark' | 'danger';
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'onDark' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const BASE =
   'inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-colors ' +
-  'duration-150 ease-out disabled:cursor-not-allowed disabled:opacity-55 ' +
-  'focus-visible:outline-2 focus-visible:outline-offset-2';
+  'duration-150 ease-out text-center disabled:cursor-not-allowed disabled:opacity-55 ' +
+  'focus-visible:outline-3 focus-visible:outline-offset-3';
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-navy text-cream hover:bg-navy-light focus-visible:outline-gold-dark',
-  gold: 'bg-gold text-navy hover:bg-gold-light focus-visible:outline-navy',
+  primary: 'bg-primary font-bold text-white shadow-hairline hover:bg-primary-dark focus-visible:outline-secondary',
+  secondary: 'bg-secondary text-white hover:bg-secondary-light focus-visible:outline-primary',
   outline:
-    'border border-gold/60 bg-transparent text-navy hover:border-gold hover:bg-gold/10 focus-visible:outline-gold-dark',
-  ghost: 'bg-transparent text-navy hover:bg-navy/8 focus-visible:outline-gold-dark',
+    'border-2 border-secondary bg-surface text-secondary hover:bg-secondary hover:text-white focus-visible:outline-primary',
+  ghost: 'bg-transparent text-secondary underline-offset-4 hover:bg-surface-sunk hover:underline focus-visible:outline-primary',
   onDark:
-    'border border-cream/35 bg-transparent text-cream hover:border-cream/70 hover:bg-cream/10 focus-visible:outline-gold-light',
+    'border-2 border-cream/70 bg-transparent text-cream hover:bg-cream hover:text-secondary focus-visible:outline-primary-light',
   danger: 'bg-danger text-white hover:bg-danger/90 focus-visible:outline-danger',
 };
 
 const SIZES: Record<ButtonSize, string> = {
-  sm: 'h-9 px-3.5 text-caption',
-  md: 'h-11 px-5 text-body-sm',
-  lg: 'h-13 px-7 text-body',
+  sm: 'min-h-11 px-4 py-1.5 text-body-sm',
+  md: 'min-h-13 px-6 py-2 text-body-lg',
+  lg: 'min-h-15 px-8 py-3 text-body-lg',
 };
 
 type ButtonOwnProps<T extends ElementType> = {
@@ -50,7 +53,7 @@ type ButtonProps<T extends ElementType> = ButtonOwnProps<T> &
  */
 export function Button<T extends ElementType = 'button'>({
   as,
-  variant = 'primary',
+  variant = 'secondary',
   size = 'md',
   fullWidth = false,
   className,
@@ -61,7 +64,15 @@ export function Button<T extends ElementType = 'button'>({
 
   return (
     <Component
-      className={cn(BASE, VARIANTS[variant], SIZES[size], fullWidth && 'w-full', className)}
+      className={cn(
+        BASE,
+        VARIANTS[variant],
+        SIZES[size],
+        // Small copper buttons fall under the large-text size, so they use the deeper copper.
+        variant === 'primary' && size === 'sm' && 'bg-primary-dark',
+        fullWidth && 'w-full',
+        className,
+      )}
       {...rest}
     >
       {children}

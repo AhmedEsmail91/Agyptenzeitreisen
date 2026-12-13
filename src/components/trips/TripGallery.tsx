@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl';
 import { Icon } from '@/components/ui/Icon';
 import { cn } from '@/lib/utils/cn';
 import type { TripImage } from '@/modules/trips/trip.types';
-import type { Locale } from '@/i18n/routing';
+import { LOCALE_DIRECTION, type Locale } from '@/i18n/routing';
 import { pickLocale } from '@/lib/utils/localized';
 
 /**
@@ -31,7 +31,7 @@ export function TripGallery({
   const t = useTranslations('common');
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const isRtl = locale === 'ar';
+  const isRtl = LOCALE_DIRECTION[locale] === 'rtl';
 
   const close = useCallback(() => setActiveIndex(null), []);
 
@@ -104,11 +104,11 @@ export function TripGallery({
           if (event.target === dialogRef.current) close();
         }}
         aria-label={tripTitle}
-        className="m-auto max-h-[92dvh] w-[min(64rem,calc(100vw-1.5rem))] rounded-lg bg-transparent p-0 backdrop:bg-navy-dark/85"
+        className="m-auto max-h-[92dvh] w-[min(64rem,calc(100vw-1.5rem))] rounded-lg bg-transparent p-0 backdrop:bg-secondary-dark/85"
       >
         {active ? (
           <div className="relative">
-            <div className="relative aspect-[3/2] w-full overflow-hidden rounded-lg bg-navy">
+            <div className="relative aspect-[3/2] w-full overflow-hidden rounded-lg bg-secondary">
               <Image
                 src={active.url}
                 alt={pickLocale(active.alt, locale) || tripTitle}
@@ -151,7 +151,7 @@ function GalleryControl({
       onClick={onClick}
       aria-label={label}
       className={cn(
-        'flex size-10 items-center justify-center rounded-md border border-cream/30 text-cream transition-colors duration-150 hover:border-gold hover:bg-cream/10',
+        'flex size-10 items-center justify-center rounded-md border border-cream/30 text-cream transition-colors duration-150 hover:border-primary-muted hover:bg-cream/10',
       )}
     >
       {direction === 'close' ? (

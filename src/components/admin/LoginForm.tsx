@@ -83,7 +83,7 @@ export function LoginForm({ nextPath }: { nextPath?: string }) {
       noValidate
       className="flex flex-col gap-4"
     >
-      <h2 className="text-h3 text-navy">{t('heading')}</h2>
+      <h2 className="text-h3 text-secondary">{t('heading')}</h2>
 
       {formError ? <Alert tone="danger">{formError}</Alert> : null}
 

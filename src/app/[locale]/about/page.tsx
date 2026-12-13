@@ -80,10 +80,10 @@ export default async function AboutPage({ params }: PageProps) {
           <ul className="mt-10 grid gap-6 sm:grid-cols-3">
             {VALUES.map((value) => (
               <li key={value} className="rounded-lg border border-sand bg-surface p-6 shadow-hairline">
-                <span className="mb-4 flex size-11 items-center justify-center rounded-full border border-gold/45 bg-gold/10 text-gold-dark">
+                <span className="mb-4 flex size-11 items-center justify-center rounded-full border border-primary-muted/45 bg-primary-muted/10 text-primary-dark">
                   <Icon name={VALUE_ICONS[value]} size={20} />
                 </span>
-                <h3 className="text-h3 text-navy">{t(`values.${value}.title`)}</h3>
+                <h3 className="text-h3 text-secondary">{t(`values.${value}.title`)}</h3>
                 <p className="mt-2 text-body-sm text-ink-soft">{t(`values.${value}.body`)}</p>
               </li>
             ))}

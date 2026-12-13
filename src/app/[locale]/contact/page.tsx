@@ -57,8 +57,8 @@ export default async function ContactPage({ params }: PageProps) {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
           <div className="space-y-6">
             {whatsappUrl ? (
-              <div className="rounded-lg border border-gold/35 bg-surface p-6 shadow-card u-gold-frame">
-                <h2 className="flex items-center gap-3 text-h3 font-display text-navy">
+              <div className="rounded-lg border border-primary-muted/35 bg-surface p-6 shadow-card u-accent-frame">
+                <h2 className="flex items-center gap-3 text-h3 font-display text-secondary">
                   <span className="flex size-10 items-center justify-center rounded-full bg-success/12 text-success">
                     <Icon name="whatsapp" size={20} />
                   </span>
@@ -67,7 +67,7 @@ export default async function ContactPage({ params }: PageProps) {
 
                 <p className="mt-3 text-body-sm text-ink-soft">{t('whatsappBody')}</p>
 
-                <p className="u-numeric mt-4 text-h3 font-bold text-navy">
+                <p className="u-numeric mt-4 text-h3 font-bold text-secondary">
                   {formatPhoneForDisplay(settings.whatsappNumber)}
                 </p>
 
@@ -76,7 +76,7 @@ export default async function ContactPage({ params }: PageProps) {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  variant="gold"
+                  variant="primary"
                   className="mt-5"
                 >
                   <Icon name="whatsapp" size={19} />
@@ -90,7 +90,7 @@ export default async function ContactPage({ params }: PageProps) {
                 <ContactTile icon="phone" title={t('phoneTitle')}>
                   <a
                     href={`tel:${settings.contactPhone.replace(/\s/g, '')}`}
-                    className="u-numeric transition-colors duration-150 hover:text-gold-dark"
+                    className="u-numeric transition-colors duration-150 hover:text-primary-dark"
                   >
                     {formatPhoneForDisplay(settings.contactPhone)}
                   </a>
@@ -101,7 +101,7 @@ export default async function ContactPage({ params }: PageProps) {
                 <ContactTile icon="mail" title={t('emailTitle')}>
                   <a
                     href={`mailto:${settings.contactEmail}`}
-                    className="break-all transition-colors duration-150 hover:text-gold-dark"
+                    className="break-all transition-colors duration-150 hover:text-primary-dark"
                   >
                     {settings.contactEmail}
                   </a>
@@ -115,7 +115,7 @@ export default async function ContactPage({ params }: PageProps) {
                       href={settings.mapUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="transition-colors duration-150 hover:text-gold-dark"
+                      className="transition-colors duration-150 hover:text-primary-dark"
                     >
                       {address}
                     </a>
@@ -144,9 +144,9 @@ export default async function ContactPage({ params }: PageProps) {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-3 rounded-md border border-sand px-4 py-3 text-body-sm font-semibold text-navy transition-colors duration-150 hover:border-gold hover:bg-gold/8"
+                      className="flex items-center gap-3 rounded-md border border-sand px-4 py-3 text-body-sm font-semibold text-secondary transition-colors duration-150 hover:border-primary-muted hover:bg-primary-muted/8"
                     >
-                      <Icon name={PLATFORM_ICON[link.platform]} size={19} className="text-gold-dark" />
+                      <Icon name={PLATFORM_ICON[link.platform]} size={19} className="text-primary-dark" />
                       <span className="min-w-0 truncate">
                         {link.label || tSocial(`platforms.${link.platform}`)}
                       </span>
@@ -175,10 +175,10 @@ function ContactTile({
   return (
     <li className="rounded-lg border border-sand bg-surface p-5 shadow-hairline">
       <h3 className="mb-2 flex items-center gap-2 text-caption font-semibold text-ink-soft">
-        <Icon name={icon} size={16} className="text-gold-dark" />
+        <Icon name={icon} size={16} className="text-primary-dark" />
         {title}
       </h3>
-      <p className="text-body-sm font-semibold text-navy">{children}</p>
+      <p className="text-body-sm font-semibold text-secondary">{children}</p>
     </li>
   );
 }
