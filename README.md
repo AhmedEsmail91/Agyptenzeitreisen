@@ -1,13 +1,14 @@
-# Twin for Travel
+# Agyptenzeitreisen
 
-Website and admin dashboard for **Twin for Travel**, an Egyptian travel company.
+Website and admin dashboard for **Agyptenzeitreisen**, a travel company offering journeys in
+Egypt to a mainly older, German-speaking audience.
 
-The public site showcases the brand and publishes upcoming and previous trips with
-their schedules, pricing, activities and reservation information. There is no online
-payment: the reservation call to action is a configurable contact hand-off, WhatsApp
-first. The dashboard lets non-technical staff run all of that content.
+The public site presents upcoming and previous trips with their schedules, prices and
+activities, and takes **reservation requests** through a short form. Phone and WhatsApp stay
+one click away. There is no online payment and no automatic booking: staff work through the
+requests in the dashboard and confirm each one personally.
 
-Arabic is the default language; English is secondary. Both are authored by the admin.
+German is the default language; English is secondary. Both are authored by the admin.
 
 ---
 
@@ -25,11 +26,22 @@ npm install
 cp .env.example .env.local     # then fill MONGODB_URI and AUTH_SECRET
 npm run create-admin -- --email you@example.com --name "Your Name"
 npm run seed                   # optional: sample settings, social links and trips
-npm run dev                    # http://localhost:4500 → /ar
+npm run dev                    # http://localhost:4500 → /de
 ```
 
-`create-admin` prints a generated password once if `ADMIN_PASSWORD` is unset. Store
-it — it is not recoverable.
+`create-admin` prints a generated password once if `ADMIN_PASSWORD` is unset. Store it — it
+is not recoverable.
+
+### Upgrading an existing (Arabic/English) database
+
+```bash
+npm run migrate:german                # dry run: shows what would change
+npm run migrate:german -- --apply     # backs up, then migrates
+```
+
+The migration backs up `trips` and `sitesettings`, adds German fields, keeps every Arabic
+value, and lists content that only exists in Arabic. Details in
+[CLAUDE.md §27](./CLAUDE.md).
 
 ### Scripts
 
@@ -38,46 +50,59 @@ it — it is not recoverable.
 | `npm run dev` | Development server on port 4500 |
 | `npm run build` / `npm start` | Production build and server |
 | `npm run typecheck` | `tsc --noEmit` |
-| `npm run lint` | ESLint, including the RTL rule below |
-| `npm run check` | typecheck + lint |
+| `npm run lint` | ESLint, including the logical-properties rule |
+| `npm test` | Unit tests (`node:test`, no extra dependency) |
+| `npm run check` | typecheck + lint + test |
 | `npm run create-admin` | Provision or reset an admin account |
-| `npm run seed` | Seed content (`-- --reset` to start clean) |
+| `npm run seed` | Seed content (`-- --reset` to start clean; refused in production) |
+| `npm run migrate:german` | Arabic → German data migration (dry run unless `-- --apply`) |
+
+## What staff can configure (no redeploy)
+
+- **Trips** — bilingual content, dates, prices, seats, photos.
+- **Reservierungsanfragen** — the inbox of reservation requests with a manual status
+  (Neu → Kontaktiert → Bestätigt / Abgelehnt / Storniert) and internal notes.
+- **Einstellungen → Reservierungseinstellungen** — when the site accepts requests:
+  *Immer geöffnet* (default), *Feste Zeiten* (weekdays + start/end time in the business
+  timezone) or *Reservierungen deaktiviert* (with an optional custom message).
+- **Einstellungen → Bewertungsplattformen** — links to the company's Tripadvisor and
+  HolidayCheck profiles, each with an on/off switch. No ratings are shown on the site.
+- Company details, WhatsApp, phone, e-mail, address, opening hours, SEO texts, social links.
 
 ## Before you change anything
 
-Read **[CLAUDE.md](./CLAUDE.md)**. It is the governing document: architecture, module
-and API conventions, the design system, the security rules, and the things not to do.
-If an architectural decision changes, update it in the same commit.
+Read **[CLAUDE.md](./CLAUDE.md)**. It is the governing document: architecture, module and API
+conventions, the design system, the security rules, and the things not to do. If an
+architectural decision changes, update it in the same commit.
 
-Two other documents matter:
+- **[docs/BRAND_ANALYSIS.md](./docs/BRAND_ANALYSIS.md)** — the visual system and why.
+- **[docs/IMPLEMENTATION_PLAN.md](./docs/IMPLEMENTATION_PLAN.md)** — the status board.
+- **[docs/TESTING.md](./docs/TESTING.md)** — the manual matrix that must pass before a release.
 
-- **[docs/BRAND_ANALYSIS.md](./docs/BRAND_ANALYSIS.md)** — how the colour, type and
-  layout system was derived from the company's logo and printed offer sheet. Every
-  visual decision should be traceable to it.
-- **[docs/IMPLEMENTATION_PLAN.md](./docs/IMPLEMENTATION_PLAN.md)** — the phase-by-phase
-  status board.
-- **[docs/TESTING.md](./docs/TESTING.md)** — the manual matrix that must pass before
-  a release.
+## Rules that bite
 
-## Two rules that bite
+**Link with route keys, not strings.** German URLs differ from English ones (`/de/reisen` vs
+`/en/trips`). Use the typed `Link` from `@/i18n/navigation` with the internal key
+(`href="/trips"`, `{ pathname: '/trips/[slug]', params }`) and the right URL is produced for
+each language.
 
-**Bidirectional layout.** Arabic is the default locale, so nothing may assume
-left-to-right. Use logical properties only — `ms-*`/`me-*`, `ps-*`/`pe-*`,
-`start-*`/`end-*`, `text-start`/`text-end`. There is a lint rule that fails the build
-on `ml-`, `pr-`, `left-`, `text-left` and friends. Check any layout change in Arabic
-first.
+**Logical properties only.** Use `ms-*`/`me-*`, `ps-*`/`pe-*`, `start-*`/`end-*`,
+`text-start`/`text-end`. A lint rule fails the build on `ml-`, `pr-`, `left-`, `text-left` and
+friends.
 
-**Nothing business-configurable is hard-coded.** The WhatsApp number, social URLs and
-contact details come from `SiteSettings`/`SocialLink` in the database, never from a
-component.
+**Nothing business-configurable is hard-coded.** The WhatsApp number, social and review URLs,
+reservation hours and contact details come from the database, never from a component.
 
 ## Deployment notes
 
-- Set `NEXT_PUBLIC_APP_URL` to the real public origin — canonical URLs, Open Graph
+- Set `NEXT_PUBLIC_APP_URL` to the real public origin — canonical URLs, `hreflang`, Open Graph
   tags and sitemap entries are built from it.
-- Set `STORAGE_PROVIDER=cloudinary` in production. The local provider writes to the
-  instance filesystem and is for development only; on serverless hosting those files
-  disappear on redeploy.
+- Set `SITE_TIMEZONE` to the office's timezone (default `Africa/Cairo`). The reservation
+  schedule can override it in the dashboard.
+- Run behind a proxy that sets `X-Forwarded-For` (every common host does): the reservation
+  form's rate limit is per client address.
+- Set `STORAGE_PROVIDER=cloudinary` in production. The local provider writes to the instance
+  filesystem and is for development only.
 - `AUTH_SECRET` must be at least 32 random characters. Rotating it signs everyone out.
-- Replace `public/brand/logo.png` with the company badge if it is not already in
-  place — see [public/brand/README.md](./public/brand/README.md).
+- The header currently shows a placeholder pictogram, because the committed `logo.png` belongs
+  to the previous brand — see [public/brand/README.md](./public/brand/README.md).

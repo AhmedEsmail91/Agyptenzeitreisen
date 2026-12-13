@@ -13,7 +13,7 @@ import type { Locale } from '@/i18n/routing';
 import { cn } from '@/lib/utils/cn';
 
 /**
- * Navy sidebar, gold active state (CLAUDE.md §45). Collapses to a slide-in drawer
+ * Night-blue sidebar, copper active state (CLAUDE.md §12). Collapses to a slide-in drawer
  * below `lg`, driven by the header's menu button through a shared `open` state.
  */
 export function AdminSidebar({ adminName, locale }: { adminName: string; locale: Locale }) {
@@ -24,6 +24,7 @@ export function AdminSidebar({ adminName, locale }: { adminName: string; locale:
   const ADMIN_NAV: { href: string; label: string; icon: IconName }[] = [
     { href: '/admin', label: t('overview'), icon: 'globe' },
     { href: '/admin/trips', label: t('trips'), icon: 'plane' },
+    { href: '/admin/reservations', label: t('reservations'), icon: 'clipboard' },
     { href: '/admin/social', label: t('socialLinks'), icon: 'sparkles' },
     { href: '/admin/settings', label: t('settings'), icon: 'shield' },
   ];
@@ -103,6 +104,15 @@ export function AdminSidebar({ adminName, locale }: { adminName: string; locale:
         </nav>
 
         <div className="border-t border-secondary-light p-3">
+          <a
+            href="/de"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mb-3 flex items-center gap-2.5 rounded-md px-3 py-2 text-body-sm font-semibold text-cream/75 hover:bg-cream/8 hover:text-cream"
+          >
+            <Icon name="external" size={17} className="shrink-0" />
+            {t('viewSite')}
+          </a>
           <div className="px-3 pb-3">
             <AdminLanguageSwitcher locale={locale} />
           </div>

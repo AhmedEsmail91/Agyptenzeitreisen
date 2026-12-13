@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { Icon } from '@/components/ui/Icon';
 import { Logo } from '@/components/ui/Logo';
+import { SITE } from '@/config/site';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { pickLocale } from '@/lib/utils/localized';
@@ -32,7 +33,7 @@ export async function Hero({
   const t = await getTranslations({ locale, namespace: 'home.hero' });
 
   const tagline = pickLocale(settings.tagline, locale);
-  const companyName = pickLocale(settings.companyName, locale);
+  const companyName = pickLocale(settings.companyName, locale) || SITE.name;
   const cover = backdropTrip?.coverImage;
   const coverAlt = cover && backdropTrip
     ? pickLocale(cover.alt, locale) || pickLocale(backdropTrip.title, locale)

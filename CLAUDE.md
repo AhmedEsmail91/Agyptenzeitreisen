@@ -1,4 +1,4 @@
-# CLAUDE.md — Twin for Travel
+# CLAUDE.md — Agyptenzeitreisen
 
 Governing document for this repository. Read it before changing anything. If an architectural
 decision changes, **update this file in the same commit**.
@@ -7,18 +7,25 @@ decision changes, **update this file in the same commit**.
 
 ## 1. Project purpose
 
-A production website and admin dashboard for **Twin for Travel**, an Egyptian travel company.
-The site showcases the brand, publishes upcoming and previous trips with schedules, pricing,
-activities and reservation information, and makes contacting the company — above all by
-WhatsApp — effortless. The dashboard lets non-technical staff run all of that content.
+A production website and admin dashboard for **Agyptenzeitreisen** (spelled exactly so), a
+travel company offering journeys in Egypt to a mainly **older, German-speaking audience**. The
+site showcases the trips with schedules, pricing and activities, takes **reservation requests**
+through a short form, and makes reaching the company by phone or WhatsApp effortless. The
+dashboard lets non-technical staff run all of that content. (The project was previously the
+Arabic/English site "Twin for Travel"; see §27 for what changed.)
 
 ## 2. Business overview
 
-- Customers browse trips, read the details, and **contact the company to reserve**.
-- There is **no online payment and no booking engine**. The reservation CTA is a configurable
-  contact hand-off (WhatsApp first). Do not build payments or seat-holding without a request.
-- Content is bilingual. **Arabic is the default language**; English is secondary. Both are
+- Customers browse trips, read the details, and **send a reservation request** (or call /
+  WhatsApp). Staff work through the requests in the dashboard inbox by hand.
+- There is **no online payment and no booking engine**. A request holds no seat and charges
+  nothing; seat counts are adjusted manually. Do not build payments or seat-holding without a
+  request.
+- When requests are accepted is an admin setting (§28): always open, scheduled hours, or off.
+- Content is bilingual. **German is the default language**; English is secondary. Both are
   authored by the admin — never machine-translated at runtime.
+- Usability for older visitors comes first: large type, high contrast, simple navigation,
+  clearly visible reservation buttons, short forgiving forms.
 - Trips have a lifecycle driven mostly by dates, with an admin override for exceptions.
 
 ## 3. Tech stack
@@ -59,9 +66,9 @@ HTTP API.
 ```
 src/
 ├── app/
-│   ├── [locale]/            public site (ar | en), locale layout sets lang + dir
+│   ├── [locale]/            public site (de | en), locale layout sets lang
 │   ├── admin/               dashboard, no URL locale segment, bilingual UI via a cookie toggle
-│   ├── api/                 route handlers: auth, trips, social, settings, uploads
+│   ├── api/                 route handlers: auth, trips, reservations, social, settings, uploads
 │   ├── globals.css          design tokens + base layer
 │   └── layout.tsx           root shell
 ├── components/
@@ -69,13 +76,16 @@ src/
 │   ├── layout/              Header, Footer, MobileMenu, LocaleSwitcher
 │   ├── home/                homepage sections
 │   ├── trips/               TripCard, TripGrid, TripGallery, TripStatusBadge, …
+│   ├── reservations/        ReservationForm, EnquiryPageBody, ReservationUnavailableNotice
+│   ├── reviews/             ReviewPlatformLinks
 │   ├── social/              WhatsAppButton, SocialMenu
 │   └── admin/               AdminSidebar, TripForm, TripTable, SettingsForm, …
 ├── modules/
 │   ├── auth/                model, schema, service, controller, session, password
 │   ├── trips/               model, types, schema, repository, service, controller
+│   ├── reservations/        reservation requests: model, schema, repository, service, controller
 │   ├── social/              …
-│   ├── settings/            …
+│   ├── settings/            … plus reservation-availability.ts and review-platforms.ts (pure)
 │   └── media/               upload validation + service on top of lib/storage
 ├── lib/
 │   ├── db/                  mongoose connection
@@ -84,7 +94,7 @@ src/
 │   ├── security/            csrf origin check, rate limiter
 │   └── utils/               slug, dates, cn, formatting
 ├── i18n/                    routing, request config, navigation helpers, admin locale cookie
-├── messages/                ar.json, en.json
+├── messages/                de.json, en.json
 ├── types/                   shared cross-module types
 ├── config/                  env validation, site constants, navigation
 └── proxy.ts                locale routing + admin cookie gate (Next 16 middleware)
@@ -135,8 +145,9 @@ same-origin check on mutating methods, catches `AppError`s, and normalises unkno
 ## 8. Database conventions
 
 - One cached connection per process (`src/lib/db/mongoose.ts`), safe under hot reload.
-- Translatable content uses the shared `Localized` shape `{ ar: string; en: string }`. One
-  document per trip — never one per language.
+- Translatable content uses the shared `Localized` shape `{ de: string; en: string }`. One
+  document per trip — never one per language. Documents migrated from the Arabic site may still
+  carry an `ar` key; it is preserved by the migration and ignored by the application.
 - Dates are stored as UTC `Date`. Trip *day* boundaries are treated as calendar days in the
   company's timezone (`SITE_TIMEZONE`, default `Africa/Cairo`) and formatted per locale with
   `Intl.DateTimeFormat`. No manual date-string arithmetic.
@@ -159,71 +170,89 @@ same-origin check on mutating methods, catches `AppError`s, and normalises unkno
 
 ## 10. Internationalisation rules
 
-- Locales: `ar` (default) and `en`. Routing is prefix-based and **always prefixed**: `/ar/...`,
-  `/en/...`. `/` redirects to `/ar`.
-- UI strings live in `src/messages/{ar,en}.json`. No hard-coded user-facing copy in components.
+- Locales: `de` (default) and `en`, configured in `src/i18n/routing.ts`. Routing is prefix-based
+  and **always prefixed**; `/` redirects to `/de`. Browser language detection is off — the
+  visitor chooses with the language switcher (full words "Deutsch" / "English"), which keeps
+  the current page, its parameters and its query.
+- **Pathnames are localised** (`PATHNAMES` in `routing.ts`): `/de/reisen`, `/de/reisen/<slug>`,
+  `/de/reisen/<slug>/anfrage`, `/de/vergangene-reisen`, `/de/ueber-uns`, `/de/kontakt`,
+  `/de/anfrage`; English keeps `/en/trips`, `/en/about`, … . Always link with the typed `Link`
+  / `getPathname` from `src/i18n/navigation.ts` using the *internal* key (`'/trips'`,
+  `{ pathname: '/trips/[slug]', params }`), never a hand-written localised string.
+- SEO: every public page sets `alternates` via `buildAlternates()` (`src/lib/seo/metadata.ts`):
+  canonical plus `hreflang` de/en and `x-default` → German. The sitemap emits the same.
+- Old Arabic URLs (`/ar/...`) are permanently redirected (308) to their German equivalents in
+  `next.config.ts`.
+- UI strings live in `src/messages/{de,en}.json` (identical key sets). No hard-coded
+  user-facing copy in components. Public validation errors are returned by the server as
+  *keys* and translated in the browser (`reservation.errors.<key>`).
 - Database content is bilingual per document; `pickLocale(value, locale)` resolves it, falling
   back to the other language when one side is empty rather than rendering nothing.
 - Slugs are **shared across locales** — one Latin, kebab-case, unique slug per trip, used by
-  both `/ar/trips/<slug>` and `/en/trips/<slug>`. It is generated from the English title (or
-  transliterated from Arabic when English is absent) and is editable by the admin. Rationale:
-  one canonical URL per trip, no locale-pair slug table, no ambiguity when a language is later
-  edited. Documented as an assumption in §23.
-- The admin dashboard UI is bilingual (ar/en), same as the site content it edits. It is **not**
-  locale-prefixed: `/admin` has no URL locale segment. Staff toggle the dashboard's language from
-  a cookie (`tft_admin_locale`, scoped to `/admin`, set via a Server Action in
-  `src/i18n/admin-locale.actions.ts`) rather than navigating to `/ar/admin` or `/en/admin`.
-  `getAdminLocale()` (`src/i18n/admin-locale.ts`) reads that cookie server-side, defaulting to
-  `en` when unset — the dashboard was English-only before this toggle existed, so an absent
-  cookie must not silently flip existing sessions to Arabic. `src/app/admin/layout.tsx` sets
-  `lang`/`dir` from it and wraps the tree in `NextIntlClientProvider` with an explicit `locale`
-  and the `admin` message namespace (`messages/{ar,en}.json` → `admin`), since there is no
-  `[locale]` route segment for `next-intl`'s routing integration to key off. Admin RTL follows the
-  same logical-property rules as the public site (§11).
+  both `/de/reisen/<slug>` and `/en/trips/<slug>`. Generated from the German title (umlauts
+  spelled out: ä → ae, ß → ss), falling back to English, and editable by the admin.
+- The admin dashboard UI is bilingual (de/en) and **not** locale-prefixed. Staff toggle its
+  language with a cookie (`tft_admin_locale`, scoped to `/admin`, set via the Server Action in
+  `src/i18n/admin-locale.actions.ts`, which validates the value). `getAdminLocale()` defaults
+  to `de`; a leftover `ar` cookie also resolves to `de`. `src/app/admin/layout.tsx` sets `lang`
+  and wraps the tree in `NextIntlClientProvider` with the `admin` message namespace. Admin-only
+  API validation messages remain English.
 
-## 11. RTL / LTR rules
+## 11. Direction and logical properties
 
-- The locale layout sets `<html lang dir>`. Nothing else decides direction.
-- Use **logical properties only**: `ms-*`/`me-*`, `ps-*`/`pe-*`, `start-*`/`end-*`,
-  `text-start`/`text-end`, `border-s`/`border-e`, `rounded-s-*`/`rounded-e-*`.
-- Never write `ml-`, `mr-`, `pl-`, `pr-`, `left-`, `right-`, `text-left`, `text-right` in
-  application code. There is a lint rule for this (`no-restricted-syntax` on `className`).
-- Directional **icons** (arrows, chevrons) flip via `rtl:-scale-x-100`; non-directional icons
-  never flip.
-- Any layout change must be checked in Arabic first — it is the default locale.
+- Both locales are left-to-right; the locale layout sets `<html lang dir>` from
+  `LOCALE_DIRECTION`. Nothing else decides direction.
+- Keep using **logical properties only** (`ms-*`/`me-*`, `ps-*`/`pe-*`, `start-*`/`end-*`,
+  `text-start`/`text-end`, `border-s`/`border-e`), so a future right-to-left language needs no
+  layout rewrite. The lint rule against `ml-`, `mr-`, `pl-`, `pr-`, `left-`, `right-`,
+  `text-left`, `text-right` stays on.
+- Any layout change must be checked in German first — it is the default locale, and German
+  words are long.
 
 ## 12. UI / design system
 
 Tokens live in `src/app/globals.css` under `@theme`. Consume them as Tailwind utilities
-(`bg-navy`, `text-gold-dark`, `rounded-lg`, `shadow-card`). Never paste a hex literal into a
-component. The full derivation is in `docs/BRAND_ANALYSIS.md`.
+(`bg-secondary`, `text-primary-dark`, `rounded-lg`, `shadow-card`). Never paste a hex literal
+into a component. Background in `docs/BRAND_ANALYSIS.md`.
 
-- Public site: banded layout — navy bands bracket warm cream/photographic content bands.
-- Admin: navy sidebar, cream page, gold active states, white data surfaces. Utility over flair.
+- Public site: bright and white. Light bands alternate between a copper-warm tint
+  (`surface-warm`) and a blue-cool tint (`surface-cool`); the night-blue `secondary` is used for
+  the closing contact band and headings; a 4px copper rule runs under the header and page titles.
+- Accessibility for older visitors: body text 18px, nothing a visitor must read below 15px,
+  controls at least 44px tall (public form controls 56px), 3px focus outline, every field with
+  a visible label, errors written out in full.
+- Admin: night-blue sidebar, white page, copper active states, white data surfaces.
 - Motion: 150ms `ease-out` for feedback, 400ms `cubic-bezier(.16,1,.3,1)` for entrances.
   Everything respects `prefers-reduced-motion`.
 
 ## 13. Brand colours
 
+Two brand colours, used together: **primary copper `#b1652a`** for action and **secondary night
+blue `#243556`** for structure. Every neutral is blended from the two.
+
 | Token | Hex | Role |
 | --- | --- | --- |
-| `navy` | `#071A2C` | Primary — bands, headings, body text |
-| `navy-light` | `#102A43` | Raised navy surfaces |
-| `navy-dark` | `#040302` | Deepest overlays |
-| `gold` | `#C19258` | Accent — borders, icons, dividers |
-| `gold-light` | `#F2B555` | Accent on navy only |
-| `gold-dark` | `#AD6C37` | Gold text on light backgrounds (contrast-safe) |
-| `cream` | `#F3E1BD` | Warm surface / text on navy |
-| `sand` | `#DFD2C2` | Borders, dividers |
-| `sand-muted` | `#C0B7A8` | Muted meta, hairlines |
-| `ink` | `#071A2C` | Primary text |
-| `ink-soft` | `#574B43` | Secondary text |
-| `page` | `#FBF7F0` | Page background |
-| `surface` | `#FFFFFF` | Cards |
-| `surface-sunk` | `#F6EFE3` | Inputs, stripes |
+| `primary` | `#b1652a` | Main call to action (button background, bold ≥ 20px white text), accents |
+| `primary-dark` | `#8e4c1d` | Hover; copper text on light surfaces (6.6:1); small copper buttons |
+| `primary-light` | `#e8a96c` | Copper text/icons on `secondary` only |
+| `primary-muted` | `#cf9566` | Decoration only — rules, frames, icons |
+| `secondary` | `#243556` | Headings, secondary buttons, dark bands (12.2:1 on white) |
+| `secondary-light` | `#34497a` | Hover, raised dark surfaces |
+| `secondary-dark` | `#18243c` | Deepest overlays |
+| `cream` | `#fbf1e6` | Text on `secondary` |
+| `sand` | `#e3dbd3` | Borders, dividers |
+| `sand-muted` | `#8a8489` | Hairlines, non-essential icons |
+| `ink` | `#1c2538` | Body text (15.3:1) |
+| `ink-soft` | `#4d4a55` | Secondary text (8.7:1) |
+| `page` / `surface` | `#ffffff` | Page and cards |
+| `surface-sunk` | `#f9f5f1` | Inputs, quiet bands |
+| `surface-warm` | `#f6ebe0` | Copper-tinted band |
+| `surface-cool` | `#eef1f6` | Blue-tinted band |
+| `success` / `warning` / `danger` | `#2f6d4f` / `#8a5a1f` / `#a23b2c` | Status |
 
-Gold is punctuation, not paint — keep it under roughly 10% of a screen. Do not introduce hues
-outside this table. No purple/neon gradients, no glassmorphism.
+Button variants follow the same names: `primary` (copper CTA), `secondary` (night blue),
+`outline`, `ghost`, `onDark`, `danger`. Do not introduce hues outside this table. No
+purple/neon gradients, no glassmorphism.
 
 ## 14. Component conventions
 
@@ -233,6 +262,10 @@ outside this table. No purple/neon gradients, no glassmorphism.
 - Props are explicit interfaces; no `any`; no prop-spreading of unknown objects onto DOM nodes.
 - Variants use a small `cn()` + lookup-map pattern, not a styling dependency.
 - A component earns its file when it is reused or non-trivial. Do not wrap single elements.
+- Public client components receive only the props they need — never the whole
+  `SiteSettings` — and only the message namespaces listed in `CLIENT_MESSAGE_NAMESPACES`
+  (`src/app/[locale]/layout.tsx`) reach the browser. Add a namespace there when a new client
+  component needs one.
 
 ## 15. Image / storage architecture
 
@@ -262,6 +295,13 @@ only — a serverless deployment must use Cloudinary or another object store.
 - Never expose `MONGODB_URI`, `AUTH_SECRET`, or storage credentials to the client. Only
   `NEXT_PUBLIC_*` variables may be read in client components.
 - Never commit `.env.local`.
+- The public reservation endpoint is unauthenticated by design. It is protected by the
+  same-origin check, a per-IP rate limit (8 per 10 minutes; a site-wide 120 when no client IP
+  is reported), a honeypot field (`website`; a filled honeypot gets a fake success and nothing
+  is stored), Zod validation, and the server-side availability gate (§28).
+- Review-platform URLs are accepted only as `https` on the platform's own domain, without
+  embedded credentials (`checkReviewPlatformUrl`), and rendered with
+  `target="_blank" rel="noopener noreferrer"`.
 
 ## 17. Error handling
 
@@ -295,19 +335,26 @@ which throws a readable error naming the missing variable rather than failing de
 npm install
 cp .env.example .env.local     # then fill MONGODB_URI and AUTH_SECRET
 npm run create-admin           # provision the first admin user
-npm run seed                   # optional sample settings, social links and trips
-npm run dev                    # http://localhost:4500  → /ar
+npm run seed                   # optional sample settings, social links and trips (de/en)
+npm run migrate:german         # dry run of the Arabic → German migration (§27); add -- --apply
+npm run dev                    # http://localhost:4500  → /de
 npm run typecheck
 npm run lint
+npm test                       # node:test unit suites in tests/
+npm run check                  # typecheck + lint + test
 npm run build
 ```
 
 ## 21. Testing strategy
 
-No automated suite is committed yet. `docs/TESTING.md` holds the manual matrix that must pass
-before a release. When automation is added: **Vitest** for services, schemas and utilities
-(pure, no DB), and **Playwright** for the public flows in both locales plus admin CRUD. Do not
-add a test framework without wiring it into `npm run check`.
+Unit tests use Node's built-in **`node:test`** runner with native TypeScript type stripping —
+no test dependency. They live in `tests/*.test.ts`, import source files with an explicit `.ts`
+extension, and are part of `npm run check`. Only pure, import-free modules are tested this way
+(reservation availability, review-platform URLs, slugs), so modules meant to be tested must
+avoid `@/` runtime imports and non-erasable TypeScript syntax (enums, parameter properties).
+`docs/TESTING.md` holds the manual matrix (both locales, admin, API) that must pass before a
+release. Browser end-to-end automation (Playwright) is the next step; wire it into
+`npm run check` when added.
 
 ## 22. Git conventions
 
@@ -321,7 +368,7 @@ add a test framework without wiring it into `npm run check`.
 1. **No self-HTTP.** Public Server Components import services directly. Calling our own API
    over HTTP from the same server would add a round trip and a serialisation boundary for
    nothing.
-2. **Repository/service/controller split.** Chosen so a future reservation system, a second
+2. **Repository/service/controller split.** Chosen so the reservation system, a second
    storage provider or a different transport can be added without rewriting business rules.
 3. **`scrypt` over `bcrypt`.** Native, memory-hard, in Node's standard library; one fewer
    dependency with no security loss.
@@ -338,13 +385,29 @@ add a test framework without wiring it into `npm run check`.
    tokens are available to both utilities and raw CSS without a JS config file.
 9. **No icon library.** The brand's pictograms are a small, fixed set; they live as inline SVG
    in `src/components/ui/Icon.tsx`, keeping the bundle and the visual language under control.
+10. **Reservation requests, not bookings.** The brief asked for reservation settings, but the
+    site had no reservation submission at all (only a WhatsApp hand-off). The safest compatible
+    solution was a `ReservationRequest` entity with a manual status workflow
+    (`NEW → CONTACTED → CONFIRMED / DECLINED / CANCELLED`) and an admin inbox. It never charges,
+    never holds seats and never deletes; phone and WhatsApp stay available beside the form.
+11. **One `mode` instead of an on/off switch plus a schedule.** Reservation availability is a
+    single enum — `ALWAYS_OPEN` (default), `SCHEDULED`, `DISABLED` — so the states can't
+    contradict each other ("enabled but disabled"). `DISABLED` is the off switch.
+12. **Availability is a pure function.** `evaluateReservationAvailability()` has no imports, is
+    unit-tested, and is enforced on the server for every submission (`assertReservationsOpen`
+    reads the settings straight from the database). The UI only mirrors it.
+13. **Settings updates are partial.** `PUT /api/settings` changes only the fields it receives;
+    an omitted field is never blanked. A field sent as `''` clears it.
+14. **No trademark logos.** Tripadvisor and HolidayCheck are named in plain text with a neutral
+    icon; their marks have their own usage rules. No ratings, counts or quotes are shown.
 
 ## 24. Things Claude MUST NOT do
 
 - Create an Express server or any backend outside Next.js.
 - Put Mongoose queries in React components, or business logic in `route.ts`.
-- Hard-code the WhatsApp number, social URLs or contact details anywhere. They come from
-  `SiteSettings`/`SocialLink`.
+- Hard-code the WhatsApp number, social URLs, review-platform URLs or contact details
+  anywhere. They come from `SiteSettings`/`SocialLink`.
+- Show fabricated reviews, ratings, star scores or review counts.
 - Store image binaries in MongoDB.
 - Store plaintext passwords, or invent placeholder/fake authentication.
 - Expose secrets to the browser, or commit `.env.local`.
@@ -352,29 +415,82 @@ add a test framework without wiring it into `npm run check`.
 - Ship mock data or stubbed endpoints where a real implementation is expected.
 - Leave core functionality as `TODO`.
 - Use physical direction utilities (`ml-`, `pr-`, `left-`, `text-left`, …).
-- Treat Arabic as secondary, or ship an English-only layout with translated strings.
+- Treat German as secondary, or ship an English-only layout with translated strings.
+- Delete existing customer, reservation or trip data, or remove legacy `ar` values in a
+  migration.
 - Introduce colours outside §13, purple/neon gradients, or heavy glassmorphism.
-- Recreate the logo in CSS or text, or distort its aspect ratio.
+- Distort a configured logo's aspect ratio, or present the old "Twin for Travel" badge as the
+  Agyptenzeitreisen logo (see `public/brand/README.md`).
 - Build payments or a booking engine without an explicit request.
 - Add dependencies that the platform already covers.
 
 ## 25. Current implementation status
 
-Phases 0–9 are complete and Phase 10 is partial: the public site, the admin dashboard,
-the API, image handling, i18n/RTL, SEO and accessibility are all delivered and were
-verified against a real MongoDB and a real browser. The one outstanding item is the
-**automated test suite** — `docs/TESTING.md` holds the manual matrix in the meantime.
+Phases 0–10 of the original build plus the relaunch phases 11–15 (German/English, redesign,
+reservation requests and availability settings, review platforms, migration and tests) are
+delivered. They were verified against a real MongoDB and a real browser; see
+`docs/IMPLEMENTATION_PLAN.md` (the authoritative status board) and `docs/TESTING.md`.
 
-`docs/IMPLEMENTATION_PLAN.md` is the authoritative status board — update it as work lands.
+Open items: browser end-to-end automation, a real Agyptenzeitreisen logo file, and German
+translations of any Arabic-only content reported by the migration.
 
 ## 26. Future planned work
 
-- Automated tests (Vitest + Playwright) wired into `npm run check`.
-- Reservation requests persisted as a `ReservationRequest` entity with an admin inbox, if the
-  business outgrows the WhatsApp hand-off.
+- Playwright end-to-end tests wired into `npm run check`.
+- E-mail notification to the office when a new reservation request arrives.
 - A second admin role (`editor`) once more than one person manages content.
 - Cloudinary transformation presets for responsive gallery derivatives.
 - Structured audit logging of admin mutations.
+
+## 27. Migration from the Arabic/English site
+
+`scripts/migrate-to-german.mjs` (`npm run migrate:german`, dry run by default,
+`-- --apply` to write):
+
+1. Backs up `trips` and `sitesettings` to `trips_backup_pre_de` / `sitesettings_backup_pre_de`
+   (never overwrites an existing backup).
+2. Adds an empty `de` value to every bilingual field that lacks one. English stays and is shown
+   in German pages until German text is written. **Arabic values are kept.**
+3. Drops the old text index on the Arabic trip fields.
+4. Renames the company from "Twin for Travel" (or an empty name) to "Agyptenzeitreisen".
+5. Reports fields that only have Arabic text, which need a German or English translation.
+
+It is idempotent. Reservation and review settings need no migration: missing values read as
+their defaults. Note that saving a trip or the settings in the dashboard writes `{ de, en }`
+objects, which drops that field's legacy `ar` value — the backup collections keep the
+original. Cookie names (`tft_session`, `tft_admin_locale`), the session issuer and the default
+database name are unchanged on purpose, so nobody is logged out and no data is orphaned.
+
+## 28. Reservation requests and availability
+
+- **Entity:** `ReservationRequest` (`src/modules/reservations/`, collection
+  `reservationrequests`): trip snapshot (id, slug, German title), name, phone (required),
+  e-mail (optional), travellers, preferred date (general enquiries), message, locale, status,
+  internal note.
+- **API:** `POST /api/reservations` (public), `GET /api/reservations?status=&page=` and
+  `PATCH /api/reservations/:id` (`status`, `adminNote`) — both admin-only. Errors:
+  `RESERVATIONS_UNAVAILABLE` (409), `TRIP_NOT_BOOKABLE` (409), `TRIP_NOT_FOUND` (404),
+  `RESERVATION_NOT_FOUND` (404), `VALIDATION_ERROR` (422, details are message keys),
+  `RATE_LIMITED` (429).
+- **Pages:** `/de/anfrage` (general) and `/de/reisen/<slug>/anfrage` (per trip, `noindex`);
+  admin `/admin/reservations`.
+- **Settings → Reservierungseinstellungen** (`SiteSettings.reservation`): `mode`
+  (`ALWAYS_OPEN` | `SCHEDULED` | `DISABLED`), `days` (ISO 1 = Monday … 7 = Sunday),
+  `startTime` (inclusive) / `endTime` (exclusive), `HH:mm`, same day only, `timezone` (IANA;
+  empty = `SITE_TIMEZONE`), `unavailableMessage` (`Localized`, optional custom text).
+- The setting controls **only when requests can be submitted** — never trip dates, seats or a
+  trip's own reservation window (which still applies on top: a trip outside its window shows
+  "not bookable"). Changes apply immediately; no redeploy.
+- Every submission passes, in order: same-origin → rate limit → honeypot → Zod → availability
+  gate → trip checks (published, bookable, enough seats).
+
+## 29. Review platforms
+
+- **Settings → Bewertungsplattformen** (`SiteSettings.reviewPlatforms`): `tripadvisor` and
+  `holidaycheck`, each `{ enabled, url }`. Enabling a platform requires a valid URL (§16).
+- Shown only when enabled **and** valid (`visibleReviewPlatforms`): in the footer, a homepage
+  section ("Lesen Sie, was unsere Gäste sagen") and the contact page. Hidden otherwise — no
+  empty or dead links. Both are off by default.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Lora, Source_Sans_3 } from 'next/font/google';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
 import '../globals.css';
@@ -38,6 +38,9 @@ const lora = Lora({
   variable: '--font-lora',
   display: 'swap',
 });
+
+/** Message namespaces used by client components on the public site. */
+const CLIENT_MESSAGE_NAMESPACES = ['common', 'nav', 'reservation', 'social', 'trips', 'errors'] as const;
 
 export const viewport: Viewport = {
   themeColor: '#ffffff',
@@ -102,11 +105,18 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
 
   setRequestLocale(locale);
 
-  const [t, settings, socialLinks] = await Promise.all([
+  const [t, settings, socialLinks, messages] = await Promise.all([
     getTranslations({ locale, namespace: 'common' }),
     getSiteSettings(),
     getEnabledSocialLinks(),
+    getMessages({ locale }),
   ]);
+
+  // Client components only need these namespaces; the admin catalogue and server-only
+  // page copy stay on the server.
+  const clientMessages = Object.fromEntries(
+    CLIENT_MESSAGE_NAMESPACES.map((namespace) => [namespace, messages[namespace]]),
+  );
 
   return (
     <html
@@ -115,7 +125,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       className={`${sourceSans.variable} ${lora.variable}`}
     >
       <body className="flex min-h-dvh flex-col bg-page text-ink antialiased">
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={clientMessages}>
           <a
             href="#main"
             className="sr-only rounded-md bg-secondary px-5 py-3 text-body font-semibold text-cream focus:not-sr-only focus:absolute focus:top-3 focus:z-100 focus:inline-block focus:start-3"
@@ -130,7 +140,11 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
           </main>
 
           <SiteFooter locale={locale as Locale} settings={settings} socialLinks={socialLinks} />
-          <FloatingContact settings={settings} socialLinks={socialLinks} />
+          <FloatingContact
+            whatsappNumber={settings.whatsappNumber}
+            whatsappMessage={settings.whatsappMessage}
+            socialLinks={socialLinks}
+          />
         </NextIntlClientProvider>
       </body>
     </html>

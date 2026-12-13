@@ -77,7 +77,7 @@ export async function findSettings(): Promise<SiteSettings | null> {
 export async function upsertSettings(input: UpdateSettingsInput): Promise<SiteSettings> {
   await connectToDatabase();
 
-  // Optional sections the request did not send stay as they are in the database.
+  // Fields the request did not send stay as they are in the database.
   const update = Object.fromEntries(
     Object.entries({ ...input, key: SITE_SETTINGS_KEY }).filter(([, value]) => value !== undefined),
   );
@@ -85,7 +85,7 @@ export async function upsertSettings(input: UpdateSettingsInput): Promise<SiteSe
   const document = await SiteSettingsModel.findOneAndUpdate(
     { key: SITE_SETTINGS_KEY },
     { $set: update },
-    { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true },
+    { returnDocument: 'after', upsert: true, runValidators: true, setDefaultsOnInsert: true },
   )
     .lean<SiteSettingsDocument>()
     .exec();

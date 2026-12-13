@@ -220,7 +220,8 @@
       "titleForTrip": "Anfrage: {trip}",
       "subtitle": "Füllen Sie das Formular aus – wir melden uns persönlich bei Ihnen. Die Anfrage ist kostenlos und unverbindlich.",
       "tripSummary": "Ihre ausgewählte Reise",
-      "noPayment": "Es erfolgt keine Zahlung im Internet. Alle Einzelheiten besprechen wir persönlich mit Ihnen."
+      "noPayment": "Es erfolgt keine Zahlung im Internet. Alle Einzelheiten besprechen wir persönlich mit Ihnen.",
+      "directTitle": "Direkter Kontakt"
     },
     "availability": {
       "disabled": "Zurzeit nehmen wir keine neuen Reservierungsanfragen entgegen. Bitte versuchen Sie es später erneut oder rufen Sie uns an.",
@@ -281,9 +282,18 @@
     "story": "Angefangen haben wir mit einer einzigen Reise und einer kleinen Gruppe von Gästen. Heute führen wir regelmäßig Reisen zu den schönsten Zielen Ägyptens durch. Geblieben ist unsere Arbeitsweise: jede Einzelheit im Voraus planen, bequeme Fahrzeuge wählen und unseren Gästen die Freiheit geben, das Land zu genießen, statt sich um die Organisation zu sorgen.",
     "valuesTitle": "Wofür wir stehen",
     "values": {
-      "comfort": { "title": "Komfort zuerst", "body": "Klimatisierte Fahrzeuge, realistische Zeitpläne und ausreichend Pausen." },
-      "clarity": { "title": "Volle Klarheit", "body": "Reiseverlauf, Preis und Leistungen stehen fest, bevor Sie anfragen." },
-      "care": { "title": "Persönliche Betreuung", "body": "Angenehme Gruppengrößen und direkter Kontakt zu jedem Gast." }
+      "comfort": {
+        "title": "Komfort zuerst",
+        "body": "Klimatisierte Fahrzeuge, realistische Zeitpläne und ausreichend Pausen."
+      },
+      "clarity": {
+        "title": "Volle Klarheit",
+        "body": "Reiseverlauf, Preis und Leistungen stehen fest, bevor Sie anfragen."
+      },
+      "care": {
+        "title": "Persönliche Betreuung",
+        "body": "Angenehme Gruppengrößen und direkter Kontakt zu jedem Gast."
+      }
     },
     "ctaTitle": "Möchten Sie mehr erfahren?",
     "ctaBody": "Rufen Sie uns an oder schreiben Sie uns – wir beantworten gern jede Frage."
@@ -364,12 +374,25 @@
       "title": "Vergangene Reisen",
       "description": "Ein Archiv unserer vergangenen Reisen mit Fotos von den Orten, die wir besucht haben."
     },
-    "about": { "title": "Über uns", "description": "Lernen Sie Agyptenzeitreisen kennen und erfahren Sie, wie wir unsere Ägyptenreisen planen und durchführen." },
-    "contact": { "title": "Kontakt", "description": "Erreichen Sie uns per Telefon, WhatsApp oder E-Mail – wir beraten Sie gern persönlich." },
-    "enquiry": { "title": "Anfrage", "description": "Senden Sie uns eine unverbindliche Anfrage für Ihre Reise nach Ägypten." }
+    "about": {
+      "title": "Über uns",
+      "description": "Lernen Sie Agyptenzeitreisen kennen und erfahren Sie, wie wir unsere Ägyptenreisen planen und durchführen."
+    },
+    "contact": {
+      "title": "Kontakt",
+      "description": "Erreichen Sie uns per Telefon, WhatsApp oder E-Mail – wir beraten Sie gern persönlich."
+    },
+    "enquiry": {
+      "title": "Anfrage",
+      "description": "Senden Sie uns eine unverbindliche Anfrage für Ihre Reise nach Ägypten."
+    }
   },
   "admin": {
-    "language": { "label": "Sprache", "de": "Deutsch", "en": "English" },
+    "language": {
+      "label": "Sprache",
+      "de": "Deutsch",
+      "en": "English"
+    },
     "login": {
       "dashboardLabel": "Verwaltung",
       "authorisedOnly": "Nur für berechtigte Mitarbeitende.",
@@ -401,13 +424,34 @@
       "snapshot": "Ein Überblick über Reisen und Anfragen auf der Webseite.",
       "newTrip": "Neue Reise",
       "cards": {
-        "total": { "label": "Reisen gesamt", "hint": "Alle Reisen in der Datenbank" },
-        "upcoming": { "label": "Demnächst", "hint": "Angekündigt und noch nicht gestartet" },
-        "completed": { "label": "Abgeschlossen", "hint": "Beendet und archiviert" },
-        "draft": { "label": "Entwürfe", "hint": "Für Besucher nicht sichtbar" },
-        "featured": { "label": "Empfohlen", "hint": "Auf der Startseite hervorgehoben" },
-        "published": { "label": "Veröffentlicht", "hint": "Auf der Webseite sichtbar" },
-        "newRequests": { "label": "Neue Anfragen", "hint": "Reservierungsanfragen, die noch niemand bearbeitet hat" }
+        "total": {
+          "label": "Reisen gesamt",
+          "hint": "Alle Reisen in der Datenbank"
+        },
+        "upcoming": {
+          "label": "Demnächst",
+          "hint": "Angekündigt und noch nicht gestartet"
+        },
+        "completed": {
+          "label": "Abgeschlossen",
+          "hint": "Beendet und archiviert"
+        },
+        "draft": {
+          "label": "Entwürfe",
+          "hint": "Für Besucher nicht sichtbar"
+        },
+        "featured": {
+          "label": "Empfohlen",
+          "hint": "Auf der Startseite hervorgehoben"
+        },
+        "published": {
+          "label": "Veröffentlicht",
+          "hint": "Auf der Webseite sichtbar"
+        },
+        "newRequests": {
+          "label": "Neue Anfragen",
+          "hint": "Reservierungsanfragen, die noch niemand bearbeitet hat"
+        }
       },
       "reservationsMode": "Reservierungsanfragen sind derzeit: {mode}",
       "nextDepartures": "Nächste Abreisen",
@@ -528,9 +572,15 @@
           "title": "Inhalt",
           "description": "Deutsch ist die Hauptsprache. Ist ein Feld in einer Sprache leer, wird die andere Sprache angezeigt."
         },
-        "images": { "title": "Bilder" },
-        "schedule": { "title": "Termine & Preise" },
-        "includes": { "title": "Leistungen der Reise" },
+        "images": {
+          "title": "Bilder"
+        },
+        "schedule": {
+          "title": "Termine & Preise"
+        },
+        "includes": {
+          "title": "Leistungen der Reise"
+        },
         "visibility": {
           "title": "Sichtbarkeit",
           "description": "Demnächst, laufend und abgeschlossen ergeben sich automatisch aus den Reisedaten. Wählen Sie Entwurf oder Abgesagt nur, um das zu übersteuern."
@@ -620,12 +670,16 @@
       "title": "Einstellungen",
       "description": "Firmendaten, Kontakt, Reservierungszeiten und Bewertungsplattformen. Änderungen sind sofort auf der Webseite sichtbar.",
       "sections": {
-        "company": { "title": "Unternehmen" },
+        "company": {
+          "title": "Unternehmen"
+        },
         "whatsapp": {
           "title": "WhatsApp",
           "description": "Die Nummer hinter der schwebenden Schaltfläche und den WhatsApp-Links auf den Reiseseiten."
         },
-        "contact": { "title": "Kontaktdaten" },
+        "contact": {
+          "title": "Kontaktdaten"
+        },
         "reservation": {
           "title": "Reservierungseinstellungen",
           "description": "Legt fest, wann Kunden über die Webseite Reservierungsanfragen senden können. Reisetermine, freie Plätze und der Anfragezeitraum einer Reise werden dadurch nicht verändert."

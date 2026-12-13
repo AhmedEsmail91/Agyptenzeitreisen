@@ -1,8 +1,8 @@
 # Testing
 
-No automated suite is committed yet (see "Next step" below). This is the manual
-matrix that must pass before a release, plus a record of what has been verified
-automatically during development.
+`npm test` runs the unit suites in `tests/` (Node's built-in `node:test`, part of
+`npm run check`). This document is the manual matrix that must pass before a release, plus a
+record of what has been verified against the running app.
 
 ---
 
@@ -13,7 +13,7 @@ npm install
 cp .env.example .env.local        # fill MONGODB_URI and AUTH_SECRET
 npm run create-admin -- --email you@example.com --name "Your Name"
 npm run seed                      # sample settings, social links and trips
-npm run dev                       # http://localhost:4500 → /ar
+npm run dev                       # http://localhost:4500 → /de
 ```
 
 `npm run seed -- --reset` clears trips, social links and settings first. It never
@@ -23,11 +23,11 @@ touches admin accounts.
 
 ## 2. Public site
 
-Run every row in **both** locales. Arabic is the default and must be checked first.
+Run every row in **both** locales. German is the default and must be checked first.
 
 | # | Check | Expected |
 | --- | --- | --- |
-| P1 | Visit `/` | Redirects to `/ar` |
+| P1 | Visit `/` | Redirects to `/de` |
 | P2 | `/ar` | `<html lang="ar" dir="rtl">`, layout mirrored |
 | P3 | `/en` | `<html lang="en" dir="ltr">` |
 | P4 | Locale switcher on a trip page | Stays on the same trip, keeps any query string |
@@ -106,14 +106,32 @@ re-running after significant UI work:
 - **Status lifecycle** — DRAFT/CANCELLED/derived transitions, through the API and
   through the admin UI.
 
-## 6. Next step: automating this
+## 6. Relaunch checks (German, reservations, reviews)
 
-Per CLAUDE.md §21, when automation is added:
+| # | Check | Expected |
+| --- | --- | --- |
+| R1 | `/ar`, `/ar/trips/<slug>`, `/ar/about` | Permanent redirect to `/de`, `/de/reisen/<slug>`, `/de/ueber-uns` |
+| R2 | Switch language on a trip page | Same trip at `/en/trips/<slug>`; back again to `/de/reisen/<slug>` |
+| R3 | View source of any page | `lang` matches; canonical + `hreflang` de, en, x-default |
+| R4 | Submit the enquiry form empty | Summary message, an error under each field, focus on the first one |
+| R5 | Submit with name, phone, consent | Success panel; request appears in `/admin/reservations` as *Neu* |
+| R6 | Request for a completed trip (API) | `409 TRIP_NOT_BOOKABLE` |
+| R7 | More travellers than free seats | Error "nicht genügend Plätze" under the field |
+| R8 | Settings → *Reservierungen deaktiviert* + custom text | Form replaced by the text plus phone/WhatsApp; API `409 RESERVATIONS_UNAVAILABLE` |
+| R9 | *Feste Zeiten* excluding today | Notice with next opening and hours in the business timezone; API 409 |
+| R10 | *Feste Zeiten* including now | Form shown; submission succeeds |
+| R11 | End time before start time / no days / bad timezone | `422` with a message on each field |
+| R12 | Tripadvisor URL `http://…` or another domain | `422`, nothing saved |
+| R13 | Enable Tripadvisor with a valid URL | Link in footer, homepage, contact; opens in a new tab |
+| R14 | Disable it | Disappears everywhere |
+| R15 | Inbox: change status, add note, save | Saved; badge and filter counts update after reload |
+| R16 | Nine submissions within 10 minutes from one address | Ninth gets `429` |
+| R17 | `npm run migrate:german` on an old database | Dry run writes nothing; `--apply` backs up, adds `de`, keeps `ar`; second run changes nothing |
 
-- **Vitest** for the pure units — `trip.service` status derivation and slug
-  resolution, the Zod schemas (especially that an update never resurrects a
-  default), `lib/utils/dates`, `slugify`, and `modules/media/image-inspect`.
-- **Playwright** for the flows in section 2 and the CRUD in section 3, in both
-  locales.
+All of R1–R17 were run against a production build, a real MongoDB 7 and Chromium during the
+relaunch.
 
-Wire whatever is added into `npm run check` so it runs with typecheck and lint.
+## 7. Next step: browser automation
+
+Add **Playwright** for sections 2, 3 and 6 in both locales and wire it into `npm run check`.
+New pure modules get a `tests/*.test.ts` suite (see CLAUDE.md §21).

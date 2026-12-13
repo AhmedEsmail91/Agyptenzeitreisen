@@ -1,17 +1,19 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
+import { ReviewPlatformLinks } from '@/components/reviews/ReviewPlatformLinks';
 import { PLATFORM_ICON } from '@/components/social/platform';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { buildAlternates } from '@/lib/seo/metadata';
 import { pickLocale } from '@/lib/utils/localized';
 import { buildWhatsappUrl, formatPhoneForDisplay } from '@/lib/utils/whatsapp';
-import { getSiteSettings } from '@/modules/settings/settings.service';
+import { getSiteSettings, getVisibleReviewPlatforms } from '@/modules/settings/settings.service';
 import { getEnabledSocialLinks } from '@/modules/social/social.service';
 
 export const dynamic = 'force-dynamic';
@@ -34,12 +36,14 @@ export default async function ContactPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const [settings, socialLinks, t, tSocial] = await Promise.all([
+  const [settings, socialLinks, t, tSocial, tReviews] = await Promise.all([
     getSiteSettings(),
     getEnabledSocialLinks(),
     getTranslations({ locale, namespace: 'contact' }),
     getTranslations({ locale, namespace: 'social' }),
+    getTranslations({ locale, namespace: 'home.reviews' }),
   ]);
+  const reviewPlatforms = getVisibleReviewPlatforms(settings);
 
   const message = settings.whatsappMessage[locale]?.trim() || tSocial('whatsappDefaultMessage');
   const whatsappUrl = settings.whatsappNumber
@@ -51,11 +55,24 @@ export default async function ContactPage({ params }: PageProps) {
 
   return (
     <>
-      <PageHeader eyebrow={tSocial('menuLabel')} title={t('title')} subtitle={t('subtitle')} />
+      <PageHeader eyebrow={t('eyebrow')} title={t('title')} subtitle={t('subtitle')} />
 
       <Container className="py-14">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
           <div className="space-y-6">
+            <div className="flex flex-col gap-4 rounded-lg border-2 border-primary/40 bg-surface-warm p-6 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 className="flex items-center gap-3 text-h3 font-display text-secondary">
+                  <Icon name="mail" size={24} className="text-primary-dark" />
+                  {t('enquiryTitle')}
+                </h2>
+                <p className="mt-2 text-body text-ink-soft">{t('enquiryBody')}</p>
+              </div>
+              <Button as={Link} href="/enquiry" variant="primary" className="shrink-0">
+                {t('enquiryCta')}
+              </Button>
+            </div>
+
             {whatsappUrl ? (
               <div className="rounded-lg border border-primary-muted/35 bg-surface p-6 shadow-card u-accent-frame">
                 <h2 className="flex items-center gap-3 text-h3 font-display text-secondary">
@@ -76,7 +93,7 @@ export default async function ContactPage({ params }: PageProps) {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  variant="primary"
+                  variant="outline"
                   className="mt-5"
                 >
                   <Icon name="whatsapp" size={19} />
@@ -133,30 +150,41 @@ export default async function ContactPage({ params }: PageProps) {
             </ul>
           </div>
 
-          {socialLinks.length > 0 ? (
-            <aside className="rounded-lg border border-sand bg-surface p-6 shadow-card">
-              <SectionHeading title={t('followTitle')} subtitle={t('followBody')} as="h2" />
+          <div className="flex flex-col gap-6">
+            {reviewPlatforms.length > 0 ? (
+              <aside className="rounded-lg border border-sand bg-surface-cool p-6">
+                <SectionHeading title={tReviews('title')} subtitle={tReviews('subtitle')} as="h2" />
+                <div className="mt-5">
+                  <ReviewPlatformLinks platforms={reviewPlatforms} locale={locale} variant="list" />
+                </div>
+              </aside>
+            ) : null}
 
-              <ul className="mt-6 space-y-2">
-                {socialLinks.map((link) => (
-                  <li key={link.id}>
-                    <a
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-3 rounded-md border border-sand px-4 py-3 text-body-sm font-semibold text-secondary transition-colors duration-150 hover:border-primary-muted hover:bg-primary-muted/8"
-                    >
-                      <Icon name={PLATFORM_ICON[link.platform]} size={19} className="text-primary-dark" />
-                      <span className="min-w-0 truncate">
-                        {link.label || tSocial(`platforms.${link.platform}`)}
-                      </span>
-                      <Icon name="arrow" size={16} flipRtl className="ms-auto shrink-0 text-sand-muted" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </aside>
-          ) : null}
+            {socialLinks.length > 0 ? (
+              <aside className="rounded-lg border border-sand bg-surface p-6 shadow-card">
+                <SectionHeading title={t('followTitle')} subtitle={t('followBody')} as="h2" />
+
+                <ul className="mt-6 space-y-2">
+                  {socialLinks.map((link) => (
+                    <li key={link.id}>
+                      <a
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-3 rounded-md border border-sand px-4 py-3 text-body-sm font-semibold text-secondary transition-colors duration-150 hover:border-primary-muted hover:bg-primary-muted/8"
+                      >
+                        <Icon name={PLATFORM_ICON[link.platform]} size={19} className="text-primary-dark" />
+                        <span className="min-w-0 truncate">
+                          {link.label || tSocial(`platforms.${link.platform}`)}
+                        </span>
+                        <Icon name="arrow" size={16} flipRtl className="ms-auto shrink-0 text-sand-muted" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+            ) : null}
+          </div>
         </div>
       </Container>
     </>

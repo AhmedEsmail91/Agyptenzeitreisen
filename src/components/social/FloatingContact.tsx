@@ -24,10 +24,13 @@ import type { Locale } from '@/i18n/routing';
  * the button simply doesn't render.
  */
 export function FloatingContact({
-  settings,
+  whatsappNumber,
+  whatsappMessage: configuredMessage,
   socialLinks,
 }: {
-  settings: SiteSettings;
+  /** Only the two fields this needs, so the rest of the settings never reach the browser. */
+  whatsappNumber: string;
+  whatsappMessage: SiteSettings['whatsappMessage'];
   socialLinks: SocialLink[];
 }) {
   const t = useTranslations('social');
@@ -35,10 +38,8 @@ export function FloatingContact({
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const whatsappMessage = settings.whatsappMessage[locale]?.trim() || t('whatsappDefaultMessage');
-  const whatsappUrl = settings.whatsappNumber
-    ? buildWhatsappUrl(settings.whatsappNumber, whatsappMessage)
-    : '';
+  const whatsappMessage = configuredMessage[locale]?.trim() || t('whatsappDefaultMessage');
+  const whatsappUrl = whatsappNumber ? buildWhatsappUrl(whatsappNumber, whatsappMessage) : '';
 
   // The floating menu duplicates WhatsApp, which already has its own button.
   const otherLinks = socialLinks.filter((link) => link.platform !== 'whatsapp');

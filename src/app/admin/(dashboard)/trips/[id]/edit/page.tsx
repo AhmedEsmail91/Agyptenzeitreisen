@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   try {
     const trip = await getTripByIdOrThrow(id);
-    return { title: `Edit · ${trip.title.en || trip.title.ar}` };
+    return { title: `Edit · ${trip.title.de || trip.title.en}` };
   } catch {
     return { title: 'Edit trip' };
   }
@@ -43,14 +43,14 @@ export default async function EditTripPage({ params }: PageProps) {
 
   return (
     <AdminPage
-      title={trip.title.en || trip.title.ar}
+      title={trip.title.de || trip.title.en}
       description={t('lastUpdated', {
         date: new Date(trip.updatedAt).toISOString().slice(0, 10),
       })}
       action={
         trip.published ? (
           <Link
-            href={`/ar/trips/${trip.slug}`}
+            href={`/de/reisen/${trip.slug}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-md border border-sand px-4 py-2.5 text-body-sm font-semibold text-secondary transition-colors duration-150 hover:border-primary-muted hover:bg-primary-muted/8"

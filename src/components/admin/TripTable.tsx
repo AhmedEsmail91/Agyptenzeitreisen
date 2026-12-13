@@ -63,7 +63,7 @@ export function TripTable({ initialTrips }: { initialTrips: TripWithDerived[] })
       if (visibility === 'featured' && !trip.featured) return false;
 
       if (!term) return true;
-      return [trip.title.en, trip.title.ar, trip.destination.en, trip.destination.ar, trip.slug]
+      return [trip.title.en, trip.title.de, trip.destination.en, trip.destination.de, trip.slug]
         .filter(Boolean)
         .some((value) => value.toLowerCase().includes(term));
     });
@@ -73,7 +73,7 @@ export function TripTable({ initialTrips }: { initialTrips: TripWithDerived[] })
     return [...filtered].sort((a, b) => {
       if (sortKey === 'price') return (a.price - b.price) * direction;
       if (sortKey === 'title') {
-        return (a.title.en || a.title.ar).localeCompare(b.title.en || b.title.ar) * direction;
+        return (a.title.de || a.title.en).localeCompare(b.title.de || b.title.en) * direction;
       }
       return (new Date(a.startDate).getTime() - new Date(b.startDate).getTime()) * direction;
     });
@@ -91,7 +91,7 @@ export function TripTable({ initialTrips }: { initialTrips: TripWithDerived[] })
 
       setTrips((current) => current.map((entry) => (entry.id === trip.id ? updated : entry)));
 
-      const title = updated.title.en || updated.title.ar;
+      const title = updated.title.de || updated.title.en;
       const noticeKey =
         field === 'published'
           ? updated.published
@@ -117,7 +117,7 @@ export function TripTable({ initialTrips }: { initialTrips: TripWithDerived[] })
     try {
       await api.delete(`/api/trips/${toDelete.id}`);
       setTrips((current) => current.filter((entry) => entry.id !== toDelete.id));
-      setNotice(t('notice.deleted', { title: toDelete.title.en || toDelete.title.ar }));
+      setNotice(t('notice.deleted', { title: toDelete.title.de || toDelete.title.en }));
       setToDelete(null);
       router.refresh();
     } catch (caught) {
@@ -261,7 +261,7 @@ export function TripTable({ initialTrips }: { initialTrips: TripWithDerived[] })
                         href={`/admin/trips/${trip.id}/edit`}
                         className="font-semibold text-secondary hover:text-primary-dark hover:underline"
                       >
-                        {trip.title.en || trip.title.ar}
+                        {trip.title.de || trip.title.en}
                       </Link>
                       <span className="block text-caption text-ink-soft">/{trip.slug}</span>
                     </td>
@@ -308,7 +308,7 @@ export function TripTable({ initialTrips }: { initialTrips: TripWithDerived[] })
                         <Link
                           href={`/admin/trips/${trip.id}/edit`}
                           className="rounded-md p-2 text-ink-soft transition-colors duration-150 hover:bg-surface-sunk hover:text-secondary"
-                          aria-label={t('editAction', { title: trip.title.en || trip.title.ar })}
+                          aria-label={t('editAction', { title: trip.title.de || trip.title.en })}
                         >
                           <Icon name="image" size={17} />
                         </Link>
@@ -317,7 +317,7 @@ export function TripTable({ initialTrips }: { initialTrips: TripWithDerived[] })
                           type="button"
                           onClick={() => setToDelete(trip)}
                           disabled={busy}
-                          aria-label={t('deleteAction', { title: trip.title.en || trip.title.ar })}
+                          aria-label={t('deleteAction', { title: trip.title.de || trip.title.en })}
                           className="rounded-md p-2 text-ink-soft transition-colors duration-150 hover:bg-danger/10 hover:text-danger disabled:opacity-50"
                         >
                           <Icon name="trash" size={17} />
@@ -340,7 +340,7 @@ export function TripTable({ initialTrips }: { initialTrips: TripWithDerived[] })
         title={t('deleteDialog.title')}
         description={
           toDelete
-            ? t('deleteDialog.description', { title: toDelete.title.en || toDelete.title.ar })
+            ? t('deleteDialog.description', { title: toDelete.title.de || toDelete.title.en })
             : ''
         }
         cancelLabel={tConfirm('cancel')}

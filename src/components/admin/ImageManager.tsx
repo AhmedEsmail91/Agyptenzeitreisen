@@ -18,7 +18,7 @@ function toTripImage(file: StoredFile): TripImage {
   return {
     url: file.url,
     storageKey: file.key,
-    alt: { ar: '', en: '' },
+    alt: { de: '', en: '' },
     width: file.width,
     height: file.height,
   };
@@ -91,7 +91,7 @@ export function ImageManager({
     onGalleryChange(next);
   }
 
-  function updateAlt(index: number, locale: 'ar' | 'en', value: string) {
+  function updateAlt(index: number, locale: 'de' | 'en', value: string) {
     onGalleryChange(
       gallery.map((image, position) =>
         position === index ? { ...image, alt: { ...image.alt, [locale]: value } } : image,
@@ -133,14 +133,14 @@ export function ImageManager({
               </label>
 
               <label className="text-caption font-semibold text-secondary">
-                {t('altAr')}
+                {t('altDe')}
                 <Input
                   dir="rtl"
-                  value={cover.alt.ar}
+                  value={cover.alt.de}
                   onChange={(event) =>
-                    onCoverChange({ ...cover, alt: { ...cover.alt, ar: event.target.value } })
+                    onCoverChange({ ...cover, alt: { ...cover.alt, de: event.target.value } })
                   }
-                  placeholder={t('altPlaceholderAr')}
+                  placeholder={t('altPlaceholderDe')}
                   className="mt-1"
                 />
               </label>
@@ -226,9 +226,9 @@ export function ImageManager({
                   />
                   <Input
                     dir="rtl"
-                    value={image.alt.ar}
-                    onChange={(event) => updateAlt(index, 'ar', event.target.value)}
-                    placeholder={t('altAr')}
+                    value={image.alt.de}
+                    onChange={(event) => updateAlt(index, 'de', event.target.value)}
+                    placeholder={t('altDe')}
                   />
                 </div>
               </li>

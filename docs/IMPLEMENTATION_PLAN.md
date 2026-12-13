@@ -1,4 +1,7 @@
-# Implementation Plan — Twin for Travel
+# Implementation Plan — Agyptenzeitreisen
+
+> Phases 0–10 built the original Arabic/English site ("Twin for Travel"). Phases 11–15 are
+> the Agyptenzeitreisen relaunch.
 
 Living document. Phase status is updated as work lands; it must always describe the **actual**
 state of the repository, not the intended one.
@@ -215,8 +218,8 @@ locale-correct.
 - [x] Verified against a real MongoDB and a real browser: auth, CSRF, trip CRUD,
       validation, upload rejection, status lifecycle, settings propagation
 - [x] Layout/accessibility sweep — 10 pages × 6 widths, no issues
-- [ ] **Automated suite (Vitest + Playwright) wired into `npm run check`** — not done;
-      this is the one outstanding item, tracked in CLAUDE.md §26
+- [x] Unit tests wired into `npm run check` — delivered in Phase 15 with `node:test`
+- [ ] Browser end-to-end automation (Playwright) — tracked in CLAUDE.md §26
 
 **Dependencies.** all
 
@@ -224,13 +227,61 @@ locale-correct.
 
 ---
 
+## PHASE 11 — German/English languages — `DONE`
+
+- [x] Locales `de` (default) and `en`; Arabic removed from routing, messages and fonts
+- [x] Localised German pathnames (`/de/reisen`, `/de/ueber-uns`, `/de/kontakt`, `/de/anfrage`, …)
+- [x] Language switcher with full words that keeps the current page and its parameters
+- [x] `lang`, canonical, `hreflang` (de/en/x-default) on every page and in the sitemap
+- [x] Permanent redirects from the old `/ar/...` URLs
+- [x] All UI copy, validation, errors, success messages and SEO texts in both languages
+- [x] Admin dashboard language toggle switched to de/en (default German)
+- [x] `Localized` content shape `{ de, en }`, slugs from German titles
+
+## PHASE 12 — Bright redesign for older travellers — `DONE`
+
+- [x] Palette: primary copper `#b1652a` + secondary night blue `#243556`, blended neutrals
+- [x] 18px body text, larger controls (≥ 44px; form fields 56px), 3px focus outline
+- [x] White header with phone and language switch, visible "Jetzt anfragen" button
+- [x] Split hero, "So reservieren Sie Ihre Reise" steps, trust section, readable trip cards
+- [x] Placeholder pictogram instead of the previous brand's logo (see `public/brand/README.md`)
+
+## PHASE 13 — Reservation requests and availability settings — `DONE`
+
+- [x] `ReservationRequest` module (model, schema, repository, service, controller, routes)
+- [x] Public form `/de/anfrage` and `/de/reisen/<slug>/anfrage`, with honeypot and rate limit
+- [x] Admin inbox `/admin/reservations` with status filter, status workflow and internal notes
+- [x] Settings → Reservierungseinstellungen: Always open / Scheduled / Disabled, days, hours,
+      timezone, custom message; enforced on the server in the business timezone
+- [x] Overview shows new requests and the current reservation mode
+
+## PHASE 14 — Review platforms — `DONE`
+
+- [x] Settings → Bewertungsplattformen: Tripadvisor and HolidayCheck, URL + on/off each
+- [x] Server-side URL validation (https, platform domain, no credentials)
+- [x] Footer, homepage trust section and contact page; hidden when off or invalid
+- [x] No ratings, counts or quotes; no trademark logos
+
+## PHASE 15 — Migration, tests and verification — `DONE`
+
+- [x] `scripts/migrate-to-german.mjs` — dry run, backup, idempotent, keeps Arabic values;
+      verified against data created by the previous seed script
+- [x] Seed rewritten in German/English with EUR prices
+- [x] `node:test` suites (availability, review URLs, slugs) in `npm run check`
+- [x] `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` clean
+- [x] Verified against a real MongoDB and a real browser: localised routes and redirects,
+      hreflang, language switch, form validation and success, honeypot, rate limit, all three
+      reservation modes, review-URL validation, admin auth, inbox status updates
+- [ ] Playwright automation of the above
+
+---
+
 ## Deliberately out of scope
 
 Documented so nobody mistakes them for gaps:
 
-- Online payment. Not requested. Reservation is a WhatsApp/contact hand-off.
-- A booking engine with seat holds and confirmations. The service layer keeps `availableSeats`
-  and the reservation window so one can be added later without touching the UI.
-- Automated test suite. See `docs/TESTING.md` for the manual matrix and the recommended
-  next step (Vitest for services/schemas, Playwright for the two locales).
+- Online payment. Explicitly excluded. Reservation requests are confirmed personally.
+- A booking engine with seat holds. A request never changes `availableSeats`; staff adjust
+  seats by hand after confirming.
+- Displaying review scores or testimonials. Only links to the real platforms are shown.
 - Multi-admin roles beyond `admin`. The `role` field exists; no second role is used yet.

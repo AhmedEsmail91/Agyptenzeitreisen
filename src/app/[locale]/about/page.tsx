@@ -8,6 +8,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Logo } from '@/components/ui/Logo';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { SITE } from '@/config/site';
 import type { Locale } from '@/i18n/routing';
 import { buildAlternates } from '@/lib/seo/metadata';
 import { pickLocale } from '@/lib/utils/localized';
@@ -41,7 +42,7 @@ export default async function AboutPage({ params }: PageProps) {
     getTranslations({ locale, namespace: 'about' }),
   ]);
 
-  const companyName = pickLocale(settings.companyName, locale);
+  const companyName = pickLocale(settings.companyName, locale) || SITE.name;
   // The admin's own "about" text wins; the translated copy is the fallback.
   const story = pickLocale(settings.about, locale) || t('story');
 

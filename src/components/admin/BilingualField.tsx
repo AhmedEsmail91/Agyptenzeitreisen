@@ -5,20 +5,20 @@ import { useId, useState } from 'react';
 
 import { Input, Textarea } from '@/components/ui/Input';
 import { cn } from '@/lib/utils/cn';
-import type { Localized } from '@/types/common';
+import type { Localized, LocalizedList } from '@/types/common';
 
-type Language = 'ar' | 'en';
+type Language = 'de' | 'en';
 
-const LANGUAGES: { code: Language; label: string; dir: 'rtl' | 'ltr' }[] = [
-  { code: 'ar', label: 'العربية', dir: 'rtl' },
-  { code: 'en', label: 'English', dir: 'ltr' },
+const LANGUAGES: { code: Language; label: string }[] = [
+  { code: 'de', label: 'Deutsch' },
+  { code: 'en', label: 'English' },
 ];
 
 /**
  * One bilingual content field, with a tab per language.
  *
- * Arabic is first because it is the site's default locale, and the Arabic input is
- * `dir="rtl"` so the editor types in the direction the visitor will read.
+ * German is first because it is the site's default locale; English is the second
+ * language. When English is left empty the site falls back to the German text.
  * The other language's content is kept mounted, so switching tabs never loses a
  * half-typed draft.
  */
@@ -41,11 +41,11 @@ export function BilingualField({
   hint?: string;
   error?: string;
   required?: boolean;
-  placeholder?: { ar?: string; en?: string };
+  placeholder?: { de?: string; en?: string };
 }) {
   const id = useId();
   const t = useTranslations('admin.bilingualField');
-  const [active, setActive] = useState<Language>('ar');
+  const [active, setActive] = useState<Language>('de');
   const errorId = error ? `${id}-error` : undefined;
   const hintId = hint ? `${id}-hint` : undefined;
 
@@ -107,7 +107,7 @@ export function BilingualField({
         >
           <Control
             id={language.code === active ? id : undefined}
-            dir={language.dir}
+            dir="ltr"
             lang={language.code}
             rows={multiline ? rows : undefined}
             value={value[language.code] ?? ''}
@@ -148,15 +148,15 @@ export function BilingualListField({
   placeholder,
 }: {
   label: string;
-  value: { ar: string[]; en: string[] };
-  onChange: (value: { ar: string[]; en: string[] }) => void;
+  value: LocalizedList;
+  onChange: (value: LocalizedList) => void;
   hint?: string;
-  placeholder?: { ar?: string; en?: string };
+  placeholder?: { de?: string; en?: string };
 }) {
   const t = useTranslations('admin.bilingualField');
 
   const asText: Localized = {
-    ar: value.ar.join('\n'),
+    de: value.de.join('\n'),
     en: value.en.join('\n'),
   };
 
@@ -170,7 +170,7 @@ export function BilingualListField({
       placeholder={placeholder}
       onChange={(next) =>
         onChange({
-          ar: splitLines(next.ar),
+          de: splitLines(next.de),
           en: splitLines(next.en),
         })
       }
