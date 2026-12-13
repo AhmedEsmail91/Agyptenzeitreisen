@@ -8,7 +8,7 @@ import { RESERVATION_STATUSES } from './reservation.types';
  * Validation for reservation requests.
  *
  * The public schema's messages are *keys*, not sentences: the form shows customers
- * German or English text from `reservationForm.errors.<key>` in the message
+ * German or English text from `reservation.errors.<key>` in the message
  * catalogues, so one server-side rule produces a correctly translated message in
  * either language. The same schema runs on the server for every submission — the
  * browser's checks are only for convenience.

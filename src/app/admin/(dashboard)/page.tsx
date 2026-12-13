@@ -7,6 +7,8 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { getAdminLocale } from '@/i18n/admin-locale';
 import { requireAdmin } from '@/modules/auth/auth.service';
+import { getReservationCounts } from '@/modules/reservations/reservation.service';
+import { getReservationAvailability } from '@/modules/settings/settings.service';
 import { getTripCounts, listUpcomingTrips } from '@/modules/trips/trip.service';
 
 export const dynamic = 'force-dynamic';
@@ -27,11 +29,15 @@ const CARD_KEYS: { countKey: string; messageKey: string; icon: IconName }[] = [
 export default async function AdminOverviewPage() {
   const admin = await requireAdmin();
   const locale = await getAdminLocale();
-  const [t, counts, upcoming] = await Promise.all([
+  const [t, tMode, counts, upcoming, reservationCounts, { settings, availability }] = await Promise.all([
     getTranslations({ locale, namespace: 'admin.overview' }),
+    getTranslations({ locale, namespace: 'admin.settings.reservation' }),
     getTripCounts(),
     listUpcomingTrips(5),
+    getReservationCounts(),
+    getReservationAvailability(),
   ]);
+  const newRequests = reservationCounts.NEW ?? 0;
 
   return (
     <AdminPage
@@ -44,6 +50,37 @@ export default async function AdminOverviewPage() {
         </Button>
       }
     >
+      <div className="mb-6 grid gap-4 md:grid-cols-2">
+        <Link
+          href="/admin/reservations?status=NEW"
+          className="flex items-center justify-between gap-4 rounded-lg border-2 border-primary/40 bg-surface-warm p-5 transition-colors duration-150 hover:border-primary"
+        >
+          <span className="min-w-0">
+            <span className="block text-caption font-semibold text-ink-soft">{t('cards.newRequests.label')}</span>
+            <span className="u-numeric mt-1 block text-h2 font-bold text-primary-dark">{newRequests}</span>
+            <span className="block text-caption text-ink-soft">{t('cards.newRequests.hint')}</span>
+          </span>
+          <Icon name="clipboard" size={28} className="shrink-0 text-primary" />
+        </Link>
+        <Link
+          href="/admin/settings#reservation"
+          className="flex items-center gap-4 rounded-lg border border-sand bg-surface-cool p-5 transition-colors duration-150 hover:border-secondary"
+        >
+          <span
+            aria-hidden
+            className={`size-3 shrink-0 rounded-full ${availability.open ? 'bg-success' : 'bg-danger'}`}
+          />
+          <span className="min-w-0 text-body-sm">
+            <span className="block font-semibold text-secondary">
+              {t('reservationsMode', { mode: tMode(`modes.${settings.reservation.mode}`) })}
+            </span>
+            <span className="block text-ink-soft">
+              {tMode('statusNow', { state: availability.open ? tMode('stateOpen') : tMode('stateClosed') })}
+            </span>
+          </span>
+        </Link>
+      </div>
+
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {CARD_KEYS.map((card) => (
           <li
@@ -100,7 +137,7 @@ export default async function AdminOverviewPage() {
                 >
                   <span className="min-w-0">
                     <span className="block truncate text-body-sm font-semibold text-secondary">
-                      {trip.title.en || trip.title.ar}
+                      {trip.title.de || trip.title.en}
                     </span>
                     <span className="u-numeric block text-caption text-ink-soft">
                       {new Date(trip.startDate).toISOString().slice(0, 10)} ·{' '}

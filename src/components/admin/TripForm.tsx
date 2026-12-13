@@ -46,8 +46,8 @@ type TripFormState = {
   displayOrder: string;
 };
 
-const EMPTY_LOCALIZED: Localized = { ar: '', en: '' };
-const EMPTY_LIST: LocalizedList = { ar: [], en: [] };
+const EMPTY_LOCALIZED: Localized = { de: '', en: '' };
+const EMPTY_LIST: LocalizedList = { de: [], en: [] };
 
 function initialState(trip?: TripWithDerived): TripFormState {
   return {
@@ -195,7 +195,7 @@ export function TripForm({ trip }: { trip?: TripWithDerived }) {
           value={state.title}
           onChange={(value) => set('title', value)}
           error={fieldErrors.title}
-          placeholder={{ ar: t('fields.titlePlaceholderAr'), en: t('fields.titlePlaceholderEn') }}
+          placeholder={{ de: t('fields.titlePlaceholderDe'), en: t('fields.titlePlaceholderEn') }}
         />
 
         <Field
@@ -227,7 +227,7 @@ export function TripForm({ trip }: { trip?: TripWithDerived }) {
           onChange={(value) => set('destination', value)}
           error={fieldErrors.destination}
           placeholder={{
-            ar: t('fields.destinationPlaceholderAr'),
+            de: t('fields.destinationPlaceholderDe'),
             en: t('fields.destinationPlaceholderEn'),
           }}
         />
@@ -401,7 +401,7 @@ export function TripForm({ trip }: { trip?: TripWithDerived }) {
           value={state.entertainment}
           onChange={(value) => set('entertainment', value)}
           placeholder={{
-            ar: t('fields.activitiesPlaceholderAr'),
+            de: t('fields.activitiesPlaceholderDe'),
             en: t('fields.activitiesPlaceholderEn'),
           }}
         />

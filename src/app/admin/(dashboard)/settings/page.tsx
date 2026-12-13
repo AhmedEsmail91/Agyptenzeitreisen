@@ -5,7 +5,8 @@ import { AdminPage } from '@/components/admin/AdminPage';
 import { SettingsForm } from '@/components/admin/SettingsForm';
 import { getAdminLocale } from '@/i18n/admin-locale';
 import { requireAdmin } from '@/modules/auth/auth.service';
-import { getSiteSettingsForAdmin } from '@/modules/settings/settings.service';
+import { env } from '@/config/env';
+import { evaluateAvailability, getSiteSettingsForAdmin } from '@/modules/settings/settings.service';
 
 export const metadata: Metadata = { title: 'Settings' };
 export const dynamic = 'force-dynamic';
@@ -20,7 +21,11 @@ export default async function AdminSettingsPage() {
 
   return (
     <AdminPage title={t('title')} description={t('description')}>
-      <SettingsForm settings={settings} />
+      <SettingsForm
+        settings={settings}
+        defaultTimezone={env.SITE_TIMEZONE}
+        acceptingNow={evaluateAvailability(settings.reservation).open}
+      />
     </AdminPage>
   );
 }
