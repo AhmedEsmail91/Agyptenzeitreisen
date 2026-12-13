@@ -1,5 +1,5 @@
 /**
- * Seeds site settings, social links and a few bilingual trips so the site can be
+ * Seeds site settings, social links and a few German/English trips so the site can be
  * demonstrated and smoke-tested without hand-entering content.
  *
  *   npm run seed            # insert only what is missing
@@ -28,8 +28,8 @@ const day = (offsetDays) => {
   return date;
 };
 
-const L = (ar, en) => ({ ar, en });
-const LL = (ar, en) => ({ ar, en });
+const L = (de, en) => ({ de, en });
+const LL = (de, en) => ({ de, en });
 
 /*
  * Cover images come from Unsplash's CDN, which is allow-listed in next.config.ts.
@@ -38,159 +38,150 @@ const LL = (ar, en) => ({ ar, en });
  */
 const photo = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1600&q=70`;
 
-const image = (id, ar, en) => ({
+const image = (id, de, en) => ({
   url: photo(id),
   storageKey: `seed/${id}`,
-  alt: L(ar, en),
+  alt: L(de, en),
   width: 1600,
   height: 1067,
 });
 
 const trips = [
   {
-    slug: 'alexandria-day-trip',
-    title: L('رحلة الإسكندرية', 'Alexandria Day Trip'),
+    slug: 'nilkreuzfahrt-luxor-assuan',
+    title: L('Nilkreuzfahrt von Luxor nach Assuan', 'Nile Cruise from Luxor to Aswan'),
     shortDescription: L(
-      'يوم كامل بين القلعة والمسرح الروماني والمكتبة وعمود السواري.',
-      'A full day across the Citadel, the Roman Theatre, the Library and Pompey’s Pillar.',
+      'Acht ruhige Tage auf dem Nil mit deutschsprachiger Reiseleitung – Karnak, Tal der Könige, Edfu, Kom Ombo und Philae.',
+      'Eight unhurried days on the Nile with a German-speaking guide – Karnak, the Valley of the Kings, Edfu, Kom Ombo and Philae.',
     ),
     description: L(
-      'رحلة يوم واحد إلى عروس البحر المتوسط.\n\nننطلق مبكرًا من القاهرة بسيارة خاصة مكيّفة، ونبدأ بقلعة قايتباي المطلة على الميناء الشرقي، ثم المسرح الروماني، فمكتبة الإسكندرية الحديثة، وننهي اليوم عند عمود السواري.\n\nالبرنامج مصمم ليكون مريحًا: توقيتات واقعية، استراحات كافية، ووقت حر على الكورنيش قبل العودة.',
-      'A single day in the Mediterranean’s old capital.\n\nWe leave Cairo early in a private air-conditioned car and begin at the Citadel of Qaitbay overlooking the Eastern Harbour, then the Roman Theatre, then the modern Bibliotheca Alexandrina, finishing at Pompey’s Pillar.\n\nThe schedule is built to be comfortable: realistic timings, proper rest stops, and free time on the Corniche before the drive back.',
+      'Eine Reise im angenehmen Tempo.\n\nIn Luxor besuchen wir den Karnak-Tempel, den Luxor-Tempel und das Tal der Könige. An Bord eines komfortablen Nilschiffs fahren wir dann gemächlich nach Süden, mit Stopps in Edfu und Kom Ombo. In Assuan erwarten Sie der Philae-Tempel und eine Feluken-Fahrt bei Sonnenuntergang.\n\nDie Ausflüge sind so geplant, dass genügend Pausen bleiben. Ihre Reiseleitung spricht Deutsch und ist während der ganzen Reise für Sie da.',
+      'A journey at a comfortable pace.\n\nIn Luxor we visit Karnak, Luxor Temple and the Valley of the Kings. Aboard a comfortable Nile ship we then sail gently south, stopping at Edfu and Kom Ombo. In Aswan, the Temple of Philae and a felucca ride at sunset await.\n\nExcursions are planned with plenty of breaks. Your guide speaks German and is with you for the whole journey.',
     ),
-    destination: L('الإسكندرية', 'Alexandria'),
-    location: L('القلعة، المسرح الروماني، المكتبة', 'Citadel, Roman Theatre, Library'),
-    meetingPoint: L(
-      'أمام محطة مترو الدقي، الساعة 6:30 صباحًا.',
-      'Outside Dokki metro station at 6:30 am.',
-    ),
+    destination: L('Luxor & Assuan', 'Luxor & Aswan'),
+    location: L('Karnak, Tal der Könige, Edfu, Kom Ombo, Philae', 'Karnak, Valley of the Kings, Edfu, Kom Ombo, Philae'),
+    meetingPoint: L('Flughafen Luxor – Sie werden am Ausgang abgeholt.', 'Luxor airport – you are met at the exit.'),
     transportation: L(
-      'سيارة ملاكي خاصة مكيّفة حتى 4 ركاب، أو ميتسوبيشي إكسباندر حتى 7 ركاب. السائق يتحدث الإنجليزية.',
-      'A private air-conditioned car for up to 4 passengers, or a Mitsubishi Xpander for up to 7. The driver speaks English.',
+      'Klimatisierter Reisebus für alle Ausflüge, Nilschiff der gehobenen Mittelklasse.',
+      'An air-conditioned coach for every excursion and an upper-mid-range Nile ship.',
     ),
     entertainment: LL(
-      ['جولة داخل قلعة قايتباي', 'زيارة مكتبة الإسكندرية', 'وقت حر على الكورنيش', 'غداء أسماك طازجة'],
-      ['Tour inside the Citadel of Qaitbay', 'Visit to the Bibliotheca Alexandrina', 'Free time on the Corniche', 'Fresh seafood lunch'],
+      ['Führung durch den Karnak-Tempel', 'Besuch im Tal der Könige', 'Feluken-Fahrt in Assuan', 'Abendessen an Deck'],
+      ['Guided tour of Karnak Temple', 'Visit to the Valley of the Kings', 'Felucca ride in Aswan', 'Dinner on deck'],
     ),
     includedServices: LL(
-      ['المواصلات ذهابًا وعودة', 'سائق بخبرة سياحية', 'الوقود ورسوم الطريق', 'مياه معدنية'],
-      ['Return transport', 'An experienced tourism driver', 'Fuel and road tolls', 'Bottled water'],
+      ['7 Nächte an Bord mit Vollpension', 'Deutschsprachige Reiseleitung', 'Alle Eintrittsgelder laut Programm', 'Transfers ab/bis Flughafen'],
+      ['7 nights on board, full board', 'German-speaking guide', 'All entrance fees in the programme', 'Airport transfers'],
     ),
     excludedServices: LL(
-      ['تذاكر دخول الأماكن الأثرية', 'الوجبات والمشروبات', 'الإكراميات'],
-      ['Entrance tickets to the sites', 'Meals and drinks', 'Gratuities'],
+      ['Internationale Flüge', 'Visum für Ägypten', 'Getränke und Trinkgelder'],
+      ['International flights', 'Egyptian visa', 'Drinks and gratuities'],
     ),
     importantNotes: LL(
-      ['يرجى إحضار بطاقة الرقم القومي أو جواز السفر.', 'ارتداء حذاء مريح للمشي.'],
-      ['Please bring your national ID or passport.', 'Wear comfortable walking shoes.'],
+      ['Ihr Reisepass muss noch mindestens 6 Monate gültig sein.', 'Bequeme Schuhe und eine Kopfbedeckung werden empfohlen.'],
+      ['Your passport must be valid for at least six more months.', 'Comfortable shoes and a sun hat are recommended.'],
     ),
     reservationInformation: L(
-      'يتم تأكيد الحجز بدفع عربون 25% عبر واتساب، والباقي يوم الرحلة.',
-      'A 25% deposit confirms the booking over WhatsApp; the balance is paid on the day.',
+      'Nach Ihrer Anfrage rufen wir Sie an und besprechen alle Einzelheiten. Verbindlich wird die Reservierung erst nach diesem Gespräch.',
+      'After your enquiry we call you to talk through the details. The reservation only becomes binding after that conversation.',
     ),
-    coverImage: image('1568322445389-f64ac2515020', 'ساحل الإسكندرية', 'The Alexandria coastline'),
+    coverImage: image('1553913861-c0fddf2619ee', 'Tempel in Luxor', 'The temples of Luxor'),
     gallery: [
-      image('1539768942893-daf53e448371', 'قلعة قايتباي', 'The Citadel of Qaitbay'),
-      image('1572252009286-268acec5ca0a', 'كورنيش الإسكندرية', 'The Corniche'),
+      image('1544735716-392fe2489ffa', 'Der Nil bei Assuan', 'The Nile at Aswan'),
+      image('1523482580672-f109ba8cb9be', 'Feluke auf dem Nil', 'A felucca on the Nile'),
     ],
-    startDate: day(24),
-    endDate: day(24),
-    reservationStartDate: day(-3),
-    reservationEndDate: day(21),
-    price: 3400,
-    currency: 'EGP',
-    capacity: 16,
-    availableSeats: 9,
+    startDate: day(45),
+    endDate: day(52),
+    reservationStartDate: day(-10),
+    reservationEndDate: day(30),
+    price: 1490,
+    currency: 'EUR',
+    capacity: 24,
+    availableSeats: 11,
     status: 'UPCOMING',
     published: true,
     featured: true,
     displayOrder: 1,
   },
   {
-    slug: 'dahshur-and-memphis',
-    title: L('دهشور ومنف وسقارة', 'Dahshur, Memphis & Saqqara'),
+    slug: 'kairo-und-gizeh',
+    title: L('Kairo & die Pyramiden von Gizeh', 'Cairo & the Pyramids of Giza'),
     shortDescription: L(
-      'الأهرامات التي سبقت الجيزة — الهرم المنحني والهرم الأحمر.',
-      'The pyramids that came before Giza — the Bent Pyramid and the Red Pyramid.',
+      'Fünf Tage in Kairo: Pyramiden, Sphinx, Ägyptisches Museum und die Altstadt – mit Hotel in Gehweite zum Nil.',
+      'Five days in Cairo: the Pyramids, the Sphinx, the Egyptian Museum and the old city – with a hotel close to the Nile.',
     ),
     description: L(
-      'يوم بين ثلاث محطات تحكي بداية بناء الأهرامات.\n\nنبدأ بسقارة والهرم المدرج، ثم منف عاصمة مصر القديمة، وننتهي بدهشور حيث الهرم المنحني والهرم الأحمر — أقل زحامًا من الجيزة وأكثر هدوءًا للتصوير.',
-      'A day across three sites that tell the story of how pyramid building began.\n\nWe start at Saqqara and the Step Pyramid, continue to Memphis, ancient Egypt’s first capital, and finish at Dahshur with the Bent and Red Pyramids — quieter than Giza and far better for photographs.',
+      'Die großen Klassiker Ägyptens, entspannt erlebt.\n\nWir besuchen die Pyramiden von Gizeh und die Sphinx am frühen Morgen, wenn es noch ruhig und kühl ist. Im Großen Ägyptischen Museum sehen Sie die Schätze des Tutanchamun. Ein Spaziergang durch das islamische Kairo und den Khan-el-Khalili-Basar rundet die Reise ab.',
+      'Egypt’s great classics, at an easy pace.\n\nWe visit the Pyramids of Giza and the Sphinx early in the morning, while it is still quiet and cool. At the Grand Egyptian Museum you see the treasures of Tutankhamun. A walk through Islamic Cairo and the Khan el-Khalili bazaar rounds off the trip.',
     ),
-    destination: L('دهشور', 'Dahshur'),
-    location: L('سقارة، منف، دهشور', 'Saqqara, Memphis, Dahshur'),
-    meetingPoint: L('من الفندق أو أي عنوان داخل القاهرة والجيزة.', 'Hotel pickup anywhere in Cairo or Giza.'),
-    transportation: L('سيارة خاصة مكيّفة مع سائق.', 'A private air-conditioned car with driver.'),
+    destination: L('Kairo', 'Cairo'),
+    location: L('Gizeh, Großes Ägyptisches Museum, Altstadt', 'Giza, Grand Egyptian Museum, old Cairo'),
+    meetingPoint: L('Flughafen Kairo – Sie werden am Ausgang abgeholt.', 'Cairo airport – you are met at the exit.'),
+    transportation: L('Klimatisierter Kleinbus mit Fahrer.', 'An air-conditioned minibus with driver.'),
     entertainment: LL(
-      ['النزول داخل الهرم الأحمر', 'تمثال رمسيس الثاني بمنف', 'جلسة تصوير عند الهرم المنحني'],
-      ['Descending inside the Red Pyramid', 'The colossus of Ramesses II at Memphis', 'A photo stop at the Bent Pyramid'],
+      ['Pyramiden und Sphinx', 'Großes Ägyptisches Museum', 'Khan-el-Khalili-Basar'],
+      ['The Pyramids and the Sphinx', 'The Grand Egyptian Museum', 'Khan el-Khalili bazaar'],
     ),
     includedServices: LL(
-      ['المواصلات', 'سائق بخبرة', 'مياه معدنية'],
-      ['Transport', 'An experienced driver', 'Bottled water'],
+      ['4 Nächte im 4-Sterne-Hotel mit Frühstück', 'Deutschsprachige Reiseleitung', 'Eintrittsgelder laut Programm'],
+      ['Four nights in a four-star hotel with breakfast', 'German-speaking guide', 'Entrance fees in the programme'],
     ),
-    excludedServices: LL(['تذاكر الدخول', 'الغداء'], ['Entrance tickets', 'Lunch']),
+    excludedServices: LL(['Internationale Flüge', 'Mittag- und Abendessen'], ['International flights', 'Lunch and dinner']),
     importantNotes: LL(
-      ['النزول داخل الأهرامات غير مناسب لمن يعاني من ضيق الأماكن المغلقة.'],
-      ['Descending inside the pyramids is not suitable if you are claustrophobic.'],
+      ['Die Besichtigungen erfordern etwas Gehen auf unebenem Boden.'],
+      ['The visits involve some walking on uneven ground.'],
     ),
-    reservationInformation: L('الحجز عبر واتساب قبل الرحلة بيومين على الأقل.', 'Book on WhatsApp at least two days ahead.'),
-    coverImage: image('1503177119275-0aa32b3a9368', 'أهرامات دهشور', 'The pyramids at Dahshur'),
+    reservationInformation: L(
+      'Senden Sie uns eine unverbindliche Anfrage – wir melden uns persönlich bei Ihnen.',
+      'Send us a no-obligation enquiry – we will get back to you personally.',
+    ),
+    coverImage: image('1503177119275-0aa32b3a9368', 'Die Pyramiden von Gizeh', 'The Pyramids of Giza'),
     gallery: [
-      image('1590133324192-1df305deea6b', 'الصحراء عند دهشور', 'The desert at Dahshur'),
-      image('1560859251-d563a49c5e4a', 'هرم سقارة المدرج', 'The Step Pyramid at Saqqara'),
+      image('1590133324192-1df305deea6b', 'Wüste bei Gizeh', 'The desert near Giza'),
+      image('1560859251-d563a49c5e4a', 'Die Stufenpyramide von Sakkara', 'The Step Pyramid at Saqqara'),
     ],
-    startDate: day(38),
-    endDate: day(38),
-    reservationStartDate: day(-1),
-    reservationEndDate: day(35),
-    price: 1300,
-    currency: 'EGP',
-    capacity: 14,
-    availableSeats: 14,
+    startDate: day(70),
+    endDate: day(74),
+    reservationStartDate: null,
+    reservationEndDate: null,
+    price: 890,
+    currency: 'EUR',
+    capacity: 16,
+    availableSeats: 16,
     status: 'UPCOMING',
     published: true,
     featured: true,
     displayOrder: 2,
   },
   {
-    slug: 'luxor-and-aswan-weekend',
-    title: L('الأقصر وأسوان — عطلة نهاية أسبوع', 'Luxor & Aswan Weekend'),
+    slug: 'alexandria-tagesausflug',
+    title: L('Tagesausflug nach Alexandria', 'Day Trip to Alexandria'),
     shortDescription: L(
-      'أربعة أيام بين معابد الأقصر وجزر أسوان ورحلة نيلية.',
-      'Four days across the temples of Luxor, the islands of Aswan and a Nile cruise.',
+      'Zitadelle, römisches Theater und die Bibliotheca Alexandrina an einem Tag.',
+      'The Citadel, the Roman Theatre and the Bibliotheca Alexandrina in a single day.',
     ),
     description: L(
-      'رحلة أربعة أيام إلى صعيد مصر.\n\nالكرنك والأقصر والبر الغربي ووادي الملوك، ثم أسوان: معبد فيلة والسد العالي وجولة بالفلوكة حول الجزر عند الغروب.',
-      'Four days in Upper Egypt.\n\nKarnak, Luxor Temple, the West Bank and the Valley of the Kings, then Aswan: the Temple of Philae, the High Dam, and a felucca around the islands at sunset.',
+      'Ein Tag in der alten Hauptstadt am Mittelmeer.\n\nWir besuchten die Zitadelle von Qaitbay, das römische Theater und die moderne Bibliotheca Alexandrina, mit freier Zeit an der Corniche.',
+      'A day in the old Mediterranean capital.\n\nWe visited the Citadel of Qaitbay, the Roman Theatre and the modern Bibliotheca Alexandrina, with free time on the Corniche.',
     ),
-    destination: L('الأقصر وأسوان', 'Luxor & Aswan'),
-    location: L('الكرنك، وادي الملوك، فيلة', 'Karnak, Valley of the Kings, Philae'),
-    meetingPoint: L('محطة قطار الأقصر.', 'Luxor railway station.'),
-    transportation: L('قطار مكيّف + نقل داخلي خاص.', 'Air-conditioned train plus private local transport.'),
-    entertainment: LL(
-      ['جولة بالفلوكة عند الغروب', 'عشاء على النيل', 'زيارة وادي الملوك'],
-      ['A felucca ride at sunset', 'Dinner on the Nile', 'The Valley of the Kings'],
-    ),
-    includedServices: LL(
-      ['الإقامة 3 ليالٍ', 'الإفطار يوميًا', 'المواصلات الداخلية'],
-      ['Three nights’ accommodation', 'Daily breakfast', 'All local transport'],
-    ),
-    excludedServices: LL(['تذاكر القطار', 'الغداء والعشاء'], ['Train tickets', 'Lunch and dinner']),
-    importantNotes: LL(['الحد الأدنى 6 أشخاص لتأكيد الرحلة.'], ['A minimum of 6 travellers confirms the trip.']),
-    reservationInformation: L('عربون 30% لتأكيد الحجز.', 'A 30% deposit confirms the booking.'),
-    coverImage: image('1553913861-c0fddf2619ee', 'معابد الأقصر', 'The temples of Luxor'),
-    gallery: [
-      image('1544735716-392fe2489ffa', 'النيل عند أسوان', 'The Nile at Aswan'),
-      image('1523482580672-f109ba8cb9be', 'فلوكة على النيل', 'A felucca on the Nile'),
-    ],
-    startDate: day(-46),
-    endDate: day(-43),
-    reservationStartDate: day(-90),
-    reservationEndDate: day(-50),
-    price: 11500,
-    currency: 'EGP',
-    capacity: 20,
+    destination: L('Alexandria', 'Alexandria'),
+    location: L('Zitadelle, römisches Theater, Bibliothek', 'Citadel, Roman Theatre, Library'),
+    meetingPoint: L('Abholung am Hotel in Kairo.', 'Hotel pickup in Cairo.'),
+    transportation: L('Klimatisierter Kleinbus mit Fahrer.', 'An air-conditioned minibus with driver.'),
+    entertainment: LL(['Zitadelle von Qaitbay', 'Fischessen am Meer'], ['The Citadel of Qaitbay', 'Seafood lunch by the sea']),
+    includedServices: LL(['Transport', 'Reiseleitung'], ['Transport', 'Guide']),
+    excludedServices: LL(['Eintrittsgelder', 'Mahlzeiten'], ['Entrance fees', 'Meals']),
+    importantNotes: LL([], []),
+    reservationInformation: L('', ''),
+    coverImage: image('1568322445389-f64ac2515020', 'Die Küste von Alexandria', 'The Alexandria coastline'),
+    gallery: [image('1539768942893-daf53e448371', 'Die Zitadelle von Qaitbay', 'The Citadel of Qaitbay')],
+    startDate: day(-40),
+    endDate: day(-40),
+    reservationStartDate: null,
+    reservationEndDate: null,
+    price: 95,
+    currency: 'EUR',
+    capacity: 14,
     availableSeats: 0,
     status: 'COMPLETED',
     published: true,
@@ -201,29 +192,45 @@ const trips = [
 
 const socialLinks = [
   { platform: 'whatsapp', url: 'https://wa.me/201012752911', label: '', enabled: true, displayOrder: 1 },
-  { platform: 'facebook', url: 'https://facebook.com/twinfortravel', label: '', enabled: true, displayOrder: 2 },
-  { platform: 'instagram', url: 'https://instagram.com/twinfortravel', label: '', enabled: true, displayOrder: 3 },
-  { platform: 'tiktok', url: 'https://tiktok.com/@twinfortravel', label: '', enabled: true, displayOrder: 4 },
 ];
 
 const settings = {
   key: 'site',
-  companyName: L('توين للسياحة', 'Twin for Travel'),
-  tagline: L('اكتشف • استكشف • استمتع', 'Explore • Discover • Enjoy'),
+  companyName: L('Agyptenzeitreisen', 'Agyptenzeitreisen'),
+  tagline: L('Ägypten entdecken – in Ruhe und gut begleitet', 'Discover Egypt – at ease and well looked after'),
   about: L(
-    'شركة سياحة مصرية تنظّم رحلات يومية ومتعددة الأيام إلى أجمل وجهات مصر، بنقل خاص مريح وأسعار واضحة.',
-    'An Egyptian travel company running day trips and multi-day journeys to Egypt’s finest destinations, with comfortable private transport and transparent pricing.',
+    'Wir planen Reisen durch Ägypten für Gäste, die Wert auf Ruhe, Komfort und persönliche Betreuung legen – mit deutschsprachiger Reiseleitung und klaren Preisen.',
+    'We plan journeys through Egypt for guests who value calm, comfort and personal care – with German-speaking guides and clear prices.',
   ),
   whatsappNumber: '+20 101 275 2911',
-  whatsappMessage: L('مرحبًا، أود الاستفسار عن رحلاتكم.', 'Hello, I’d like to ask about your trips.'),
+  whatsappMessage: L('Guten Tag, ich interessiere mich für Ihre Reisen.', 'Hello, I’d like to ask about your trips.'),
   contactPhone: '+20 101 275 2911',
-  contactEmail: 'hello@twinfortravel.example',
-  address: L('القاهرة، مصر', 'Cairo, Egypt'),
-  workingHours: L('يوميًا من 9 صباحًا حتى 9 مساءً', 'Daily, 9 am to 9 pm'),
+  contactEmail: 'info@agyptenzeitreisen.example',
+  address: L('Kairo, Ägypten', 'Cairo, Egypt'),
+  workingHours: L('Montag bis Freitag, 9–18 Uhr', 'Monday to Friday, 9 am to 6 pm'),
   mapUrl: '',
   seoTitle: L('', ''),
   seoDescription: L('', ''),
+  reservation: {
+    mode: 'ALWAYS_OPEN',
+    days: [1, 2, 3, 4, 5],
+    startTime: '09:00',
+    endTime: '18:00',
+    timezone: '',
+    unavailableMessage: L('', ''),
+  },
+  // Off until the company enters its real profile addresses.
+  reviewPlatforms: {
+    tripadvisor: { enabled: false, url: '' },
+    holidaycheck: { enabled: false, url: '' },
+  },
 };
+
+if (values.reset && process.env.NODE_ENV === 'production') {
+  console.error('\n✖ --reset deletes trips, social links and settings. Refusing to run it with NODE_ENV=production.\n');
+  await mongoose.disconnect();
+  process.exit(1);
+}
 
 if (values.reset) {
   await Promise.all([
