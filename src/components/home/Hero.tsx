@@ -89,7 +89,7 @@ export async function Hero({
               </div>
             ) : (
               <div className="flex aspect-[4/3] flex-col items-center justify-center gap-5 rounded-xl border border-sand bg-surface-warm p-8 text-center">
-                <Logo companyName={companyName} size={112} />
+                <Logo companyName={companyName} variant="full" height={140} />
                 <p className="max-w-xs text-body-sm text-ink-soft">{t('imageFallback')}</p>
               </div>
             )}

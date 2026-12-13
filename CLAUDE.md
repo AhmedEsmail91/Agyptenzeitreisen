@@ -76,7 +76,7 @@ src/
 │   ├── ui/                  primitives (Button, Card, Badge, Input, Modal, …)
 │   ├── layout/              Header, Footer, MobileMenu, LocaleSwitcher
 │   ├── home/                homepage sections
-│   ├── trips/               TripCard, TripGrid, TripGallery, TripStatusBadge, …
+│   ├── trips/               TripCard, TripGrid, TripGallery (→ ui/ImageCarousel), TripStatusBadge, …
 │   ├── reservations/        ReservationForm, EnquiryPageBody, ReservationUnavailableNotice
 │   ├── reviews/             ReviewPlatformLinks
 │   ├── social/              WhatsAppButton, SocialMenu
@@ -276,7 +276,9 @@ Business code imports only the interface. `src/modules/media/` validates uploads
 reach a provider:
 
 extension allow-list → declared MIME allow-list → **magic-byte sniff** → size limit →
-dimension bounds parsed from the file header.
+dimension bounds parsed from the file header. The minimum size (1200 × 800, long × short
+side) and the recommended size (landscape 3:2, 2400 × 1600) live in
+`src/modules/media/image-guidelines.ts`; see §32.
 
 Local provider writes under `UPLOAD_DIR` (default `public/uploads`) and is for development
 only — a serverless deployment must use Cloudinary or another object store.
@@ -444,7 +446,8 @@ reservation requests and availability settings, review platforms, migration and 
 delivered. They were verified against a real MongoDB and a real browser; see
 `docs/IMPLEMENTATION_PLAN.md` (the authoritative status board) and `docs/TESTING.md`.
 
-Open items: browser end-to-end automation, a real Agyptenzeitreisen logo file, and German
+Open items: browser end-to-end automation, the logo's original artwork (the current one is
+redrawn from a business card, §33), and German
 translations of any Arabic-only content reported by the migration.
 
 ## 26. Future planned work
@@ -505,8 +508,6 @@ database name are unchanged on purpose, so nobody is logged out and no data is o
   section ("Lesen Sie, was unsere Gäste sagen") and the contact page. Hidden otherwise — no
   empty or dead links. Both are off by default.
 
-<!-- BEGIN:nextjs-agent-rules -->
-
 ## 30. Optional trip parts
 
 Three parts of a trip sit behind switches in the trip form (section "Termine & Preise").
@@ -545,6 +546,38 @@ Price is always required.
   sample through the same path and reports SMTP errors.
 - The e-mail HTML uses inline hex colours from §13 — mail clients cannot read CSS variables.
   This is the one place hex literals are allowed.
+
+## 32. Images and galleries
+
+- **Fixed frames.** Every public photo frame has a fixed shape and crops with `object-cover`:
+  trip cards and the trip header 3:2, the homepage hero 4:3, the galleries a full-width band
+  (`min(max(16rem, 56vw), 78svh)` tall). A photo's own size never moves the layout.
+- **Galleries** are one component, `ImageCarousel` (`src/components/ui/`): full width, native
+  scroll-snap (touch swipe), 56px arrow buttons on solid white, a written "3 / 8" counter,
+  arrow keys, captions *below* the photo, **no autoplay**. Used by the trip page (between the
+  title band and the details; the alt text is the caption) and the homepage (`GalleryStrip`:
+  up to 12 photos taken in turn from each trip, caption = trip title + link).
+- **Upload sizes** (`image-guidelines.ts`, pure and unit-tested): recommended 2400 × 1600
+  landscape 3:2; uploads below 1200 × 800 (long × short side) are refused by the server. The
+  admin image manager shows the recommendation and, per photo, non-blocking advice: portrait,
+  unusual ratio (outside 1.25–1.9), or narrower than 1920 px. Its thumbnails are 3:2, the crop
+  the cards will show.
+
+## 33. Logo
+
+- Files in `public/brand/` (details in its README): `agyptenzeitreisen-logo.svg` (full logo with
+  lettering), `agyptenzeitreisen-mark.svg` (eyes and ankh only), each with a `-light` variant
+  for night-blue surfaces, and `agyptenzeitreisen-logo.png` (2000 px raster for JSON-LD and
+  e-mail). Configured in `SITE.logo` (`src/config/site.ts`); `src/app/icon.svg` is the ankh.
+- The logo was redrawn as a vector from the company's business card and recoloured to §13:
+  eyes and "ÄGYPTEN" in `secondary`, ankh and "ZEITREISEN" in `primary` (on dark: `cream` and
+  `primary-light`). The lettering is set in Cinzel and converted to outlines.
+- `<Logo variant="mark">` (default) is used small, always beside the company name in type
+  (header, mobile menu, admin) — the full logo's lettering would be unreadably small there.
+  `variant="full"` is used where it is large: footer, about page, hero fallback. Pass
+  `onDark` on `secondary` surfaces and `decorative` when the name is written beside it.
+
+<!-- BEGIN:nextjs-agent-rules -->
 
 # This is NOT the Next.js you know
 

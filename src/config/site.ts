@@ -9,26 +9,47 @@
  */
 
 export type LogoAsset = {
+  /** File for light backgrounds. */
   src: string;
+  /** The same artwork in cream and light copper, for night-blue backgrounds. */
+  srcOnDark: string;
   /** Intrinsic size of the file; the box keeps this ratio and is never stretched. */
   width: number;
   height: number;
+};
+
+export type BrandLogo = {
+  /** The eyes and the ankh alone, set beside the company name in type (header, menus). */
+  mark: LogoAsset;
+  /** The full logo with the lettering, where it is shown large enough to read. */
+  full: LogoAsset;
+  /** A PNG of the full logo, for consumers that need a raster image (structured data, e-mail). */
+  raster: string;
 };
 
 export const SITE = {
   /** Fallback only. The live value comes from SiteSettings.companyName. */
   name: 'Agyptenzeitreisen',
   /**
-   * The brand logo image, or `null` to use the built-in wordmark (a pyramid
-   * pictogram beside the company name).
-   *
-   * It is `null` because the only logo file in the repository,
-   * `public/brand/logo.png`, is the previous brand's ("Twin for Travel") badge and
-   * must not be shown under the Agyptenzeitreisen name. When an Agyptenzeitreisen
-   * logo exists, put it in `public/brand/` and point this at it — every header,
-   * footer, login and JSON-LD usage reads it from here. See public/brand/README.md.
+   * The brand logo, or `null` to use the built-in placeholder pictogram. Every
+   * header, footer, login and JSON-LD usage reads it from here. Files and their
+   * colours: public/brand/README.md.
    */
-  logo: null as LogoAsset | null,
+  logo: {
+    mark: {
+      src: '/brand/agyptenzeitreisen-mark.svg',
+      srcOnDark: '/brand/agyptenzeitreisen-mark-light.svg',
+      width: 487,
+      height: 158,
+    },
+    full: {
+      src: '/brand/agyptenzeitreisen-logo.svg',
+      srcOnDark: '/brand/agyptenzeitreisen-logo-light.svg',
+      width: 504,
+      height: 225,
+    },
+    raster: '/brand/agyptenzeitreisen-logo.png',
+  } as BrandLogo | null,
   ogImage: '/brand/og-image.png',
 } as const;
 

@@ -39,7 +39,7 @@ Run every row in **both** locales. German is the default and must be checked fir
 | P10 | Trip detail sidebar | Price, dates, duration with its unit, seats, reservation window |
 | P11 | Completed trip | Shown as a memory with the "this trip has finished" notice, not as an unavailable product |
 | P12 | Cancelled trip | Cancellation notice shown |
-| P13 | Gallery lightbox | Opens on click; arrow keys move (mirrored in RTL); `Escape` closes |
+| P13 | Gallery carousel | Full width on trip page and homepage; arrow buttons and arrow keys move, swipe works on touch; counter and caption follow; no autoplay; photos of any shape keep the band's height |
 | P14 | Floating WhatsApp button | Opens `wa.me` with the trip name prefilled |
 | P15 | Floating social menu | Expands, `Escape` and outside-click collapse it |
 | P16 | Burger menu at ≤1023px | Drawer fills the viewport height, all links reachable, `Escape` closes |
@@ -75,6 +75,7 @@ Run every row in **both** locales. German is the default and must be checked fir
 | A23 | `javascript:` URL | `422` validation error |
 | A24 | Settings save | WhatsApp number changes on the public site immediately |
 | A25 | Admin at 390px | Sidebar drawer opens full height, forms usable |
+| A26 | Image upload size | Below 1200 × 800 refused with the size named; recommended size shown; portrait, panorama and small photos show advice; thumbnails are 3:2 |
 
 ## 4. API
 

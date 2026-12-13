@@ -155,6 +155,21 @@ export default async function TripDetailPage({ params }: TripPageProps) {
         </Container>
       </section>
 
+      {/* Full width, between the title band and the details: the photos sell the trip. */}
+      {trip.gallery.length > 0 ? (
+        <section aria-labelledby="trip-gallery" className="border-b border-sand bg-surface pb-8 pt-10">
+          <Container size="wide">
+            <h2 id="trip-gallery" className="mb-6 flex items-center gap-3 text-h2 font-display font-semibold">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-surface-warm text-primary-dark">
+                <Icon name="image" size={22} />
+              </span>
+              {t('gallery')}
+            </h2>
+          </Container>
+          <TripGallery images={trip.gallery} locale={locale} tripTitle={title} />
+        </section>
+      ) : null}
+
       <Container size="wide" className="py-12">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
           <div className="min-w-0 space-y-8">
@@ -171,12 +186,6 @@ export default async function TripDetailPage({ params }: TripPageProps) {
                 <h2 className="mb-4 text-h2 font-display font-semibold">{t('overview')}</h2>
                 <TripProse text={description} />
               </section>
-            ) : null}
-
-            {trip.gallery.length > 0 ? (
-              <TripContentSection icon="image" title={t('gallery')}>
-                <TripGallery images={trip.gallery} locale={locale} tripTitle={title} />
-              </TripContentSection>
             ) : null}
 
             {entertainment.length > 0 ? (

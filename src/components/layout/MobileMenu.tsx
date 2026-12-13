@@ -72,7 +72,7 @@ export function MobileMenu({
       >
         <div className="flex items-center justify-between gap-3 border-b border-sand px-5 py-4">
           <span className="flex min-w-0 items-center gap-3">
-            <Logo companyName={companyName} size={40} />
+            <Logo companyName={companyName} decorative height={34} />
             <span className="truncate font-display text-body-lg font-semibold text-secondary">{companyName}</span>
           </span>
 

@@ -269,3 +269,12 @@
   -webkit-line-clamp: --value(integer);
   overflow: hidden;
 }
+
+/* A swipeable track whose own controls replace the scrollbar (the carousel). */
+@utility u-no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

@@ -27,7 +27,7 @@ export default async function AdminLoginPage({
     <main className="flex min-h-dvh items-center justify-center bg-secondary px-5 py-12">
       <div className="w-full max-w-md">
         <div className="mb-8 flex flex-col items-center text-center">
-          <Logo companyName={SITE.name} size={72} priority />
+          <Logo companyName={SITE.name} decorative onDark height={56} priority />
           <h1 className="mt-5 text-h2 font-bold text-cream">{SITE.name}</h1>
           <p className="u-label mt-2 text-primary-light">{t('dashboardLabel')}</p>
         </div>

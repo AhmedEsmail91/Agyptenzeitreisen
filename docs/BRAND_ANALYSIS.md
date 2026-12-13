@@ -36,10 +36,9 @@ explanation; trip cards show dates, duration, price "pro Person" and free seats 
 forms ask only for name, phone, number of travellers and consent, with every error written out
 under its field.
 
-**Logo.** The committed `logo.png` is the previous brand's badge, so it is not shown. A neutral
-placeholder pictogram (pyramid and sun in a night-blue circle) sits beside the company name set
-in Lora until a real logo is supplied — see `public/brand/README.md`. No new identity was
-invented.
+**Logo.** The company's own logo (two Eyes of Horus around an ankh, "Ägypten Zeitreisen"
+beneath) was redrawn as SVG from its business card and recoloured to night blue and copper; the
+previous brand's `logo.png` is not shown. See CLAUDE.md §33 and `public/brand/README.md`.
 
 **Trust without invention.** Review platforms appear only as links to the company's real
 Tripadvisor and HolidayCheck profiles, named in text — no stars, scores, counts or quotes.

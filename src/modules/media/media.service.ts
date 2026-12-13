@@ -8,6 +8,7 @@ import {
   UnsupportedMediaTypeError,
 } from '@/lib/http/errors';
 import { getStorageProvider, type StoredFile } from '@/lib/storage';
+import { MINIMUM_IMAGE_SIZE, meetsMinimumImageSize } from './image-guidelines';
 import { inspectImage } from './image-inspect';
 
 /**
@@ -19,7 +20,6 @@ import { inspectImage } from './image-inspect';
  */
 
 export const MAX_UPLOAD_BYTES = 8 * 1024 * 1024; // 8 MB
-export const MIN_DIMENSION = 200;
 export const MAX_DIMENSION = 8000;
 
 const ALLOWED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/avif']);
@@ -61,9 +61,11 @@ export async function uploadImage(file: File): Promise<StoredFile> {
     throw new UnsupportedMediaTypeError('The file contents do not match its type');
   }
 
-  if (info.width < MIN_DIMENSION || info.height < MIN_DIMENSION) {
+  // Smaller photos look blurred on a card and in the full-width galleries.
+  if (!meetsMinimumImageSize(info.width, info.height)) {
     throw new BadRequestError(
-      `Images must be at least ${MIN_DIMENSION}×${MIN_DIMENSION} pixels`,
+      `Images must be at least ${MINIMUM_IMAGE_SIZE.long}×${MINIMUM_IMAGE_SIZE.short} pixels ` +
+        `(this one is ${info.width}×${info.height})`,
     );
   }
 

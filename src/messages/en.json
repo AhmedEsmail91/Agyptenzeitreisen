@@ -657,7 +657,7 @@
     },
     "imageManager": {
       "coverTitle": "Cover image",
-      "coverHint": "Shown on trip cards and at the top of the trip page. Required before the trip can be published. JPG, PNG, WebP or AVIF, up to 8 MB.",
+      "coverHint": "Shown on trip cards and at the top of the trip page. Required before the trip can be published.",
       "altEn": "Alt text (English)",
       "altDe": "Alt text (German)",
       "altPlaceholderEn": "What the photo shows",
@@ -666,12 +666,19 @@
       "uploadCover": "Upload a cover image",
       "uploading": "Uploading…",
       "galleryTitle": "Gallery",
-      "galleryHint": "Photographs shown on the trip page and in the homepage strip. Drag order is set with the arrows; the first image appears first.",
+      "galleryHint": "Photographs for the gallery on the trip page and on the homepage. Set the order with the arrows; the first image appears first.",
       "addGalleryImages": "Add gallery images",
       "moveEarlier": "Move image {index} earlier",
       "moveLater": "Move image {index} later",
       "removeImage": "Remove image {index}",
-      "uploadFailed": "The upload failed. Please try again."
+      "uploadFailed": "The upload failed. Please try again.",
+      "sizeGuide": "Recommended: landscape 3:2, {width} × {height} pixels. At least {minLong} × {minShort} pixels. JPG, PNG, WebP or AVIF, up to 8 MB. Photos are cropped to a fixed frame, so keep the subject near the centre.",
+      "sizeOk": "Good size",
+      "advice": {
+        "PORTRAIT": "Portrait photo: cards and the gallery crop a lot from the top and bottom. A landscape photo works better.",
+        "UNUSUAL_RATIO": "Unusual shape: the edges will be cropped. 3:2 fits best.",
+        "LOW_RESOLUTION": "Low resolution: may look blurred in the large gallery. Better at least {width} pixels wide."
+      }
     },
     "bilingualField": {
       "languageTabLabel": "{label} language",
