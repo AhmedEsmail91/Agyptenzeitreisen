@@ -54,7 +54,7 @@ export function BilingualField({
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-caption font-semibold text-navy">
+        <span className="text-caption font-semibold text-secondary">
           {label}
           {required ? (
             <span className="text-danger ms-1" aria-hidden>
@@ -79,8 +79,8 @@ export function BilingualField({
                 className={cn(
                   'flex items-center gap-1.5 rounded-sm px-2.5 py-1 text-caption font-semibold transition-colors duration-150',
                   isActive
-                    ? 'bg-navy text-cream'
-                    : 'bg-surface-sunk text-ink-soft hover:text-navy',
+                    ? 'bg-secondary text-cream'
+                    : 'bg-surface-sunk text-ink-soft hover:text-secondary',
                 )}
               >
                 {language.label}

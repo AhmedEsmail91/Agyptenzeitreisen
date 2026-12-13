@@ -8,7 +8,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Icon } from '@/components/ui/Icon';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Link } from '@/i18n/navigation';
-import type { Locale } from '@/i18n/routing';
+import type { Locale, StaticPathname } from '@/i18n/routing';
 import { cn } from '@/lib/utils/cn';
 import type { TripWithDerived } from '@/modules/trips/trip.types';
 
@@ -31,7 +31,7 @@ export async function TripSection({
   locale: Locale;
   trips: TripWithDerived[];
   namespace: 'home.featured' | 'home.upcoming' | 'home.previous';
-  href: string;
+  href: StaticPathname;
   tone?: 'light' | 'warm';
   emptyMessage?: string;
   prioritiseImages?: boolean;
@@ -43,7 +43,7 @@ export async function TripSection({
   ]);
 
   return (
-    <section className={cn('py-18', tone === 'warm' ? 'bg-surface-sunk' : 'bg-page')}>
+    <section className={cn('border-t border-sand py-16 sm:py-20', tone === 'warm' ? 'bg-surface-warm' : 'bg-surface')}>
       <Container>
         <SectionHeading
           eyebrow={t('eyebrow')}
@@ -51,7 +51,7 @@ export async function TripSection({
           subtitle={t('subtitle')}
           action={
             trips.length > 0 ? (
-              <Button as={Link} href={href} variant="outline" size="sm">
+              <Button as={Link} href={href} variant="outline">
                 {tCommon('viewAll')}
                 <Icon name="arrow" size={16} flipRtl />
               </Button>

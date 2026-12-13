@@ -17,7 +17,7 @@ import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { buildAlternates } from '@/lib/seo/metadata';
 import { isLocalizedEmpty, pickLocale, pickLocaleList } from '@/lib/utils/localized';
-import { getSiteSettings } from '@/modules/settings/settings.service';
+import { getReservationAvailability } from '@/modules/settings/settings.service';
 import { getPublishedTripBySlug, listUpcomingTrips } from '@/modules/trips/trip.service';
 
 export const dynamic = 'force-dynamic';
@@ -42,12 +42,11 @@ export async function generateMetadata({ params }: TripPageProps): Promise<Metad
   return {
     title,
     description,
-    alternates: buildAlternates(`/trips/${trip.slug}`, locale),
+    alternates: buildAlternates({ pathname: '/trips/[slug]', params: { slug: trip.slug } }, locale),
     openGraph: {
       type: 'article',
       title,
       description,
-      url: `/${locale}/trips/${trip.slug}`,
       images: trip.coverImage
         ? [{ url: trip.coverImage.url, width: trip.coverImage.width, height: trip.coverImage.height, alt: title }]
         : undefined,
@@ -62,8 +61,8 @@ export default async function TripDetailPage({ params }: TripPageProps) {
   const trip = await getPublishedTripBySlug(slug);
   if (!trip) notFound();
 
-  const [settings, t, tCommon, format] = await Promise.all([
-    getSiteSettings(),
+  const [{ settings, availability }, t, tCommon, format] = await Promise.all([
+    getReservationAvailability(),
     getTranslations({ locale, namespace: 'tripDetail' }),
     getTranslations({ locale, namespace: 'common' }),
     getFormatter({ locale }),
@@ -88,60 +87,69 @@ export default async function TripDetailPage({ params }: TripPageProps) {
     <>
       <TouristTripJsonLd trip={trip} locale={locale} companyName={companyName} />
 
-      <section className="relative isolate overflow-hidden bg-navy">
-        {trip.coverImage ? (
-          <Image
-            src={trip.coverImage.url}
-            alt={pickLocale(trip.coverImage.alt, locale) || title}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover opacity-55"
-          />
-        ) : null}
+      {/*
+        The title sits on a light band beside — not on top of — the photograph, so it
+        is always at full contrast.
+      */}
+      <section className="border-b border-sand bg-surface-sunk">
+        <Container size="wide">
+          <div className="grid gap-8 py-10 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center">
+            <div className="min-w-0">
+              <Link
+                href="/trips"
+                className="mb-6 inline-flex min-h-11 w-fit items-center gap-2 text-body font-semibold text-secondary underline underline-offset-4"
+              >
+                <Icon name="arrow" size={18} flipRtl className="rotate-180" />
+                {tCommon('backToTrips')}
+              </Link>
 
-        <div aria-hidden className="u-photo-scrim absolute inset-0" />
+              <div className="mb-4 flex flex-wrap items-center gap-2">
+                <TripStatusBadge status={trip.effectiveStatus} />
+              </div>
 
-        <Container className="relative">
-          <div className="flex max-w-3xl flex-col py-16 sm:py-24">
-            <Link
-              href="/trips"
-              className="mb-6 inline-flex w-fit items-center gap-2 text-caption font-semibold text-cream/75 transition-colors duration-150 hover:text-gold-light"
-            >
-              <Icon name="arrow" size={16} flipRtl className="rotate-180" />
-              {tCommon('backToTrips')}
-            </Link>
+              <h1 className="text-h1 font-display font-semibold">{title}</h1>
 
-            <div className="mb-4 flex flex-wrap items-center gap-2">
-              <TripStatusBadge status={trip.effectiveStatus} onImage />
+              <div className="mt-5 flex flex-col gap-2 text-body text-ink">
+                {destination ? (
+                  <span className="flex items-start gap-2">
+                    <Icon name="pin" size={22} className="mt-0.5 shrink-0 text-primary-dark" />
+                    <span>
+                      {destination}
+                      {location ? <span className="text-ink-soft"> – {location}</span> : null}
+                    </span>
+                  </span>
+                ) : null}
+
+                <span className="flex items-center gap-2">
+                  <Icon name="calendar" size={22} className="shrink-0 text-primary-dark" />
+                  <span className="u-numeric">
+                    {format.dateTime(new Date(trip.startDate), 'long')}
+                    {trip.durationDays > 1 ? ` – ${format.dateTime(new Date(trip.endDate), 'long')}` : ''}
+                  </span>
+                </span>
+              </div>
+
+              {summary ? <p className="mt-5 text-body-lg text-ink-soft">{summary}</p> : null}
             </div>
 
-            <h1 className="text-h1 font-display text-cream">{title}</h1>
-
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-body-sm text-cream/80">
-              {destination ? (
-                <span className="flex items-center gap-1.5">
-                  <Icon name="pin" size={17} className="text-gold-light" />
-                  {destination}
-                  {location ? <span className="text-cream/55">— {location}</span> : null}
-                </span>
-              ) : null}
-
-              <span className="flex items-center gap-1.5">
-                <Icon name="calendar" size={17} className="text-gold-light" />
-                <span className="u-numeric">
-                  {format.dateTime(new Date(trip.startDate), 'long')}
-                </span>
-              </span>
-            </div>
-
-            {summary ? <p className="mt-5 max-w-2xl text-body text-cream/80">{summary}</p> : null}
+            {trip.coverImage ? (
+              <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-surface shadow-card">
+                <Image
+                  src={trip.coverImage.url}
+                  alt={pickLocale(trip.coverImage.alt, locale) || title}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            ) : null}
           </div>
         </Container>
       </section>
 
-      <Container className="py-14">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <Container size="wide" className="py-12">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
           <div className="min-w-0 space-y-8">
             {trip.effectiveStatus === 'COMPLETED' ? (
               <Alert tone="info">{t('completedNotice')}</Alert>
@@ -153,7 +161,7 @@ export default async function TripDetailPage({ params }: TripPageProps) {
 
             {description ? (
               <section>
-                <h2 className="mb-4 text-h3 font-display text-navy">{t('overview')}</h2>
+                <h2 className="mb-4 text-h2 font-display font-semibold">{t('overview')}</h2>
                 <TripProse text={description} />
               </section>
             ) : null}
@@ -207,7 +215,7 @@ export default async function TripDetailPage({ params }: TripPageProps) {
             ) : null}
           </div>
 
-          <TripSidebar trip={trip} locale={locale} settings={settings} />
+          <TripSidebar trip={trip} locale={locale} settings={settings} availability={availability} />
         </div>
       </Container>
 

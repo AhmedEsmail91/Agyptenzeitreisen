@@ -28,7 +28,7 @@ export default async function AdminTripsPage() {
       title={t('title')}
       description={t('description')}
       action={
-        <Button as={Link} href="/admin/trips/create" variant="primary">
+        <Button as={Link} href="/admin/trips/create" variant="secondary">
           <Icon name="plus" size={17} />
           {t('newTrip')}
         </Button>

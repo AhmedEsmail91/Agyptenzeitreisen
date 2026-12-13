@@ -71,7 +71,7 @@ function initialState(trip?: TripWithDerived): TripFormState {
     reservationStartDate: trip?.reservationStartDate?.slice(0, 10) ?? '',
     reservationEndDate: trip?.reservationEndDate?.slice(0, 10) ?? '',
     price: trip ? String(trip.price) : '',
-    currency: trip?.currency ?? 'EGP',
+    currency: trip?.currency ?? 'EUR',
     capacity: trip ? String(trip.capacity) : '',
     availableSeats: trip ? String(trip.availableSeats) : '',
     status: trip?.status ?? 'DRAFT',
@@ -541,7 +541,7 @@ function FormSection({
 }) {
   return (
     <section className="rounded-lg border border-sand bg-surface p-5 shadow-hairline sm:p-6">
-      <h2 className="text-h3 font-bold text-navy">{title}</h2>
+      <h2 className="text-h3 font-bold text-secondary">{title}</h2>
       {description ? <p className="mt-1 text-caption text-ink-soft">{description}</p> : null}
       <div className="mt-5 flex flex-col gap-5">{children}</div>
     </section>

@@ -32,10 +32,10 @@ export default function LocaleError({
         <Icon name="info" size={28} />
       </span>
 
-      <h1 className="text-h2 font-display text-navy">{t('title')}</h1>
+      <h1 className="text-h2 font-display text-secondary">{t('title')}</h1>
       <p className="mt-4 max-w-md text-body text-ink-soft">{t('body')}</p>
 
-      <Button onClick={reset} variant="primary" className="mt-8">
+      <Button onClick={reset} variant="secondary" className="mt-8">
         {t('cta')}
       </Button>
 

@@ -3,8 +3,9 @@ import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 
 /**
- * The reference's section opener: a small gold eyebrow over a gold hairline, then
- * the heading. Used everywhere so section rhythm stays identical across the site.
+ * The section opener: a short eyebrow with a gold rule, then the heading and an
+ * optional sentence of explanation. Used everywhere so section rhythm stays
+ * identical across the site.
  */
 export function SectionHeading({
   eyebrow,
@@ -36,10 +37,10 @@ export function SectionHeading({
             className={cn(
               'u-label mb-3 flex items-center gap-3',
               align === 'center' && 'justify-center',
-              onDark ? 'text-gold-light' : 'text-gold-dark',
+              onDark ? 'text-primary-light' : 'text-primary-dark',
             )}
           >
-            <span aria-hidden className="u-gold-rule h-px w-8 shrink-0" />
+            <span aria-hidden className="u-accent-rule h-px w-8 shrink-0" />
             {eyebrow}
           </p>
         ) : null}
@@ -47,15 +48,15 @@ export function SectionHeading({
         <Heading
           className={cn(
             Heading === 'h1' ? 'text-h1' : 'text-h2',
-            'font-display',
-            onDark ? 'text-cream' : 'text-navy',
+            'font-display font-semibold',
+            onDark ? 'text-cream' : 'text-secondary',
           )}
         >
           {title}
         </Heading>
 
         {subtitle ? (
-          <p className={cn('mt-3 text-body', onDark ? 'text-cream/75' : 'text-ink-soft')}>
+          <p className={cn('mt-3 text-body-lg', onDark ? 'text-cream/90' : 'text-ink-soft')}>
             {subtitle}
           </p>
         ) : null}

@@ -1,9 +1,14 @@
 import type { Locale } from '@/i18n/routing';
 
-/** Every translatable content field in the database uses this shape. */
-export type Localized = { ar: string; en: string };
+/**
+ * Every translatable content field in the database uses this shape: German (the
+ * primary language) and English. Documents written before the German relaunch may
+ * still carry a legacy `ar` key in MongoDB; repositories never read it, and
+ * `scripts/migrate-to-german.mjs` backs it up. See CLAUDE.md §8.
+ */
+export type Localized = { de: string; en: string };
 
-export type LocalizedList = { ar: string[]; en: string[] };
+export type LocalizedList = { de: string[]; en: string[] };
 
 export type Paginated<T> = {
   items: T[];

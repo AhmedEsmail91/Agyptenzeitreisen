@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { Icon } from '@/components/ui/Icon';
+import { Logo } from '@/components/ui/Logo';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { pickLocale } from '@/lib/utils/localized';
@@ -11,12 +12,13 @@ import type { SiteSettings } from '@/modules/settings/settings.types';
 import type { TripWithDerived } from '@/modules/trips/trip.types';
 
 /**
- * The hero.
+ * The hero: a bright split layout.
  *
- * Its backdrop is the cover image of the trip being promoted, so the company's own
- * photography does the emotional work and no stock imagery is shipped with the
- * project. With no published trips yet it falls back to a deep navy field with the
- * brand's warm sunset wash — still on-brand, never a broken image.
+ * Text sits on white — never over a photograph — so the headline is always at full
+ * contrast and readable at any size. The photograph beside it is the cover of the
+ * trip being promoted, so the company's own Egypt photography does the emotional
+ * work and no stock imagery ships with the project. Without a published trip yet,
+ * a calm warm panel with the brand mark stands in, never a broken image.
  */
 export async function Hero({
   locale,
@@ -30,62 +32,69 @@ export async function Hero({
   const t = await getTranslations({ locale, namespace: 'home.hero' });
 
   const tagline = pickLocale(settings.tagline, locale);
+  const companyName = pickLocale(settings.companyName, locale);
   const cover = backdropTrip?.coverImage;
+  const coverAlt = cover && backdropTrip
+    ? pickLocale(cover.alt, locale) || pickLocale(backdropTrip.title, locale)
+    : '';
+
+  const points = ['advice', 'pricing', 'support'] as const;
 
   return (
-    <section className="relative isolate overflow-hidden bg-navy">
-      {cover ? (
-        <Image
-          src={cover.url}
-          alt=""
-          aria-hidden
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover opacity-45"
-        />
-      ) : null}
+    <section className="bg-surface">
+      <Container size="wide">
+        <div className="grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14 lg:py-20">
+          <div className="max-w-2xl">
+            <p className="u-label mb-4 text-primary-dark">{tagline || t('eyebrow')}</p>
 
-      {/* Warm sunset wash: gold at the horizon, navy above — the logo's own light. */}
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(120%_85%_at_50%_100%,rgba(242,181,85,0.30),transparent_62%)]"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(7,26,44,0.92),rgba(7,26,44,0.72)_45%,rgba(4,3,2,0.88))]"
-      />
+            <h1 className="text-display font-display font-semibold text-secondary">{t('title')}</h1>
 
-      <Container className="relative">
-        <div className="flex max-w-3xl flex-col py-20 sm:py-28 lg:py-36">
-          {tagline ? (
-            <p className="u-label mb-5 flex items-center gap-3 text-gold-light">
-              <span aria-hidden className="u-gold-rule h-px w-10 shrink-0" />
-              {tagline}
-            </p>
-          ) : (
-            <p className="u-label mb-5 text-gold-light">{t('eyebrow')}</p>
-          )}
+            <p className="mt-6 text-body-lg text-ink-soft">{t('subtitle')}</p>
 
-          <h1 className="text-display font-display text-cream">{t('title')}</h1>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Button as={Link} href="/trips" variant="primary" size="lg">
+                {t('primaryCta')}
+                <Icon name="arrow" size={20} flipRtl />
+              </Button>
 
-          <p className="mt-6 max-w-2xl text-body text-cream/80 sm:text-lg">{t('subtitle')}</p>
+              <Button as={Link} href="/contact" variant="outline" size="lg">
+                {t('secondaryCta')}
+              </Button>
+            </div>
 
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Button as={Link} href="/trips" variant="gold" size="lg">
-              {t('primaryCta')}
-              <Icon name="arrow" size={18} flipRtl />
-            </Button>
+            <ul className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-6">
+              {points.map((point) => (
+                <li key={point} className="flex items-center gap-2 text-body font-semibold text-ink">
+                  <span className="flex size-7 items-center justify-center rounded-full bg-success text-white">
+                    <Icon name="check" size={16} />
+                  </span>
+                  {t(`points.${point}`)}
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            <Button as={Link} href="/contact" variant="onDark" size="lg">
-              {t('secondaryCta')}
-            </Button>
+          <div className="relative">
+            {cover ? (
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-surface-sunk shadow-lifted">
+                <Image
+                  src={cover.url}
+                  alt={coverAlt}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 45vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            ) : (
+              <div className="flex aspect-[4/3] flex-col items-center justify-center gap-5 rounded-xl border border-sand bg-surface-warm p-8 text-center">
+                <Logo companyName={companyName} size={112} />
+                <p className="max-w-xs text-body-sm text-ink-soft">{t('imageFallback')}</p>
+              </div>
+            )}
           </div>
         </div>
       </Container>
-
-      {/* The gold hairline that separates every band, as on the offer sheet. */}
-      <div aria-hidden className="u-gold-rule absolute inset-x-0 bottom-0 h-px" />
     </section>
   );
 }

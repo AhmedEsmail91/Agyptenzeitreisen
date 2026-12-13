@@ -39,7 +39,7 @@ export function AdminLanguageSwitcher({ locale }: { locale: Locale }) {
           aria-pressed={code === locale}
           className={cn(
             'rounded-sm px-2 py-1 text-caption font-semibold transition-colors duration-150 disabled:opacity-60',
-            code === locale ? 'bg-gold/20 text-gold-light' : 'text-cream/70 hover:text-cream',
+            code === locale ? 'bg-primary-muted/20 text-primary-light' : 'text-cream/70 hover:text-cream',
           )}
         >
           {t(code)}

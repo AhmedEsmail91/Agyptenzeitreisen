@@ -38,7 +38,7 @@ export default async function AdminOverviewPage() {
       title={t('welcomeBack', { name: (admin.name || admin.email).split(' ')[0] ?? '' })}
       description={t('snapshot')}
       action={
-        <Button as={Link} href="/admin/trips/create" variant="primary">
+        <Button as={Link} href="/admin/trips/create" variant="secondary">
           <Icon name="plus" size={17} />
           {t('newTrip')}
         </Button>
@@ -55,11 +55,11 @@ export default async function AdminOverviewPage() {
                 <p className="text-caption font-semibold text-ink-soft">
                   {t(`cards.${card.messageKey}.label`)}
                 </p>
-                <p className="u-numeric mt-1 text-h2 font-bold text-navy">
+                <p className="u-numeric mt-1 text-h2 font-bold text-secondary">
                   {counts[card.countKey] ?? 0}
                 </p>
               </div>
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-gold/10 text-gold-dark">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-primary-muted/40 bg-primary-muted/10 text-primary-dark">
                 <Icon name={card.icon} size={19} />
               </span>
             </div>
@@ -70,10 +70,10 @@ export default async function AdminOverviewPage() {
 
       <section className="mt-10">
         <div className="mb-4 flex items-end justify-between gap-4">
-          <h2 className="text-h3 font-bold text-navy">{t('nextDepartures')}</h2>
+          <h2 className="text-h3 font-bold text-secondary">{t('nextDepartures')}</h2>
           <Link
             href="/admin/trips"
-            className="text-caption font-semibold text-gold-dark hover:underline"
+            className="text-caption font-semibold text-primary-dark hover:underline"
           >
             {t('allTrips')}
           </Link>
@@ -99,7 +99,7 @@ export default async function AdminOverviewPage() {
                   className="flex items-center justify-between gap-4 px-5 py-4 transition-colors duration-150 hover:bg-surface-sunk"
                 >
                   <span className="min-w-0">
-                    <span className="block truncate text-body-sm font-semibold text-navy">
+                    <span className="block truncate text-body-sm font-semibold text-secondary">
                       {trip.title.en || trip.title.ar}
                     </span>
                     <span className="u-numeric block text-caption text-ink-soft">

@@ -1,30 +1,39 @@
 import type { MetadataRoute } from 'next';
 
 import { APP_URL } from '@/config/site';
-import { LOCALES } from '@/i18n/routing';
+import type { AppHref } from '@/i18n/navigation';
+import { LOCALES, routing } from '@/i18n/routing';
+import { localizedPath } from '@/lib/seo/metadata';
 import { listPublishedTrips } from '@/modules/trips/trip.service';
 
-const STATIC_PATHS = ['', '/trips', '/previous-trips', '/about', '/contact'] as const;
+const STATIC_ROUTES: AppHref[] = ['/', '/trips', '/previous-trips', '/about', '/contact', '/enquiry'];
 
 /**
- * Both locales for every page, cross-linked with `hreflang` alternates so a search
- * engine can serve the right language rather than guessing. CLAUDE.md §35.
+ * Both languages for every page, each under its own localized URL (`/de/reisen`,
+ * `/en/trips`) and cross-linked with `hreflang` alternates so a search engine can
+ * serve the right language rather than guessing.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
 
-  const alternatesFor = (path: string) => ({
-    languages: Object.fromEntries(LOCALES.map((locale) => [locale, `${APP_URL}/${locale}${path}`])),
+  const absolute = (href: AppHref, locale: (typeof LOCALES)[number]) =>
+    `${APP_URL}${localizedPath(href, locale)}`;
+
+  const alternatesFor = (href: AppHref) => ({
+    languages: {
+      ...Object.fromEntries(LOCALES.map((locale) => [locale, absolute(href, locale)])),
+      'x-default': absolute(href, routing.defaultLocale),
+    },
   });
 
-  for (const path of STATIC_PATHS) {
+  for (const href of STATIC_ROUTES) {
     for (const locale of LOCALES) {
       entries.push({
-        url: `${APP_URL}/${locale}${path}`,
+        url: absolute(href, locale),
         lastModified: new Date(),
-        changeFrequency: path === '' ? 'daily' : 'weekly',
-        priority: path === '' ? 1 : 0.8,
-        alternates: alternatesFor(path),
+        changeFrequency: href === '/' ? 'daily' : 'weekly',
+        priority: href === '/' ? 1 : 0.8,
+        alternates: alternatesFor(href),
       });
     }
   }
@@ -37,13 +46,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const trips = await listPublishedTrips({ pageSize: 500, sortBy: 'startDate', sortDirection: 'desc' });
 
     for (const trip of trips) {
+      const href: AppHref = { pathname: '/trips/[slug]', params: { slug: trip.slug } };
+
       for (const locale of LOCALES) {
         entries.push({
-          url: `${APP_URL}/${locale}/trips/${trip.slug}`,
+          url: absolute(href, locale),
           lastModified: new Date(trip.updatedAt),
           changeFrequency: 'weekly',
           priority: trip.featured ? 0.9 : 0.7,
-          alternates: alternatesFor(`/trips/${trip.slug}`),
+          alternates: alternatesFor(href),
         });
       }
     }

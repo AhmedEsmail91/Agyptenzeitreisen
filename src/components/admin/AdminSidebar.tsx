@@ -40,7 +40,7 @@ export function AdminSidebar({ adminName, locale }: { adminName: string; locale:
         onClick={() => setOpen(true)}
         aria-label={t('openNavigation')}
         aria-expanded={open}
-        className="fixed top-3 z-70 rounded-md border border-navy-light bg-navy p-2.5 text-cream shadow-card start-3 lg:hidden"
+        className="fixed top-3 z-70 rounded-md border border-secondary-light bg-secondary p-2.5 text-cream shadow-card start-3 lg:hidden"
       >
         <Icon name="menu" size={20} />
       </button>
@@ -50,23 +50,23 @@ export function AdminSidebar({ adminName, locale }: { adminName: string; locale:
           type="button"
           aria-label={t('closeNavigation')}
           onClick={() => setOpen(false)}
-          className="fixed inset-0 z-70 cursor-default bg-navy-dark/60 lg:hidden"
+          className="fixed inset-0 z-70 cursor-default bg-secondary-dark/60 lg:hidden"
         />
       ) : null}
 
       <aside
         className={cn(
-          'fixed inset-y-0 z-80 flex w-64 flex-col border-e border-navy-light bg-navy transition-transform duration-200 ease-out start-0',
+          'fixed inset-y-0 z-80 flex w-64 flex-col border-e border-secondary-light bg-secondary transition-transform duration-200 ease-out start-0',
           'lg:translate-x-0 lg:rtl:translate-x-0',
           open ? 'translate-x-0' : '-translate-x-full rtl:translate-x-full',
         )}
       >
-        <div className="flex items-center justify-between gap-3 border-b border-navy-light px-4 py-4">
+        <div className="flex items-center justify-between gap-3 border-b border-secondary-light px-4 py-4">
           <Link href="/admin" className="flex min-w-0 items-center gap-2.5">
             <Logo companyName={SITE.name} size={36} />
             <span className="min-w-0">
               <span className="block truncate text-body-sm font-bold text-cream">{SITE.name}</span>
-              <span className="u-label block text-[0.6rem] text-gold-light/70">
+              <span className="u-label block text-[0.6rem] text-primary-light/70">
                 {t('brandLabel')}
               </span>
             </span>
@@ -92,7 +92,7 @@ export function AdminSidebar({ adminName, locale }: { adminName: string; locale:
               className={cn(
                 'flex items-center gap-3 rounded-md px-3 py-2.5 text-body-sm font-semibold transition-colors duration-150',
                 item.active
-                  ? 'bg-gold/15 text-gold-light'
+                  ? 'bg-primary-muted/15 text-primary-light'
                   : 'text-cream/75 hover:bg-cream/8 hover:text-cream',
               )}
             >
@@ -102,7 +102,7 @@ export function AdminSidebar({ adminName, locale }: { adminName: string; locale:
           ))}
         </nav>
 
-        <div className="border-t border-navy-light p-3">
+        <div className="border-t border-secondary-light p-3">
           <div className="px-3 pb-3">
             <AdminLanguageSwitcher locale={locale} />
           </div>

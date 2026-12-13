@@ -1,0 +1,73 @@
+import 'server-only';
+
+import type { NextResponse } from 'next/server';
+
+import { RateLimitError } from '@/lib/http/errors';
+import { created, ok, type ApiSuccess } from '@/lib/http/response';
+import { clientIp, rateLimit } from '@/lib/security/rate-limit';
+import { requireAdmin } from '@/modules/auth/auth.service';
+import type { Paginated } from '@/types/common';
+import {
+  createReservationSchema,
+  reservationQuerySchema,
+  updateReservationSchema,
+} from './reservation.schema';
+import * as service from './reservation.service';
+import type { ReservationRequest } from './reservation.types';
+
+/** Per-IP budget for the public form: generous for a family enquiring about several trips, useless to a bot. */
+const SUBMIT_LIMIT = 8;
+const SUBMIT_WINDOW_MS = 10 * 60 * 1000;
+
+/** The name of the hidden "website" field humans never fill in. */
+const HONEYPOT_FIELD = 'website';
+
+/**
+ * Public: submit a reservation request. Returns only the new id and status — the
+ * customer's own data is not echoed back.
+ */
+export async function handleCreateReservation(
+  request: Request,
+): Promise<NextResponse<ApiSuccess<{ id: string; status: string }>>> {
+  const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
+
+  const limit = rateLimit(`reservation:${clientIp(request)}`, SUBMIT_LIMIT, SUBMIT_WINDOW_MS);
+  if (!limit.allowed) throw new RateLimitError(limit.retryAfterSeconds);
+
+  /*
+   * A filled honeypot is a bot. It gets the same success response a person would, so
+   * it learns nothing — and nothing is stored.
+   */
+  if (typeof body[HONEYPOT_FIELD] === 'string' && body[HONEYPOT_FIELD].trim() !== '') {
+    return created({ id: 'received', status: 'NEW' });
+  }
+
+  const input = createReservationSchema.parse(body);
+  const reservation = await service.createReservationRequest(input);
+
+  return created({ id: reservation.id, status: reservation.status });
+}
+
+export async function handleListReservations(
+  request: Request,
+): Promise<NextResponse<ApiSuccess<Paginated<ReservationRequest>>>> {
+  await requireAdmin();
+
+  const query = reservationQuerySchema.parse(
+    Object.fromEntries(new URL(request.url).searchParams.entries()),
+  );
+
+  return ok(await service.listReservations(query));
+}
+
+export async function handleUpdateReservation(
+  request: Request,
+  id: string,
+): Promise<NextResponse<ApiSuccess<ReservationRequest>>> {
+  await requireAdmin();
+
+  const body: unknown = await request.json().catch(() => ({}));
+  const input = updateReservationSchema.parse(body);
+
+  return ok(await service.updateReservation(id, input));
+}

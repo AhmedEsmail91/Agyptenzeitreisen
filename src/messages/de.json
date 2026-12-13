@@ -1,0 +1,749 @@
+{
+  "common": {
+    "brandTagline": "Ägypten entdecken – persönlich und entspannt",
+    "loading": "Wird geladen …",
+    "readMore": "Details",
+    "viewAll": "Alle ansehen",
+    "backToTrips": "Zurück zu allen Reisen",
+    "backToTrip": "Zurück zur Reise",
+    "skipToContent": "Zum Inhalt springen",
+    "menu": "Menü",
+    "close": "Schließen",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "image": "Bild",
+    "of": "von",
+    "perPerson": "pro Person",
+    "seats": "Plätze",
+    "from": "Ab",
+    "to": "bis",
+    "language": "Sprache",
+    "switchLanguage": "Sprache wählen",
+    "callUs": "Rufen Sie uns an",
+    "today": "heute",
+    "tomorrow": "morgen",
+    "weekdays": {
+      "1": "Montag",
+      "2": "Dienstag",
+      "3": "Mittwoch",
+      "4": "Donnerstag",
+      "5": "Freitag",
+      "6": "Samstag",
+      "7": "Sonntag"
+    }
+  },
+  "nav": {
+    "home": "Startseite",
+    "trips": "Reiseangebote",
+    "previousTrips": "Vergangene Reisen",
+    "about": "Über uns",
+    "contact": "Kontakt",
+    "bookNow": "Jetzt anfragen",
+    "mainLabel": "Hauptnavigation"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Ihr Spezialist für Ägypten",
+      "title": "Ägypten erleben – sorgfältig geplant, persönlich begleitet",
+      "subtitle": "Pyramiden, Nil und alte Tempel in angenehmem Tempo. Wir kümmern uns um alle Einzelheiten, damit Sie Ihre Reise einfach genießen können.",
+      "primaryCta": "Reiseangebote ansehen",
+      "secondaryCta": "Fragen Sie uns",
+      "points": {
+        "advice": "Persönliche Beratung",
+        "pricing": "Transparente Preise",
+        "support": "Betreuung vor und während der Reise"
+      },
+      "imageFallback": "Hier erscheinen Reisefotos aus Ägypten, sobald die erste Reise veröffentlicht ist."
+    },
+    "featured": {
+      "eyebrow": "Empfehlung",
+      "title": "Unsere Reiseempfehlungen",
+      "subtitle": "Die beliebtesten Reisen dieser Saison."
+    },
+    "upcoming": {
+      "eyebrow": "Nächste Termine",
+      "title": "Kommende Reisen",
+      "subtitle": "Senden Sie uns eine unverbindliche Anfrage und sichern Sie sich Ihren Platz.",
+      "empty": "Zurzeit sind keine neuen Termine veröffentlicht. Sprechen Sie uns an – wir informieren Sie gern über die nächsten Reisen."
+    },
+    "how": {
+      "eyebrow": "Einfach und persönlich",
+      "title": "So reservieren Sie Ihre Reise",
+      "subtitle": "Keine Online-Zahlung und kein kompliziertes Buchungssystem – nur ein persönliches Gespräch mit uns.",
+      "steps": {
+        "choose": {
+          "title": "Reise auswählen",
+          "body": "Lesen Sie in Ruhe Reiseverlauf, Termine und Preis."
+        },
+        "enquire": {
+          "title": "Unverbindlich anfragen",
+          "body": "Füllen Sie das kurze Formular aus – kostenlos und ohne Verpflichtung."
+        },
+        "confirm": {
+          "title": "Wir melden uns",
+          "body": "Wir rufen Sie an oder schreiben Ihnen und klären alles Weitere gemeinsam."
+        }
+      }
+    },
+    "why": {
+      "eyebrow": "Warum mit uns reisen",
+      "title": "Entspannt und sorgenfrei reisen",
+      "subtitle": "Echte Erfahrung mit Reisen in Ägypten und Ansprüche, bei denen wir keine Kompromisse machen.",
+      "items": {
+        "transport": {
+          "title": "Bequeme Fahrzeuge",
+          "body": "Saubere, klimatisierte Fahrzeuge mit erfahrenen Fahrern, die jedes Reiseziel kennen."
+        },
+        "guides": {
+          "title": "Erfahrene Reiseleitung",
+          "body": "Ein Team, das die Geschichte jeder Sehenswürdigkeit kennt und sich Zeit für Ihre Fragen nimmt."
+        },
+        "pricing": {
+          "title": "Transparente Preise",
+          "body": "Der angegebene Preis umfasst genau die aufgeführten Leistungen – ohne Überraschungen am Ende der Reise."
+        },
+        "support": {
+          "title": "Betreuung von Anfang an",
+          "body": "Persönlicher Kontakt per Telefon und WhatsApp – vor, während und nach Ihrer Reise."
+        }
+      }
+    },
+    "reviews": {
+      "eyebrow": "Erfahrungen unserer Gäste",
+      "title": "Lesen Sie, was unsere Gäste sagen",
+      "subtitle": "Unabhängige Bewertungen unserer Reisenden finden Sie auf diesen Plattformen.",
+      "cta": "Bewertungen auf {platform}"
+    },
+    "previous": {
+      "eyebrow": "Erinnerungen",
+      "title": "Wo wir schon waren",
+      "subtitle": "Momente aus Reisen, die wir mit unseren Gästen erlebt haben.",
+      "cta": "Alle vergangenen Reisen",
+      "empty": "Fotos unserer vergangenen Reisen erscheinen hier in Kürze."
+    },
+    "gallery": {
+      "eyebrow": "Eindrücke",
+      "title": "Bilder von unseren Reisen",
+      "subtitle": "Aufgenommen von unserem Team und unseren Gästen unterwegs."
+    },
+    "cta": {
+      "eyebrow": "Haben Sie Fragen?",
+      "title": "Wir helfen Ihnen gern weiter",
+      "subtitle": "Rufen Sie uns an, schreiben Sie uns auf WhatsApp oder senden Sie eine unverbindliche Anfrage. Wir beraten Sie persönlich.",
+      "whatsapp": "Per WhatsApp schreiben",
+      "enquiry": "Unverbindlich anfragen",
+      "browse": "Reiseangebote ansehen"
+    }
+  },
+  "trips": {
+    "title": "Reiseangebote",
+    "subtitle": "Alle unsere Reisen auf einen Blick – mit Terminen, Preisen und allen enthaltenen Leistungen.",
+    "filters": {
+      "label": "Anzeigen",
+      "all": "Alle Reisen",
+      "upcoming": "Kommende",
+      "ongoing": "Laufende",
+      "completed": "Abgeschlossene"
+    },
+    "empty": {
+      "title": "Keine Reisen gefunden",
+      "body": "Wählen Sie eine andere Ansicht oder fragen Sie uns nach kommenden Terminen.",
+      "clear": "Alle Reisen anzeigen"
+    },
+    "error": {
+      "title": "Die Reisen konnten nicht geladen werden",
+      "body": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "retry": "Erneut versuchen"
+    },
+    "card": {
+      "seatsLeft": "{count, plural, =1 {Noch # Platz frei} other {Noch # Plätze frei}}",
+      "soldOut": "Ausgebucht",
+      "priceFrom": "Ab",
+      "duration": "{count, plural, =1 {# Tag} other {# Tage}}",
+      "details": "Reise ansehen",
+      "featured": "Empfehlung",
+      "dates": "Reisezeitraum",
+      "durationLabel": "Reisedauer"
+    },
+    "status": {
+      "DRAFT": "Entwurf",
+      "UPCOMING": "Demnächst",
+      "ONGOING": "Läuft gerade",
+      "COMPLETED": "Abgeschlossen",
+      "CANCELLED": "Abgesagt"
+    }
+  },
+  "previousTrips": {
+    "title": "Vergangene Reisen",
+    "subtitle": "Unser Archiv – Reiseziele, die wir besucht haben, und Momente, die wir mit unseren Gästen geteilt haben.",
+    "empty": {
+      "title": "Noch keine vergangenen Reisen veröffentlicht",
+      "body": "Sobald unsere Reisen abgeschlossen sind, zeigen wir hier Erinnerungen."
+    }
+  },
+  "tripDetail": {
+    "overview": "Über diese Reise",
+    "gallery": "Fotos",
+    "entertainment": "Programm & Aktivitäten",
+    "included": "Im Preis enthalten",
+    "excluded": "Nicht enthalten",
+    "transportation": "Transport",
+    "meetingPoint": "Treffpunkt",
+    "notes": "Wichtige Hinweise",
+    "reservation": "Hinweise zur Reservierung",
+    "schedule": "Termine",
+    "startDate": "Abreise",
+    "endDate": "Rückkehr",
+    "duration": "Reisedauer",
+    "reservationWindow": "Anfragezeitraum",
+    "reservationOpen": "Anfragen möglich bis {date}",
+    "reservationOpensOn": "Anfragen möglich ab {date}",
+    "reservationClosed": "Der Anfragezeitraum für diese Reise ist beendet",
+    "price": "Preis pro Person",
+    "availability": "Freie Plätze",
+    "seatsAvailable": "{available} von {capacity}",
+    "destination": "Reiseziel",
+    "enquireCta": "Jetzt unverbindlich anfragen",
+    "enquireHint": "Kostenlos – wir melden uns persönlich bei Ihnen.",
+    "bookViaWhatsapp": "Per WhatsApp fragen",
+    "contactUs": "Anrufen",
+    "whatsappMessage": "Guten Tag, ich interessiere mich für die Reise „{trip}“.",
+    "notBookable": "Für diese Reise können zurzeit keine Anfragen gesendet werden.",
+    "completedNotice": "Diese Reise hat bereits stattgefunden. Sehen Sie sich die Fotos an und fragen Sie uns gern, wann wir sie wieder anbieten.",
+    "cancelledNotice": "Diese Reise wurde abgesagt. Sprechen Sie uns an – wir schlagen Ihnen gern Alternativen vor.",
+    "relatedTitle": "Das könnte Ihnen auch gefallen"
+  },
+  "reservation": {
+    "page": {
+      "eyebrow": "Unverbindliche Anfrage",
+      "title": "Ihre Reiseanfrage",
+      "titleForTrip": "Anfrage: {trip}",
+      "subtitle": "Füllen Sie das Formular aus – wir melden uns persönlich bei Ihnen. Die Anfrage ist kostenlos und unverbindlich.",
+      "tripSummary": "Ihre ausgewählte Reise",
+      "noPayment": "Es erfolgt keine Zahlung im Internet. Alle Einzelheiten besprechen wir persönlich mit Ihnen."
+    },
+    "availability": {
+      "disabled": "Zurzeit nehmen wir keine neuen Reservierungsanfragen entgegen. Bitte versuchen Sie es später erneut oder rufen Sie uns an.",
+      "outsideHours": "Anfragen können derzeit nur während unserer Bürozeiten gesendet werden.",
+      "nextOpening": "Wir nehmen Anfragen wieder {when} ab {time} Uhr entgegen.",
+      "nextOpeningWeekday": "am {weekday}",
+      "hours": "Bürozeiten: {days}, {start}–{end} Uhr ({timezone})",
+      "alternatives": "So erreichen Sie uns trotzdem:"
+    },
+    "form": {
+      "legendPerson": "Ihre Angaben",
+      "legendTrip": "Ihre Reise",
+      "name": "Ihr vollständiger Name",
+      "phone": "Telefonnummer",
+      "phoneHint": "Damit wir Sie zurückrufen können.",
+      "email": "E-Mail-Adresse",
+      "emailHint": "Freiwillig.",
+      "travellers": "Anzahl der Reisenden",
+      "preferredDate": "Gewünschter Reisetermin",
+      "preferredDateHint": "Freiwillig – ein ungefährer Termin genügt.",
+      "message": "Ihre Nachricht",
+      "messageHint": "Freiwillig – Fragen, Wünsche oder besondere Bedürfnisse.",
+      "consent": "Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert werden. Diese Einwilligung kann ich jederzeit widerrufen.",
+      "required": "Pflichtfeld",
+      "honeypot": "Bitte dieses Feld leer lassen",
+      "submit": "Anfrage senden",
+      "submitting": "Wird gesendet …",
+      "errorSummary": "Bitte prüfen Sie die markierten Felder.",
+      "generic": "Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder rufen Sie uns an.",
+      "network": "Keine Verbindung zum Server. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
+      "rateLimited": "Sie haben in kurzer Zeit mehrere Anfragen gesendet. Bitte warten Sie einige Minuten und versuchen Sie es dann erneut.",
+      "tripNotBookable": "Für diese Reise werden keine Anfragen mehr angenommen. Bitte sprechen Sie uns direkt an.",
+      "tripNotFound": "Diese Reise wurde nicht gefunden. Bitte wählen Sie eine andere Reise."
+    },
+    "errors": {
+      "required": "Bitte füllen Sie dieses Feld aus.",
+      "tooLong": "Dieser Text ist zu lang.",
+      "invalidPhone": "Bitte geben Sie eine gültige Telefonnummer ein, z. B. +49 30 1234567.",
+      "invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein, z. B. name@beispiel.de.",
+      "invalidTravellers": "Bitte geben Sie eine Zahl zwischen 1 und 50 ein.",
+      "invalidDate": "Bitte wählen Sie ein gültiges Datum.",
+      "consentRequired": "Bitte bestätigen Sie, dass wir Ihre Angaben speichern dürfen.",
+      "invalidTrip": "Diese Reise ist ungültig.",
+      "notEnoughSeats": "Für diese Anzahl an Reisenden sind nicht genügend Plätze frei. Bitte sprechen Sie uns direkt an."
+    },
+    "success": {
+      "title": "Vielen Dank – Ihre Anfrage wurde gesendet",
+      "body": "Wir haben Ihre Anfrage erhalten und melden uns so bald wie möglich persönlich bei Ihnen.",
+      "next": "Es wurde keine Zahlung ausgelöst. Verbindlich wird Ihre Reservierung erst nach unserem persönlichen Gespräch.",
+      "backHome": "Zur Startseite",
+      "moreTrips": "Weitere Reisen ansehen"
+    }
+  },
+  "about": {
+    "title": "Über uns",
+    "subtitle": "Ihr Reiseveranstalter für Ägypten – mit Erfahrung, Sorgfalt und persönlicher Betreuung.",
+    "storyTitle": "Unsere Geschichte",
+    "story": "Angefangen haben wir mit einer einzigen Reise und einer kleinen Gruppe von Gästen. Heute führen wir regelmäßig Reisen zu den schönsten Zielen Ägyptens durch. Geblieben ist unsere Arbeitsweise: jede Einzelheit im Voraus planen, bequeme Fahrzeuge wählen und unseren Gästen die Freiheit geben, das Land zu genießen, statt sich um die Organisation zu sorgen.",
+    "valuesTitle": "Wofür wir stehen",
+    "values": {
+      "comfort": { "title": "Komfort zuerst", "body": "Klimatisierte Fahrzeuge, realistische Zeitpläne und ausreichend Pausen." },
+      "clarity": { "title": "Volle Klarheit", "body": "Reiseverlauf, Preis und Leistungen stehen fest, bevor Sie anfragen." },
+      "care": { "title": "Persönliche Betreuung", "body": "Angenehme Gruppengrößen und direkter Kontakt zu jedem Gast." }
+    },
+    "ctaTitle": "Möchten Sie mehr erfahren?",
+    "ctaBody": "Rufen Sie uns an oder schreiben Sie uns – wir beantworten gern jede Frage."
+  },
+  "contact": {
+    "title": "Kontakt",
+    "subtitle": "Wir beraten Sie gern persönlich – am Telefon, per WhatsApp oder per E-Mail.",
+    "eyebrow": "Wir sind für Sie da",
+    "whatsappTitle": "WhatsApp",
+    "whatsappBody": "Für schnelle Fragen und Anfragen.",
+    "phoneTitle": "Telefon",
+    "emailTitle": "E-Mail",
+    "addressTitle": "Adresse",
+    "hoursTitle": "Öffnungszeiten",
+    "followTitle": "Folgen Sie uns",
+    "followBody": "Neue Reisen und Fotos zuerst.",
+    "enquiryTitle": "Schriftlich anfragen",
+    "enquiryBody": "Nutzen Sie unser kurzes Formular – wir melden uns bei Ihnen.",
+    "enquiryCta": "Zum Anfrageformular"
+  },
+  "footer": {
+    "about": "Ihr Spezialist für begleitete Reisen in Ägypten – persönlich, bequem und sorgfältig geplant.",
+    "explore": "Entdecken",
+    "contact": "Kontakt",
+    "follow": "Folgen Sie uns",
+    "reviews": "Bewertungen",
+    "rights": "Alle Rechte vorbehalten.",
+    "builtWith": "Ägyptenreisen mit persönlicher Betreuung."
+  },
+  "social": {
+    "menuLabel": "Kontaktmöglichkeiten",
+    "openMenu": "Weitere Kontaktmöglichkeiten anzeigen",
+    "closeMenu": "Kontaktmöglichkeiten ausblenden",
+    "whatsappAria": "Kontakt per WhatsApp",
+    "whatsappDefaultMessage": "Guten Tag, ich interessiere mich für Ihre Reisen.",
+    "platforms": {
+      "whatsapp": "WhatsApp",
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "telegram": "Telegram",
+      "youtube": "YouTube",
+      "x": "X",
+      "website": "Webseite"
+    }
+  },
+  "reviewPlatforms": {
+    "linkLabel": "Unsere Bewertungen auf {platform}",
+    "opensInNewTab": "(öffnet in einem neuen Tab)"
+  },
+  "errors": {
+    "notFound": {
+      "title": "Seite nicht gefunden",
+      "body": "Der aufgerufene Link ist nicht korrekt oder nicht mehr verfügbar.",
+      "cta": "Zur Startseite"
+    },
+    "tripNotFound": {
+      "title": "Reise nicht gefunden",
+      "body": "Diese Reise wurde möglicherweise entfernt oder ist noch nicht veröffentlicht.",
+      "cta": "Alle Reisen ansehen"
+    },
+    "generic": {
+      "title": "Etwas ist schiefgelaufen",
+      "body": "Dieser Inhalt konnte nicht angezeigt werden. Bitte versuchen Sie es in einem Moment erneut.",
+      "cta": "Erneut versuchen"
+    }
+  },
+  "meta": {
+    "home": {
+      "title": "Agyptenzeitreisen – Begleitete Reisen in Ägypten",
+      "description": "Sorgfältig geplante Ägyptenreisen mit bequemen Fahrzeugen, erfahrener Reiseleitung und transparenten Preisen. Reiseangebote ansehen und unverbindlich anfragen."
+    },
+    "trips": {
+      "title": "Reiseangebote",
+      "description": "Alle unsere Reisen in Ägypten – Termine, Preise und alle enthaltenen Leistungen."
+    },
+    "previousTrips": {
+      "title": "Vergangene Reisen",
+      "description": "Ein Archiv unserer vergangenen Reisen mit Fotos von den Orten, die wir besucht haben."
+    },
+    "about": { "title": "Über uns", "description": "Lernen Sie Agyptenzeitreisen kennen und erfahren Sie, wie wir unsere Ägyptenreisen planen und durchführen." },
+    "contact": { "title": "Kontakt", "description": "Erreichen Sie uns per Telefon, WhatsApp oder E-Mail – wir beraten Sie gern persönlich." },
+    "enquiry": { "title": "Anfrage", "description": "Senden Sie uns eine unverbindliche Anfrage für Ihre Reise nach Ägypten." }
+  },
+  "admin": {
+    "language": { "label": "Sprache", "de": "Deutsch", "en": "English" },
+    "login": {
+      "dashboardLabel": "Verwaltung",
+      "authorisedOnly": "Nur für berechtigte Mitarbeitende.",
+      "heading": "Anmelden",
+      "emailLabel": "E-Mail",
+      "emailPlaceholder": "sie@beispiel.de",
+      "passwordLabel": "Passwort",
+      "signIn": "Anmelden",
+      "signingIn": "Anmeldung läuft …",
+      "genericError": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+    },
+    "sidebar": {
+      "brandLabel": "Verwaltung",
+      "openNavigation": "Navigation öffnen",
+      "closeNavigation": "Navigation schließen",
+      "navLabel": "Verwaltung",
+      "overview": "Übersicht",
+      "trips": "Reisen",
+      "reservations": "Reservierungsanfragen",
+      "socialLinks": "Social-Media-Links",
+      "settings": "Einstellungen",
+      "viewSite": "Webseite ansehen",
+      "signedInAs": "Angemeldet als",
+      "signOut": "Abmelden",
+      "signingOut": "Abmeldung läuft …"
+    },
+    "overview": {
+      "welcomeBack": "Willkommen zurück, {name}",
+      "snapshot": "Ein Überblick über Reisen und Anfragen auf der Webseite.",
+      "newTrip": "Neue Reise",
+      "cards": {
+        "total": { "label": "Reisen gesamt", "hint": "Alle Reisen in der Datenbank" },
+        "upcoming": { "label": "Demnächst", "hint": "Angekündigt und noch nicht gestartet" },
+        "completed": { "label": "Abgeschlossen", "hint": "Beendet und archiviert" },
+        "draft": { "label": "Entwürfe", "hint": "Für Besucher nicht sichtbar" },
+        "featured": { "label": "Empfohlen", "hint": "Auf der Startseite hervorgehoben" },
+        "published": { "label": "Veröffentlicht", "hint": "Auf der Webseite sichtbar" },
+        "newRequests": { "label": "Neue Anfragen", "hint": "Reservierungsanfragen, die noch niemand bearbeitet hat" }
+      },
+      "reservationsMode": "Reservierungsanfragen sind derzeit: {mode}",
+      "nextDepartures": "Nächste Abreisen",
+      "allTrips": "Alle Reisen",
+      "seats": "Plätze",
+      "empty": {
+        "title": "Keine kommenden Reisen",
+        "body": "Legen Sie eine Reise an und veröffentlichen Sie sie, damit sie hier und auf der Webseite erscheint.",
+        "action": "Reise anlegen"
+      }
+    },
+    "reservations": {
+      "title": "Reservierungsanfragen",
+      "description": "Über die Webseite gesendete Anfragen. Nehmen Sie Kontakt mit dem Kunden auf und aktualisieren Sie dann den Status. Es wird nichts automatisch bezahlt oder gebucht – passen Sie die freien Plätze der Reise von Hand an, wenn ein Platz bestätigt ist.",
+      "filterLabel": "Anzeigen",
+      "filterAll": "Alle Anfragen",
+      "status": {
+        "NEW": "Neu",
+        "CONTACTED": "Kontaktiert",
+        "CONFIRMED": "Bestätigt",
+        "DECLINED": "Abgelehnt",
+        "CANCELLED": "Storniert"
+      },
+      "received": "Eingegangen am {date}",
+      "generalEnquiry": "Allgemeine Anfrage",
+      "trip": "Reise",
+      "travellers": "{count, plural, =1 {# Reisende(r)} other {# Reisende}}",
+      "preferredDate": "Wunschtermin",
+      "phone": "Telefon",
+      "email": "E-Mail",
+      "language": "Sprache",
+      "message": "Nachricht",
+      "noMessage": "Keine Nachricht.",
+      "statusLabel": "Status",
+      "note": "Interne Notiz",
+      "noteHint": "Nur für Mitarbeitende sichtbar.",
+      "save": "Speichern",
+      "saving": "Wird gespeichert …",
+      "saved": "Anfrage aktualisiert.",
+      "error": "Die Anfrage konnte nicht aktualisiert werden.",
+      "editTrip": "Reise öffnen",
+      "pagination": "Seite {page} von {pageCount}",
+      "empty": {
+        "title": "Keine Reservierungsanfragen",
+        "body": "Anfragen aus dem Formular auf der Webseite erscheinen hier.",
+        "filteredTitle": "Keine Anfragen mit diesem Status"
+      }
+    },
+    "trips": {
+      "title": "Reisen",
+      "description": "Reisen für die Webseite anlegen, bearbeiten, veröffentlichen und archivieren.",
+      "newTrip": "Neue Reise",
+      "searchLabel": "Reisen durchsuchen",
+      "searchPlaceholder": "Nach Titel, Reiseziel oder Slug suchen",
+      "statusLabel": "Nach Status filtern",
+      "statusAll": "Alle Status",
+      "status": {
+        "DRAFT": "Entwurf",
+        "UPCOMING": "Demnächst",
+        "ONGOING": "Läuft",
+        "COMPLETED": "Abgeschlossen",
+        "CANCELLED": "Abgesagt"
+      },
+      "visibilityLabel": "Nach Sichtbarkeit filtern",
+      "visibilityAll": "Alle Reisen",
+      "visibilityPublished": "Nur veröffentlichte",
+      "visibilityUnpublished": "Nur unveröffentlichte",
+      "visibilityFeatured": "Nur empfohlene",
+      "table": {
+        "caption": "Reisen, {shown} von {total} angezeigt",
+        "trip": "Reise",
+        "status": "Status",
+        "departure": "Abreise",
+        "price": "Preis",
+        "seats": "Plätze",
+        "visibility": "Sichtbarkeit",
+        "actions": "Aktionen"
+      },
+      "published": "Veröffentlicht",
+      "draft": "Entwurf",
+      "featured": "Empfohlen",
+      "notFeatured": "Nicht empfohlen",
+      "editAction": "{title} bearbeiten",
+      "deleteAction": "{title} löschen",
+      "empty": {
+        "noTripsTitle": "Noch keine Reisen",
+        "noTripsBody": "Legen Sie Ihre erste Reise an, um sie auf der Webseite zu veröffentlichen.",
+        "noMatchTitle": "Keine Reisen für diese Filter",
+        "noMatchBody": "Versuchen Sie einen anderen Suchbegriff oder setzen Sie die Filter zurück.",
+        "createTrip": "Reise anlegen",
+        "clearFilters": "Filter zurücksetzen"
+      },
+      "deleteDialog": {
+        "title": "Diese Reise löschen?",
+        "description": "„{title}“ wird dauerhaft entfernt, einschließlich der Galerieverweise. Reservierungsanfragen dazu bleiben erhalten. Dies kann nicht rückgängig gemacht werden."
+      },
+      "notice": {
+        "published": "„{title}“ ist jetzt veröffentlicht.",
+        "unpublished": "„{title}“ ist jetzt nicht mehr veröffentlicht.",
+        "featured": "„{title}“ wird jetzt empfohlen.",
+        "unfeatured": "„{title}“ wird nicht mehr empfohlen.",
+        "deleted": "„{title}“ wurde gelöscht."
+      },
+      "errors": {
+        "update": "Die Reise konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut.",
+        "delete": "Die Reise konnte nicht gelöscht werden."
+      }
+    },
+    "tripForm": {
+      "metaNew": "Neue Reise",
+      "metaEditFallback": "Reise bearbeiten",
+      "metaEditPrefix": "Bearbeiten",
+      "newDescription": "Füllen Sie mindestens Titel, Reiseziel, Termine, Preis und Kapazität aus. Veröffentlichen können Sie, sobald ein Titelbild hinterlegt ist.",
+      "lastUpdated": "Zuletzt geändert am {date}",
+      "viewOnSite": "Auf der Webseite ansehen",
+      "sections": {
+        "content": {
+          "title": "Inhalt",
+          "description": "Deutsch ist die Hauptsprache. Ist ein Feld in einer Sprache leer, wird die andere Sprache angezeigt."
+        },
+        "images": { "title": "Bilder" },
+        "schedule": { "title": "Termine & Preise" },
+        "includes": { "title": "Leistungen der Reise" },
+        "visibility": {
+          "title": "Sichtbarkeit",
+          "description": "Demnächst, laufend und abgeschlossen ergeben sich automatisch aus den Reisedaten. Wählen Sie Entwurf oder Abgesagt nur, um das zu übersteuern."
+        }
+      },
+      "fields": {
+        "title": "Titel",
+        "titlePlaceholderDe": "Nilkreuzfahrt von Luxor nach Assuan",
+        "titlePlaceholderEn": "Nile cruise from Luxor to Aswan",
+        "slug": "URL-Kürzel (Slug)",
+        "slugHintWithValue": "Die Reise ist erreichbar unter /de/reisen/{slug} und /en/trips/{slug}",
+        "slugHintSuggested": "Leer lassen, um „{slug}“ aus dem Titel zu erzeugen.",
+        "slugHintEmpty": "Leer lassen, um ihn aus dem Titel zu erzeugen.",
+        "slugPlaceholder": "nilkreuzfahrt-luxor-assuan",
+        "destination": "Reiseziel",
+        "destinationPlaceholderDe": "Luxor & Assuan",
+        "destinationPlaceholderEn": "Luxor & Aswan",
+        "location": "Ortsangaben",
+        "locationHint": "Die besuchten Orte, angezeigt neben dem Reiseziel.",
+        "shortDescription": "Kurzbeschreibung",
+        "shortDescriptionHint": "Ein bis zwei Sätze. Erscheint auf Reisekarten und in Suchergebnissen.",
+        "fullDescription": "Ausführliche Beschreibung",
+        "fullDescriptionHint": "Leerzeilen trennen Absätze.",
+        "departureDate": "Abreisedatum",
+        "returnDate": "Rückreisedatum",
+        "reservationsOpen": "Anfragen ab",
+        "reservationsOpenHint": "Optional. Leer lassen, um sofort Anfragen anzunehmen.",
+        "reservationsClose": "Anfragen bis",
+        "reservationsCloseHint": "Optional. Leer lassen, um bis zur Abreise Anfragen anzunehmen.",
+        "price": "Preis",
+        "currency": "Währung",
+        "capacity": "Kapazität",
+        "capacityHint": "Gesamtzahl der Plätze dieser Reise.",
+        "availableSeats": "Freie Plätze",
+        "availableSeatsHint": "Noch verfügbare Plätze. Darf die Kapazität nicht überschreiten.",
+        "activities": "Programm & Aktivitäten",
+        "activitiesPlaceholderDe": "Besuch des Karnak-Tempels",
+        "activitiesPlaceholderEn": "Visit to Karnak Temple",
+        "included": "Im Preis enthalten",
+        "excluded": "Nicht enthalten",
+        "notes": "Wichtige Hinweise",
+        "transport": "Transport",
+        "meetingPoint": "Treffpunkt",
+        "reservationInfo": "Hinweise zur Reservierung",
+        "reservationInfoHint": "Ablauf, Anzahlung und Bedingungen.",
+        "status": "Status",
+        "displayOrder": "Reihenfolge",
+        "displayOrderHint": "Kleinere Zahlen erscheinen bei den Empfehlungen zuerst.",
+        "published": "Veröffentlicht",
+        "publishedHint": "Auf der Webseite sichtbar. Erfordert ein Titelbild.",
+        "featured": "Empfohlen",
+        "featuredHint": "Auf der Startseite hervorgehoben."
+      },
+      "editingLabel": "Bearbeitung /{slug}",
+      "newTripLabel": "Neue Reise",
+      "cancel": "Abbrechen",
+      "saveChanges": "Änderungen speichern",
+      "createTrip": "Reise anlegen",
+      "saving": "Wird gespeichert …",
+      "savedNotice": "Änderungen gespeichert.",
+      "errorTitle": "Die Reise wurde nicht gespeichert",
+      "genericError": "Die Reise konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+    },
+    "imageManager": {
+      "coverTitle": "Titelbild",
+      "coverHint": "Erscheint auf Reisekarten und oben auf der Reiseseite. Zum Veröffentlichen erforderlich. JPG, PNG, WebP oder AVIF, bis 8 MB.",
+      "altEn": "Alternativtext (Englisch)",
+      "altDe": "Alternativtext (Deutsch)",
+      "altPlaceholderEn": "What the photo shows",
+      "altPlaceholderDe": "Was das Foto zeigt",
+      "removeCover": "Titelbild entfernen",
+      "uploadCover": "Titelbild hochladen",
+      "uploading": "Wird hochgeladen …",
+      "galleryTitle": "Galerie",
+      "galleryHint": "Fotos auf der Reiseseite und in der Bildleiste der Startseite. Die Reihenfolge legen Sie mit den Pfeilen fest; das erste Bild erscheint zuerst.",
+      "addGalleryImages": "Galeriebilder hinzufügen",
+      "moveEarlier": "Bild {index} nach vorne",
+      "moveLater": "Bild {index} nach hinten",
+      "removeImage": "Bild {index} entfernen",
+      "uploadFailed": "Das Hochladen ist fehlgeschlagen. Bitte versuchen Sie es erneut."
+    },
+    "bilingualField": {
+      "languageTabLabel": "Sprache für {label}",
+      "oneItemPerLine": "Ein Eintrag pro Zeile."
+    },
+    "settings": {
+      "title": "Einstellungen",
+      "description": "Firmendaten, Kontakt, Reservierungszeiten und Bewertungsplattformen. Änderungen sind sofort auf der Webseite sichtbar.",
+      "sections": {
+        "company": { "title": "Unternehmen" },
+        "whatsapp": {
+          "title": "WhatsApp",
+          "description": "Die Nummer hinter der schwebenden Schaltfläche und den WhatsApp-Links auf den Reiseseiten."
+        },
+        "contact": { "title": "Kontaktdaten" },
+        "reservation": {
+          "title": "Reservierungseinstellungen",
+          "description": "Legt fest, wann Kunden über die Webseite Reservierungsanfragen senden können. Reisetermine, freie Plätze und der Anfragezeitraum einer Reise werden dadurch nicht verändert."
+        },
+        "reviews": {
+          "title": "Bewertungsplattformen",
+          "description": "Links zu den echten Profilen des Unternehmens. Eine Plattform erscheint nur, wenn sie eingeschaltet ist und eine gültige Adresse hat."
+        },
+        "seo": {
+          "title": "Eintrag in Suchmaschinen",
+          "description": "Optionale Angaben für Titel und Beschreibung der Startseite. Leer lassen, um die eingebauten Texte zu verwenden."
+        }
+      },
+      "fields": {
+        "companyName": "Firmenname",
+        "tagline": "Slogan",
+        "taglineHint": "Erscheint unter dem Namen in der Kopfzeile und über der Hauptüberschrift.",
+        "about": "Über das Unternehmen",
+        "aboutHint": "Wird in der Fußzeile und als Geschichte auf der Seite „Über uns“ verwendet.",
+        "whatsappNumber": "WhatsApp-Nummer",
+        "whatsappNumberHint": "Mit Ländervorwahl, z. B. +49 151 2345678. Leer lassen, um die Schaltfläche auszublenden.",
+        "whatsappMessage": "Vorausgefüllte Nachricht",
+        "whatsappMessageHint": "Damit beginnt der Chat des Besuchers. Auf Reiseseiten wird der Reisename automatisch ergänzt.",
+        "phone": "Telefon",
+        "phoneHint": "Wird in der Kopfzeile angezeigt, damit Besucher direkt anrufen können.",
+        "email": "E-Mail",
+        "address": "Adresse",
+        "workingHours": "Öffnungszeiten",
+        "mapUrl": "Kartenlink",
+        "mapUrlHint": "Optional. Eine Google-Maps-Adresse; die Anschrift auf der Kontaktseite verlinkt darauf.",
+        "seoTitle": "Meta-Titel",
+        "seoDescription": "Meta-Beschreibung"
+      },
+      "reservation": {
+        "mode": "Verfügbarkeit",
+        "modes": {
+          "ALWAYS_OPEN": "Immer geöffnet",
+          "SCHEDULED": "Feste Zeiten",
+          "DISABLED": "Reservierungen deaktiviert"
+        },
+        "modeHints": {
+          "ALWAYS_OPEN": "Anfragen sind rund um die Uhr möglich, auch an Wochenenden und Feiertagen.",
+          "SCHEDULED": "Anfragen werden nur an den gewählten Tagen zwischen Start- und Endzeit angenommen.",
+          "DISABLED": "Es können keine neuen Anfragen gesendet werden. Besucher sehen den Hinweis unten."
+        },
+        "days": "Geschäftstage",
+        "startTime": "Startzeit",
+        "endTime": "Endzeit",
+        "timeHint": "24-Stunden-Format. Die Endzeit selbst ist nicht mehr enthalten.",
+        "timezone": "Zeitzone des Unternehmens",
+        "timezoneDefault": "Standard ({zone})",
+        "timezoneHint": "Die Zeiten werden immer in dieser Zeitzone geprüft, nicht in der des Besuchers.",
+        "message": "Hinweis bei Nichtverfügbarkeit",
+        "messageHint": "Optional. Wird angezeigt, wenn keine Anfragen angenommen werden. Leer lassen für den eingebauten Text.",
+        "statusNow": "Aktuell: {state}",
+        "stateOpen": "Anfragen werden angenommen",
+        "stateClosed": "Anfragen werden nicht angenommen"
+      },
+      "reviews": {
+        "enabled": "Auf der Webseite anzeigen",
+        "url": "{platform}-Profiladresse",
+        "urlHint": "Der vollständige https://-Link zu Ihrem Profil bei {platform}.",
+        "placeholderTripadvisor": "https://www.tripadvisor.de/…",
+        "placeholderHolidaycheck": "https://www.holidaycheck.de/…",
+        "preview": "Link öffnen"
+      },
+      "save": "Einstellungen speichern",
+      "saving": "Wird gespeichert …",
+      "savedNotice": "Einstellungen gespeichert. Sie sind jetzt auf der Webseite aktiv.",
+      "genericError": "Die Einstellungen konnten nicht gespeichert werden. Bitte versuchen Sie es erneut."
+    },
+    "social": {
+      "title": "Social-Media-Links",
+      "description": "Diese Links erscheinen in der Fußzeile, auf der Kontaktseite und im schwebenden Menü.",
+      "addLink": {
+        "title": "Link hinzufügen",
+        "allUsed": "Für jede unterstützte Plattform gibt es bereits einen Link. Bearbeiten oder entfernen Sie unten einen Eintrag.",
+        "platform": "Plattform",
+        "url": "Adresse",
+        "urlHint": "Muss mit https:// beginnen",
+        "urlPlaceholder": "https://instagram.com/ihreseite",
+        "displayName": "Anzeigename",
+        "displayNameHint": "Optional. Standard ist der Name der Plattform.",
+        "displayNamePlaceholder": "Unser Instagram",
+        "add": "Link hinzufügen",
+        "adding": "Wird hinzugefügt …"
+      },
+      "empty": {
+        "title": "Noch keine Social-Media-Links",
+        "body": "Fügen Sie oben einen Link hinzu; er erscheint in der Fußzeile, auf der Kontaktseite und im schwebenden Menü."
+      },
+      "urlLabel": "{platform}-Adresse",
+      "displayNameLabel": "{platform}-Anzeigename",
+      "displayNamePlaceholder": "Anzeigename (optional)",
+      "visible": "Sichtbar",
+      "hidden": "Ausgeblendet",
+      "moveEarlier": "{platform} nach vorne",
+      "moveLater": "{platform} nach hinten",
+      "remove": "{platform} entfernen",
+      "deleteDialog": {
+        "title": "Diesen Link entfernen?",
+        "description": "Der {platform}-Link wird aus der Fußzeile, der Kontaktseite und dem schwebenden Menü entfernt.",
+        "confirm": "Entfernen"
+      },
+      "notice": {
+        "added": "{platform}-Link hinzugefügt.",
+        "removed": "{platform}-Link entfernt."
+      },
+      "errors": {
+        "add": "Der Link konnte nicht hinzugefügt werden.",
+        "update": "Der Link konnte nicht aktualisiert werden.",
+        "remove": "Der Link konnte nicht entfernt werden."
+      }
+    },
+    "confirmDialog": {
+      "cancel": "Abbrechen",
+      "deleting": "Wird gelöscht …",
+      "closeDialog": "Dialog schließen"
+    }
+  }
+}

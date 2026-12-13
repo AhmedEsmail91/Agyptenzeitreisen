@@ -92,7 +92,7 @@ export function FloatingContact({
                   rel="noopener noreferrer"
                   title={link.label || t(`platforms.${link.platform}`)}
                   className={cn(
-                    'flex size-11 items-center justify-center rounded-full border border-sand bg-surface text-navy shadow-card transition-colors duration-150',
+                    'flex size-11 items-center justify-center rounded-full border border-sand bg-surface text-secondary shadow-card transition-colors duration-150',
                     PLATFORM_HOVER[link.platform],
                   )}
                 >
@@ -109,7 +109,7 @@ export function FloatingContact({
             aria-expanded={open}
             aria-controls="floating-social-menu"
             aria-label={open ? t('closeMenu') : t('openMenu')}
-            className="flex size-11 items-center justify-center rounded-full border border-gold/50 bg-navy text-gold-light shadow-card transition-colors duration-150 hover:bg-navy-light"
+            className="flex size-11 items-center justify-center rounded-full border border-primary-muted/50 bg-secondary text-primary-light shadow-card transition-colors duration-150 hover:bg-secondary-light"
           >
             <Icon
               name={open ? 'close' : 'plus'}
@@ -126,7 +126,7 @@ export function FloatingContact({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t('whatsappAria')}
-          className="group flex size-14 items-center justify-center rounded-full bg-success text-white shadow-lifted transition-transform duration-150 ease-out hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold-dark"
+          className="group flex size-14 items-center justify-center rounded-full bg-success text-white shadow-lifted transition-transform duration-150 ease-out hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary"
         >
           <Icon name="whatsapp" size={28} />
         </a>

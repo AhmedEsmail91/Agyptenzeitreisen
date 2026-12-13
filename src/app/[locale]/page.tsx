@@ -3,11 +3,13 @@ import { setRequestLocale } from 'next-intl/server';
 import { ContactCta } from '@/components/home/ContactCta';
 import { GalleryStrip } from '@/components/home/GalleryStrip';
 import { Hero } from '@/components/home/Hero';
+import { HowItWorks } from '@/components/home/HowItWorks';
+import { ReviewsSection } from '@/components/home/ReviewsSection';
 import { TripSection } from '@/components/home/TripSection';
 import { WhyUs } from '@/components/home/WhyUs';
 import { TravelAgencyJsonLd } from '@/components/seo/JsonLd';
 import type { Locale } from '@/i18n/routing';
-import { getSiteSettings } from '@/modules/settings/settings.service';
+import { getSiteSettings, getVisibleReviewPlatforms } from '@/modules/settings/settings.service';
 import { listFeaturedTrips, listPastTrips, listUpcomingTrips } from '@/modules/trips/trip.service';
 import { getTranslations } from 'next-intl/server';
 
@@ -55,6 +57,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           trips={featured}
           namespace="home.featured"
           href="/trips"
+          tone="warm"
           prioritiseImages
         />
       ) : null}
@@ -65,13 +68,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
           trips={upcomingRail}
           namespace="home.upcoming"
           href="/trips"
-          tone={featured.length > 0 ? 'warm' : 'light'}
           emptyMessage={t('upcoming.empty')}
           prioritiseImages={featured.length === 0}
         />
       ) : null}
 
+      <HowItWorks locale={locale} />
+
       <WhyUs locale={locale} />
+
+      <ReviewsSection locale={locale} platforms={getVisibleReviewPlatforms(settings)} />
 
       {past.length > 0 ? (
         <TripSection

@@ -1,10 +1,11 @@
 {
   "common": {
-    "brandTagline": "Explore • Discover • Enjoy",
+    "brandTagline": "Discover Egypt – personal and relaxed",
     "loading": "Loading…",
     "readMore": "Details",
     "viewAll": "View all",
-    "backToTrips": "Back to trips",
+    "backToTrips": "Back to all trips",
+    "backToTrip": "Back to the trip",
     "skipToContent": "Skip to content",
     "menu": "Menu",
     "close": "Close",
@@ -14,201 +15,310 @@
     "of": "of",
     "perPerson": "per person",
     "seats": "seats",
-    "day": "day",
-    "days": "days",
-    "night": "night",
-    "nights": "nights",
     "from": "From",
     "to": "to",
     "language": "Language",
-    "switchLanguage": "Switch language"
+    "switchLanguage": "Choose language",
+    "callUs": "Call us",
+    "today": "today",
+    "tomorrow": "tomorrow",
+    "weekdays": {
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday",
+      "7": "Sunday"
+    }
   },
   "nav": {
     "home": "Home",
-    "trips": "Trips",
+    "trips": "Tours & trips",
     "previousTrips": "Past trips",
-    "about": "About",
+    "about": "About us",
     "contact": "Contact",
-    "bookNow": "Book now"
+    "bookNow": "Send an enquiry",
+    "mainLabel": "Main navigation"
   },
   "home": {
     "hero": {
-      "eyebrow": "Guided travel across Egypt",
-      "title": "Discover Egypt the way it deserves",
-      "subtitle": "Carefully planned trips, comfortable private transport, and guides who know every story. We handle the details — you enjoy the journey.",
-      "primaryCta": "Explore trips",
-      "secondaryCta": "Talk to us",
-      "stats": {
-        "trips": "trips organised",
-        "destinations": "destinations",
-        "travellers": "happy travellers"
-      }
+      "eyebrow": "Your specialist for Egypt",
+      "title": "Experience Egypt – carefully planned, personally guided",
+      "subtitle": "Pyramids, the Nile and ancient temples at a comfortable pace. We organise every detail, so you can simply enjoy your journey.",
+      "primaryCta": "View our trips",
+      "secondaryCta": "Ask us a question",
+      "points": {
+        "advice": "Personal advice",
+        "pricing": "Transparent prices",
+        "support": "Support before and during your trip"
+      },
+      "imageFallback": "Egypt travel photography will appear here once the first trip is published."
     },
     "featured": {
-      "eyebrow": "Handpicked",
-      "title": "Featured trips",
+      "eyebrow": "Recommended",
+      "title": "Our recommended trips",
       "subtitle": "Our most requested journeys this season."
     },
     "upcoming": {
-      "eyebrow": "Coming up",
+      "eyebrow": "Upcoming dates",
       "title": "Upcoming trips",
-      "subtitle": "Reserve your seat before the group fills up.",
-      "empty": "No upcoming trips are announced right now. Message us for the next available dates."
+      "subtitle": "Send us a no-obligation enquiry and secure your place.",
+      "empty": "No new dates are published at the moment. Contact us and we will let you know about the next trips."
     },
-    "why": {
-      "eyebrow": "Why us",
-      "title": "Travel with peace of mind",
-      "subtitle": "Real experience running trips inside Egypt, and standards we don't compromise on.",
-      "items": {
-        "transport": {
-          "title": "Comfortable private transport",
-          "body": "Clean, air-conditioned vehicles with professional drivers who know every destination."
+    "how": {
+      "eyebrow": "Simple and personal",
+      "title": "How to reserve your trip",
+      "subtitle": "No online payment and no complicated booking system – just a conversation with us.",
+      "steps": {
+        "choose": {
+          "title": "Choose a trip",
+          "body": "Read the itinerary, dates and price in peace."
         },
-        "guides": {
-          "title": "Experienced hosts",
-          "body": "An Arabic and English speaking team that knows the history behind every site you visit."
+        "enquire": {
+          "title": "Send an enquiry",
+          "body": "Fill in the short form – it is free and without obligation."
         },
-        "pricing": {
-          "title": "Transparent pricing",
-          "body": "The published price covers exactly what is listed — no surprises at the end of the trip."
-        },
-        "support": {
-          "title": "Support throughout",
-          "body": "Direct WhatsApp contact before, during and after the journey."
+        "confirm": {
+          "title": "We contact you",
+          "body": "We call or write to you personally and arrange everything else together."
         }
       }
     },
+    "why": {
+      "eyebrow": "Why travel with us",
+      "title": "Travel with peace of mind",
+      "subtitle": "Real experience running trips in Egypt, and standards we don’t compromise on.",
+      "items": {
+        "transport": {
+          "title": "Comfortable transport",
+          "body": "Clean, air-conditioned vehicles with professional drivers who know every destination."
+        },
+        "guides": {
+          "title": "Experienced guides",
+          "body": "A team that knows the history behind every site you visit and takes time for your questions."
+        },
+        "pricing": {
+          "title": "Transparent prices",
+          "body": "The published price covers exactly what is listed – no surprises at the end of the trip."
+        },
+        "support": {
+          "title": "Support throughout",
+          "body": "Personal contact by phone and WhatsApp before, during and after your journey."
+        }
+      }
+    },
+    "reviews": {
+      "eyebrow": "Guest experiences",
+      "title": "Read what our guests say",
+      "subtitle": "Independent reviews from our travellers are published on these platforms.",
+      "cta": "Reviews on {platform}"
+    },
     "previous": {
       "eyebrow": "Memories",
-      "title": "Where we've been",
-      "subtitle": "Moments from trips we've run with our guests.",
-      "cta": "See all memories",
+      "title": "Where we’ve been",
+      "subtitle": "Moments from trips we have run with our guests.",
+      "cta": "See all past trips",
       "empty": "Photos from our past trips will appear here soon."
     },
     "gallery": {
-      "eyebrow": "On the road",
+      "eyebrow": "Impressions",
       "title": "Scenes from our trips",
       "subtitle": "Photographs taken by our team and our guests along the way."
     },
     "cta": {
-      "eyebrow": "Ready to go?",
-      "title": "Plan your next trip with us",
-      "subtitle": "Message us on WhatsApp and we'll help you pick the right trip and arrange every detail.",
-      "whatsapp": "Chat on WhatsApp",
-      "browse": "Browse trips"
+      "eyebrow": "Questions?",
+      "title": "We are happy to help",
+      "subtitle": "Call us, message us on WhatsApp or send a no-obligation enquiry. We will advise you personally.",
+      "whatsapp": "Message on WhatsApp",
+      "enquiry": "Send an enquiry",
+      "browse": "View our trips"
     }
   },
   "trips": {
-    "title": "Our trips",
-    "subtitle": "Every published trip — upcoming, running and completed.",
+    "title": "Tours & trips",
+    "subtitle": "All our trips at a glance – with dates, prices and everything that is included.",
     "filters": {
-      "label": "Filter",
-      "all": "All",
+      "label": "Show",
+      "all": "All trips",
       "upcoming": "Upcoming",
-      "ongoing": "Ongoing",
+      "ongoing": "Running now",
       "completed": "Completed"
     },
     "empty": {
-      "title": "Nothing here yet",
-      "body": "Try a different filter, or message us about upcoming dates."
+      "title": "No trips found",
+      "body": "Try a different selection, or contact us about upcoming dates.",
+      "clear": "Show all trips"
     },
     "error": {
-      "title": "Couldn't load trips",
-      "body": "Something went wrong while fetching the trips. Please try again.",
+      "title": "The trips could not be loaded",
+      "body": "Something went wrong. Please try again.",
       "retry": "Try again"
     },
     "card": {
-      "seatsLeft": "{count} seats left",
+      "seatsLeft": "{count, plural, =1 {# seat left} other {# seats left}}",
       "soldOut": "Fully booked",
       "priceFrom": "From",
       "duration": "{count, plural, =1 {# day} other {# days}}",
-      "details": "Trip details"
+      "details": "View trip",
+      "featured": "Recommended",
+      "dates": "Dates",
+      "durationLabel": "Duration"
     },
     "status": {
       "DRAFT": "Draft",
       "UPCOMING": "Upcoming",
-      "ONGOING": "Happening now",
+      "ONGOING": "Running now",
       "COMPLETED": "Completed",
       "CANCELLED": "Cancelled"
     }
   },
   "previousTrips": {
     "title": "Past trips",
-    "subtitle": "Our archive — destinations we've visited and moments we've shared with our guests.",
+    "subtitle": "Our archive – destinations we have visited and moments we have shared with our guests.",
     "empty": {
-      "title": "No past trips published",
-      "body": "We'll add memories here as soon as our trips wrap up."
+      "title": "No past trips published yet",
+      "body": "We will add memories here as soon as our trips are over."
     }
   },
   "tripDetail": {
     "overview": "About this trip",
-    "gallery": "Gallery",
-    "entertainment": "Activities & entertainment",
-    "included": "What's included",
-    "excluded": "What's not included",
+    "gallery": "Photos",
+    "entertainment": "Programme & activities",
+    "included": "Included in the price",
+    "excluded": "Not included",
     "transportation": "Transport",
     "meetingPoint": "Meeting point",
-    "notes": "Important notes",
+    "notes": "Important information",
     "reservation": "Reservation information",
-    "schedule": "Schedule",
+    "schedule": "Dates",
     "startDate": "Departure",
     "endDate": "Return",
     "duration": "Duration",
-    "reservationWindow": "Reservation window",
-    "reservationOpen": "Reservations open until {date}",
-    "reservationOpensOn": "Reservations open on {date}",
-    "reservationClosed": "Reservations have closed",
-    "price": "Price",
-    "availability": "Availability",
-    "seatsAvailable": "{available} of {capacity} seats",
+    "reservationWindow": "Reservation period",
+    "reservationOpen": "Enquiries possible until {date}",
+    "reservationOpensOn": "Enquiries possible from {date}",
+    "reservationClosed": "The reservation period for this trip has ended",
+    "price": "Price per person",
+    "availability": "Free places",
+    "seatsAvailable": "{available} of {capacity}",
     "destination": "Destination",
-    "bookViaWhatsapp": "Reserve on WhatsApp",
-    "contactUs": "Contact us",
-    "whatsappMessage": "Hello, I'd like to ask about the \"{trip}\" trip.",
-    "completedNotice": "This trip has finished. Browse the photos, and message us to hear when we run it again.",
-    "cancelledNotice": "This trip was cancelled. Get in touch and we'll suggest alternatives.",
+    "enquireCta": "Send a no-obligation enquiry",
+    "enquireHint": "Free of charge – we will contact you personally.",
+    "bookViaWhatsapp": "Ask on WhatsApp",
+    "contactUs": "Call us",
+    "whatsappMessage": "Hello, I would like to ask about the trip \"{trip}\".",
+    "notBookable": "No enquiries can be sent for this trip at the moment.",
+    "completedNotice": "This trip has finished. Look through the photos, and contact us to hear when we run it again.",
+    "cancelledNotice": "This trip was cancelled. Contact us and we will suggest alternatives.",
     "relatedTitle": "You might also like"
+  },
+  "reservation": {
+    "page": {
+      "eyebrow": "No-obligation enquiry",
+      "title": "Enquire about your trip",
+      "titleForTrip": "Enquiry: {trip}",
+      "subtitle": "Fill in the form and we will get back to you personally. Sending an enquiry is free and creates no obligation.",
+      "tripSummary": "Your selected trip",
+      "noPayment": "No payment is taken online. We will discuss all details with you personally."
+    },
+    "availability": {
+      "disabled": "We are not accepting new reservation enquiries at the moment. Please try again later, or contact us by phone.",
+      "outsideHours": "Enquiries can currently only be sent during our office hours.",
+      "nextOpening": "We will accept enquiries again {when} from {time}.",
+      "nextOpeningWeekday": "on {weekday}",
+      "hours": "Office hours: {days}, {start}–{end} ({timezone})",
+      "alternatives": "You can still reach us:"
+    },
+    "form": {
+      "legendPerson": "Your details",
+      "legendTrip": "Your trip",
+      "name": "Your full name",
+      "phone": "Phone number",
+      "phoneHint": "So that we can call you back.",
+      "email": "Email address",
+      "emailHint": "Optional.",
+      "travellers": "Number of travellers",
+      "preferredDate": "Preferred travel date",
+      "preferredDateHint": "Optional – an approximate date is enough.",
+      "message": "Your message",
+      "messageHint": "Optional – questions, wishes or special requirements.",
+      "consent": "I agree that my details may be stored to process my enquiry. I can withdraw this consent at any time.",
+      "required": "Required",
+      "honeypot": "Please leave this field empty",
+      "submit": "Send enquiry",
+      "submitting": "Sending…",
+      "errorSummary": "Please check the highlighted fields.",
+      "generic": "Your enquiry could not be sent. Please try again or call us.",
+      "network": "No connection to the server. Please check your internet connection and try again.",
+      "rateLimited": "You have sent several enquiries in a short time. Please wait a few minutes and try again.",
+      "tripNotBookable": "This trip is no longer accepting enquiries. Please contact us directly.",
+      "tripNotFound": "This trip could not be found. Please choose another trip."
+    },
+    "errors": {
+      "required": "Please fill in this field.",
+      "tooLong": "This text is too long.",
+      "invalidPhone": "Please enter a valid phone number, e.g. +49 30 1234567.",
+      "invalidEmail": "Please enter a valid email address, e.g. name@example.com.",
+      "invalidTravellers": "Please enter a number between 1 and 50.",
+      "invalidDate": "Please choose a valid date.",
+      "consentRequired": "Please confirm that we may store your details.",
+      "invalidTrip": "This trip is not valid.",
+      "notEnoughSeats": "There are not enough free places for this number of travellers. Please contact us directly."
+    },
+    "success": {
+      "title": "Thank you – your enquiry has been sent",
+      "body": "We have received your enquiry and will contact you personally as soon as possible.",
+      "next": "No payment has been taken. Your reservation becomes binding only after we have spoken with you.",
+      "backHome": "Back to the home page",
+      "moreTrips": "View more trips"
+    }
   },
   "about": {
     "title": "About us",
-    "subtitle": "An Egyptian travel company running day trips and multi-day journeys across Egypt.",
+    "subtitle": "Your travel organiser for Egypt – with experience, care and a personal touch.",
     "storyTitle": "Our story",
-    "story": "We started with a single trip and a small group of friends. Today we run regular journeys to Egypt's most rewarding destinations. What hasn't changed is the method: plan every detail in advance, choose comfortable transport, and leave our guests free to enjoy the place instead of worrying about logistics.",
+    "story": "We started with a single trip and a small group of guests. Today we run regular journeys to Egypt’s most rewarding destinations. What hasn’t changed is the method: plan every detail in advance, choose comfortable transport, and leave our guests free to enjoy the place instead of worrying about logistics.",
     "valuesTitle": "What we stand for",
     "values": {
-      "comfort": { "title": "Comfort first", "body": "Air-conditioned vehicles, realistic timings, and proper rest stops." },
-      "clarity": { "title": "Complete clarity", "body": "The itinerary, the price and what it covers are published before you book." },
+      "comfort": { "title": "Comfort first", "body": "Air-conditioned vehicles, realistic timings and enough breaks." },
+      "clarity": { "title": "Complete clarity", "body": "The itinerary, the price and what it covers are published before you enquire." },
       "care": { "title": "Personal attention", "body": "Sensible group sizes and direct contact with every guest." }
     },
-    "ctaTitle": "Want to know more?",
-    "ctaBody": "Message us on WhatsApp and we'll answer every question."
+    "ctaTitle": "Would you like to know more?",
+    "ctaBody": "Call us or send us a message – we will gladly answer every question."
   },
   "contact": {
-    "title": "Contact us",
-    "subtitle": "WhatsApp is the fastest way to book or ask a question — we usually reply within minutes.",
+    "title": "Contact",
+    "subtitle": "We are happy to advise you personally – by phone, by WhatsApp or by email.",
+    "eyebrow": "We are here for you",
     "whatsappTitle": "WhatsApp",
-    "whatsappBody": "For bookings and quick questions.",
+    "whatsappBody": "For quick questions and enquiries.",
     "phoneTitle": "Phone",
     "emailTitle": "Email",
     "addressTitle": "Address",
     "hoursTitle": "Opening hours",
     "followTitle": "Follow us",
-    "followBody": "New trips and photos, first."
+    "followBody": "New trips and photos first.",
+    "enquiryTitle": "Enquire in writing",
+    "enquiryBody": "Use our short form – we will get back to you.",
+    "enquiryCta": "Open the enquiry form"
   },
   "footer": {
-    "about": "An Egyptian travel company running day trips and multi-day journeys to Egypt's finest destinations.",
+    "about": "Your specialist for guided trips in Egypt – personal, comfortable and carefully planned.",
     "explore": "Explore",
     "contact": "Contact",
-    "follow": "Follow",
+    "follow": "Follow us",
+    "reviews": "Reviews",
     "rights": "All rights reserved.",
-    "builtWith": "Egyptian journeys, local expertise."
+    "builtWith": "Egypt trips with personal support."
   },
   "social": {
     "menuLabel": "Contact channels",
-    "openMenu": "Open contact menu",
-    "closeMenu": "Close contact menu",
+    "openMenu": "Show more contact options",
+    "closeMenu": "Hide contact options",
     "whatsappAria": "Contact us on WhatsApp",
-    "whatsappDefaultMessage": "Hello, I'd like to ask about your trips.",
+    "whatsappDefaultMessage": "Hello, I would like to ask about your trips.",
     "platforms": {
       "whatsapp": "WhatsApp",
       "facebook": "Facebook",
@@ -220,41 +330,46 @@
       "website": "Website"
     }
   },
+  "reviewPlatforms": {
+    "linkLabel": "Our reviews on {platform}",
+    "opensInNewTab": "(opens in a new tab)"
+  },
   "errors": {
     "notFound": {
       "title": "Page not found",
       "body": "The link you opened is incorrect or no longer available.",
-      "cta": "Back to home"
+      "cta": "Back to the home page"
     },
     "tripNotFound": {
       "title": "Trip not found",
-      "body": "This trip may have been removed, or it hasn't been published yet.",
-      "cta": "Browse all trips"
+      "body": "This trip may have been removed, or it has not been published yet.",
+      "cta": "View all trips"
     },
     "generic": {
       "title": "Something went wrong",
-      "body": "We couldn't display this content. Please try again in a moment.",
+      "body": "This content could not be displayed. Please try again in a moment.",
       "cta": "Try again"
     }
   },
   "meta": {
     "home": {
-      "title": "Twin for Travel — Egyptian journeys, local expertise",
-      "description": "Guided trips across Egypt with comfortable private transport and transparent pricing. Browse upcoming trips and reserve on WhatsApp."
+      "title": "Agyptenzeitreisen – Guided trips in Egypt",
+      "description": "Carefully planned trips in Egypt with comfortable transport, experienced guides and transparent prices. Browse our trips and send a no-obligation enquiry."
     },
     "trips": {
-      "title": "Trips",
-      "description": "Every published trip across Egypt — dates, prices and exactly what's included."
+      "title": "Tours & trips",
+      "description": "All our trips in Egypt – dates, prices and exactly what is included."
     },
     "previousTrips": {
       "title": "Past trips",
-      "description": "An archive of our previous trips and photographs from the destinations we've visited."
+      "description": "An archive of our past trips and photographs from the destinations we have visited."
     },
-    "about": { "title": "About us", "description": "Meet Twin for Travel and the way we plan and run our trips." },
-    "contact": { "title": "Contact us", "description": "Reach us on WhatsApp, by phone or by email for bookings and enquiries." }
+    "about": { "title": "About us", "description": "Meet Agyptenzeitreisen and the way we plan and run our trips in Egypt." },
+    "contact": { "title": "Contact", "description": "Reach us by phone, WhatsApp or email – we are happy to advise you personally." },
+    "enquiry": { "title": "Enquiry", "description": "Send us a no-obligation enquiry for your trip to Egypt." }
   },
   "admin": {
-    "language": { "label": "Language", "ar": "العربية", "en": "English" },
+    "language": { "label": "Language", "de": "Deutsch", "en": "English" },
     "login": {
       "dashboardLabel": "Dashboard",
       "authorisedOnly": "Authorised staff only.",
@@ -273,15 +388,17 @@
       "navLabel": "Dashboard",
       "overview": "Overview",
       "trips": "Trips",
+      "reservations": "Reservation requests",
       "socialLinks": "Social links",
       "settings": "Settings",
+      "viewSite": "View website",
       "signedInAs": "Signed in as",
       "signOut": "Sign out",
       "signingOut": "Signing out…"
     },
     "overview": {
       "welcomeBack": "Welcome back, {name}",
-      "snapshot": "A snapshot of the trips on the public site.",
+      "snapshot": "A snapshot of the trips and enquiries on the public site.",
       "newTrip": "New trip",
       "cards": {
         "total": { "label": "Total trips", "hint": "Every trip in the database" },
@@ -289,8 +406,10 @@
         "completed": { "label": "Completed", "hint": "Finished and archived" },
         "draft": { "label": "Drafts", "hint": "Not visible to visitors" },
         "featured": { "label": "Featured", "hint": "Promoted on the homepage" },
-        "published": { "label": "Published", "hint": "Live on the public site" }
+        "published": { "label": "Published", "hint": "Live on the public site" },
+        "newRequests": { "label": "New requests", "hint": "Reservation requests nobody has handled yet" }
       },
+      "reservationsMode": "Reservation requests are currently: {mode}",
       "nextDepartures": "Next departures",
       "allTrips": "All trips",
       "seats": "seats",
@@ -298,6 +417,43 @@
         "title": "No upcoming trips",
         "body": "Create a trip and publish it to see it here and on the public site.",
         "action": "Create a trip"
+      }
+    },
+    "reservations": {
+      "title": "Reservation requests",
+      "description": "Enquiries sent through the website. Contact the customer, then update the status. Nothing is paid or booked automatically — adjust the trip’s available seats by hand when a place is confirmed.",
+      "filterLabel": "Show",
+      "filterAll": "All requests",
+      "status": {
+        "NEW": "New",
+        "CONTACTED": "Contacted",
+        "CONFIRMED": "Confirmed",
+        "DECLINED": "Declined",
+        "CANCELLED": "Cancelled"
+      },
+      "received": "Received {date}",
+      "generalEnquiry": "General enquiry",
+      "trip": "Trip",
+      "travellers": "{count, plural, =1 {# traveller} other {# travellers}}",
+      "preferredDate": "Preferred date",
+      "phone": "Phone",
+      "email": "Email",
+      "language": "Language",
+      "message": "Message",
+      "noMessage": "No message.",
+      "statusLabel": "Status",
+      "note": "Internal note",
+      "noteHint": "Only visible to staff.",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Request updated.",
+      "error": "Could not update the request.",
+      "editTrip": "Open trip",
+      "pagination": "Page {page} of {pageCount}",
+      "empty": {
+        "title": "No reservation requests",
+        "body": "Requests sent through the enquiry form on the website appear here.",
+        "filteredTitle": "No requests with this status"
       }
     },
     "trips": {
@@ -346,7 +502,7 @@
       },
       "deleteDialog": {
         "title": "Delete this trip?",
-        "description": "\"{title}\" will be permanently removed, along with its gallery references. This cannot be undone."
+        "description": "\"{title}\" will be permanently removed, along with its gallery references. Reservation requests for it are kept. This cannot be undone."
       },
       "notice": {
         "published": "\"{title}\" is now published.",
@@ -370,7 +526,7 @@
       "sections": {
         "content": {
           "title": "Content",
-          "description": "Both languages are shown to visitors; each field falls back to the other language when one is empty."
+          "description": "German is the primary language. Each field falls back to the other language when one is empty."
         },
         "images": { "title": "Images" },
         "schedule": { "title": "Schedule & pricing" },
@@ -382,16 +538,16 @@
       },
       "fields": {
         "title": "Title",
-        "titlePlaceholderAr": "رحلة الإسكندرية",
-        "titlePlaceholderEn": "Alexandria Day Trip",
+        "titlePlaceholderDe": "Nilkreuzfahrt von Luxor nach Assuan",
+        "titlePlaceholderEn": "Nile cruise from Luxor to Aswan",
         "slug": "URL slug",
-        "slugHintWithValue": "The trip will live at /ar/trips/{slug} and /en/trips/{slug}",
+        "slugHintWithValue": "The trip will live at /de/reisen/{slug} and /en/trips/{slug}",
         "slugHintSuggested": "Leave blank to generate \"{slug}\" from the title.",
         "slugHintEmpty": "Leave blank to generate one from the title.",
-        "slugPlaceholder": "alexandria-day-trip",
+        "slugPlaceholder": "nilkreuzfahrt-luxor-assuan",
         "destination": "Destination",
-        "destinationPlaceholderAr": "الإسكندرية",
-        "destinationPlaceholderEn": "Alexandria",
+        "destinationPlaceholderDe": "Luxor & Assuan",
+        "destinationPlaceholderEn": "Luxor & Aswan",
         "location": "Location details",
         "locationHint": "The specific sites visited, shown beside the destination.",
         "shortDescription": "Short description",
@@ -411,8 +567,8 @@
         "availableSeats": "Available seats",
         "availableSeatsHint": "Seats still open. Cannot exceed the capacity.",
         "activities": "Activities & entertainment",
-        "activitiesPlaceholderAr": "جولة داخل القلعة",
-        "activitiesPlaceholderEn": "Tour inside the Citadel",
+        "activitiesPlaceholderDe": "Besuch des Karnak-Tempels",
+        "activitiesPlaceholderEn": "Visit to Karnak Temple",
         "included": "Included in the price",
         "excluded": "Not included",
         "notes": "Important notes",
@@ -442,9 +598,9 @@
       "coverTitle": "Cover image",
       "coverHint": "Shown on trip cards and at the top of the trip page. Required before the trip can be published. JPG, PNG, WebP or AVIF, up to 8 MB.",
       "altEn": "Alt text (English)",
-      "altAr": "Alt text (Arabic)",
+      "altDe": "Alt text (German)",
       "altPlaceholderEn": "What the photo shows",
-      "altPlaceholderAr": "وصف الصورة",
+      "altPlaceholderDe": "Was das Foto zeigt",
       "removeCover": "Remove cover",
       "uploadCover": "Upload a cover image",
       "uploading": "Uploading…",
@@ -462,14 +618,22 @@
     },
     "settings": {
       "title": "Settings",
-      "description": "Company details, WhatsApp and contact information. Changes appear on the site immediately.",
+      "description": "Company details, contact information, reservation availability and review platforms. Changes appear on the site immediately.",
       "sections": {
         "company": { "title": "Company" },
         "whatsapp": {
           "title": "WhatsApp",
-          "description": "The number behind the floating button and every reservation call to action."
+          "description": "The number behind the floating button and the WhatsApp links on trip pages."
         },
         "contact": { "title": "Contact details" },
+        "reservation": {
+          "title": "Reservation settings",
+          "description": "Controls when customers can send reservation requests through the website. It does not change trip dates, seats or a trip’s own reservation period."
+        },
+        "reviews": {
+          "title": "Review platforms",
+          "description": "Links to the company’s real profiles. A platform appears on the site only when it is switched on and has a valid URL."
+        },
         "seo": {
           "title": "Search engine listing",
           "description": "Optional overrides for the homepage title and description. Leave blank to use the built-in copy."
@@ -478,14 +642,15 @@
       "fields": {
         "companyName": "Company name",
         "tagline": "Tagline",
-        "taglineHint": "Shown under the logo in the header and above the hero headline.",
+        "taglineHint": "Shown under the name in the header and above the hero headline.",
         "about": "About the company",
         "aboutHint": "Used in the footer and as the story on the About page.",
         "whatsappNumber": "WhatsApp number",
-        "whatsappNumberHint": "Include the country code, e.g. +20 101 275 2911. Leave blank to hide the button entirely.",
+        "whatsappNumberHint": "Include the country code, e.g. +49 151 2345678. Leave blank to hide the button entirely.",
         "whatsappMessage": "Pre-filled message",
         "whatsappMessageHint": "What the visitor's chat opens with. Trip pages append the trip name automatically.",
         "phone": "Phone",
+        "phoneHint": "Shown in the header so visitors can call directly.",
         "email": "Email",
         "address": "Address",
         "workingHours": "Opening hours",
@@ -493,6 +658,39 @@
         "mapUrlHint": "Optional. A Google Maps URL; the address links to it on the contact page.",
         "seoTitle": "Meta title",
         "seoDescription": "Meta description"
+      },
+      "reservation": {
+        "mode": "Availability",
+        "modes": {
+          "ALWAYS_OPEN": "Always open",
+          "SCHEDULED": "Scheduled availability",
+          "DISABLED": "Reservations disabled"
+        },
+        "modeHints": {
+          "ALWAYS_OPEN": "Requests can be sent 24/7, including weekends and holidays.",
+          "SCHEDULED": "Requests are accepted only on the chosen days, between the start and end time.",
+          "DISABLED": "No new requests can be sent. Visitors see the message below."
+        },
+        "days": "Operating days",
+        "startTime": "Start time",
+        "endTime": "End time",
+        "timeHint": "24-hour clock. The end time is exclusive.",
+        "timezone": "Business timezone",
+        "timezoneDefault": "Default ({zone})",
+        "timezoneHint": "Hours are always checked in this timezone, not the visitor's.",
+        "message": "Unavailable message",
+        "messageHint": "Optional. Shown when requests are not accepted. Leave blank for the built-in text.",
+        "statusNow": "Right now: {state}",
+        "stateOpen": "requests are accepted",
+        "stateClosed": "requests are not accepted"
+      },
+      "reviews": {
+        "enabled": "Show on the website",
+        "url": "{platform} profile URL",
+        "urlHint": "The full https:// link to your profile on {platform}.",
+        "placeholderTripadvisor": "https://www.tripadvisor.de/…",
+        "placeholderHolidaycheck": "https://www.holidaycheck.de/…",
+        "preview": "Open link"
       },
       "save": "Save settings",
       "saving": "Saving…",

@@ -1,12 +1,16 @@
 'use client';
 
 import { Link, usePathname } from '@/i18n/navigation';
+import type { StaticPathname } from '@/i18n/routing';
 import { cn } from '@/lib/utils/cn';
 
 /**
  * Client-side only because it reads the current path to mark the active item.
- * `aria-current="page"` carries that state to assistive technology; the gold
- * underline is the visual half of the same signal.
+ * `aria-current="page"` carries that state to assistive technology; the underline is
+ * the visual half of the same signal — never colour alone.
+ *
+ * `usePathname` returns the internal route key (`/trips/[slug]`), so matching works
+ * the same in German and English.
  */
 export function NavLink({
   href,
@@ -14,7 +18,7 @@ export function NavLink({
   onNavigate,
   variant = 'header',
 }: {
-  href: string;
+  href: StaticPathname;
   label: string;
   onNavigate?: () => void;
   variant?: 'header' | 'drawer';
@@ -29,8 +33,8 @@ export function NavLink({
         onClick={onNavigate}
         aria-current={isActive ? 'page' : undefined}
         className={cn(
-          'flex items-center justify-between rounded-md px-4 py-3 text-body font-semibold transition-colors duration-150',
-          isActive ? 'bg-cream/12 text-gold-light' : 'text-cream/85 hover:bg-cream/8 hover:text-cream',
+          'flex min-h-14 items-center rounded-md px-4 text-body-lg font-semibold transition-colors duration-150',
+          isActive ? 'bg-surface-warm text-secondary underline decoration-primary-dark decoration-2 underline-offset-6' : 'text-ink hover:bg-surface-sunk',
         )}
       >
         {label}
@@ -43,9 +47,9 @@ export function NavLink({
       href={href}
       aria-current={isActive ? 'page' : undefined}
       className={cn(
-        'relative rounded-md px-3 py-2 text-body-sm font-semibold transition-colors duration-150',
-        'after:absolute after:inset-x-3 after:bottom-1 after:h-px after:origin-center after:scale-x-0 after:bg-gold after:transition-transform after:duration-200',
-        isActive ? 'text-gold-light after:scale-x-100' : 'text-cream/80 hover:text-cream hover:after:scale-x-100',
+        'rounded-md px-3 py-2 text-body font-semibold transition-colors duration-150',
+        'underline-offset-8 decoration-2',
+        isActive ? 'text-secondary underline decoration-primary-dark' : 'text-ink hover:text-secondary hover:underline hover:decoration-sand-muted',
       )}
     >
       {label}

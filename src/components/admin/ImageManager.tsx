@@ -104,7 +104,7 @@ export function ImageManager({
       {uploadError ? <Alert tone="danger">{uploadError}</Alert> : null}
 
       <section>
-        <h3 className="mb-1 text-body-sm font-semibold text-navy">
+        <h3 className="mb-1 text-body-sm font-semibold text-secondary">
           {t('coverTitle')} <span className="text-danger">*</span>
         </h3>
         <p className="mb-3 text-caption text-ink-soft">{t('coverHint')}</p>
@@ -120,7 +120,7 @@ export function ImageManager({
                 {cover.width}×{cover.height}
               </p>
 
-              <label className="text-caption font-semibold text-navy">
+              <label className="text-caption font-semibold text-secondary">
                 {t('altEn')}
                 <Input
                   value={cover.alt.en}
@@ -132,7 +132,7 @@ export function ImageManager({
                 />
               </label>
 
-              <label className="text-caption font-semibold text-navy">
+              <label className="text-caption font-semibold text-secondary">
                 {t('altAr')}
                 <Input
                   dir="rtl"
@@ -176,7 +176,7 @@ export function ImageManager({
       </section>
 
       <section>
-        <h3 className="mb-1 text-body-sm font-semibold text-navy">{t('galleryTitle')}</h3>
+        <h3 className="mb-1 text-body-sm font-semibold text-secondary">{t('galleryTitle')}</h3>
         <p className="mb-3 text-caption text-ink-soft">{t('galleryHint')}</p>
 
         {gallery.length > 0 ? (
@@ -275,7 +275,7 @@ function UploadTile({
       onClick={onClick}
       disabled={busy}
       className={cn(
-        'flex w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed bg-surface-sunk text-ink-soft transition-colors duration-150 hover:border-gold hover:text-navy disabled:opacity-60',
+        'flex w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed bg-surface-sunk text-ink-soft transition-colors duration-150 hover:border-primary-muted hover:text-secondary disabled:opacity-60',
         compact ? 'py-6' : 'py-12',
         invalid ? 'border-danger' : 'border-sand',
       )}
@@ -303,7 +303,7 @@ function IconButton({
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
-      className="rounded-md p-1.5 text-ink-soft transition-colors duration-150 hover:bg-surface-sunk hover:text-navy disabled:opacity-30"
+      className="rounded-md p-1.5 text-ink-soft transition-colors duration-150 hover:bg-surface-sunk hover:text-secondary disabled:opacity-30"
     >
       <Icon name="chevronDown" size={16} className={rotate ? 'rotate-180' : undefined} />
     </button>

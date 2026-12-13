@@ -95,7 +95,7 @@ const tripSchema = new Schema<TripDocument>(
     reservationEndDate: { type: Date, default: null },
 
     price: { type: Number, required: true, min: 0 },
-    currency: { type: String, enum: CURRENCIES, default: 'EGP' },
+    currency: { type: String, enum: CURRENCIES, default: 'EUR' },
     capacity: { type: Number, required: true, min: 1, max: 5000 },
     availableSeats: { type: Number, required: true, min: 0, max: 5000 },
 
@@ -130,8 +130,11 @@ tripSchema.index({ published: 1, featured: 1, displayOrder: 1, startDate: 1 });
 // The admin table's default ordering.
 tripSchema.index({ createdAt: -1 });
 
-// Admin search across both languages.
-tripSchema.index({ 'title.ar': 'text', 'title.en': 'text', 'destination.ar': 'text', 'destination.en': 'text' });
+/*
+ * No text index: the admin search is a case-insensitive regex over a handful of
+ * fields (see trip.repository.ts), which a text index would not serve. The text
+ * index the Arabic site declared is dropped by scripts/migrate-to-german.mjs.
+ */
 
 export const TripModel: Model<TripDocument> =
   (models.Trip as Model<TripDocument>) ?? model<TripDocument>('Trip', tripSchema);

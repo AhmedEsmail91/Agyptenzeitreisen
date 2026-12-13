@@ -3,6 +3,7 @@ import 'server-only';
 import type { QueryFilter, SortOrder } from 'mongoose';
 
 import { connectToDatabase } from '@/lib/db/mongoose';
+import { toLocalized, toLocalizedList } from '@/lib/utils/localized';
 import { TripModel, type TripDocument } from './trip.model';
 import type { Trip, TripListOptions } from './trip.types';
 import type { Paginated } from '@/types/common';
@@ -17,19 +18,16 @@ function toTrip(document: TripDocument): Trip {
   return {
     id: String(document._id),
 
-    title: { ar: document.title?.ar ?? '', en: document.title?.en ?? '' },
+    title: toLocalized(document.title),
     slug: document.slug,
-    shortDescription: {
-      ar: document.shortDescription?.ar ?? '',
-      en: document.shortDescription?.en ?? '',
-    },
-    description: { ar: document.description?.ar ?? '', en: document.description?.en ?? '' },
+    shortDescription: toLocalized(document.shortDescription),
+    description: toLocalized(document.description),
 
     coverImage: document.coverImage
       ? {
           url: document.coverImage.url,
           storageKey: document.coverImage.storageKey,
-          alt: { ar: document.coverImage.alt?.ar ?? '', en: document.coverImage.alt?.en ?? '' },
+          alt: toLocalized(document.coverImage.alt),
           width: document.coverImage.width,
           height: document.coverImage.height,
         }
@@ -37,15 +35,15 @@ function toTrip(document: TripDocument): Trip {
     gallery: (document.gallery ?? []).map((image) => ({
       url: image.url,
       storageKey: image.storageKey,
-      alt: { ar: image.alt?.ar ?? '', en: image.alt?.en ?? '' },
+      alt: toLocalized(image.alt),
       width: image.width,
       height: image.height,
     })),
 
-    destination: { ar: document.destination?.ar ?? '', en: document.destination?.en ?? '' },
-    location: { ar: document.location?.ar ?? '', en: document.location?.en ?? '' },
-    meetingPoint: { ar: document.meetingPoint?.ar ?? '', en: document.meetingPoint?.en ?? '' },
-    transportation: { ar: document.transportation?.ar ?? '', en: document.transportation?.en ?? '' },
+    destination: toLocalized(document.destination),
+    location: toLocalized(document.location),
+    meetingPoint: toLocalized(document.meetingPoint),
+    transportation: toLocalized(document.transportation),
 
     startDate: document.startDate.toISOString(),
     endDate: document.endDate.toISOString(),
@@ -66,19 +64,14 @@ function toTrip(document: TripDocument): Trip {
     includedServices: toList(document.includedServices),
     excludedServices: toList(document.excludedServices),
     importantNotes: toList(document.importantNotes),
-    reservationInformation: {
-      ar: document.reservationInformation?.ar ?? '',
-      en: document.reservationInformation?.en ?? '',
-    },
+    reservationInformation: toLocalized(document.reservationInformation),
 
     createdAt: document.createdAt.toISOString(),
     updatedAt: document.updatedAt.toISOString(),
   };
 }
 
-function toList(value: { ar?: string[]; en?: string[] } | undefined) {
-  return { ar: value?.ar ?? [], en: value?.en ?? [] };
-}
+const toList = toLocalizedList;
 
 /**
  * Builds a typed filter. User input only ever reaches this function as scalars that
@@ -104,9 +97,9 @@ function buildFilter(options: TripListOptions, now: Date): QueryFilter<TripDocum
     // Escaped so a search for "a.b" cannot become a wildcard pattern.
     const pattern = new RegExp(escapeRegExp(options.search), 'i');
     filter.$or = [
-      { 'title.ar': pattern },
+      { 'title.de': pattern },
       { 'title.en': pattern },
-      { 'destination.ar': pattern },
+      { 'destination.de': pattern },
       { 'destination.en': pattern },
       { slug: pattern },
     ];

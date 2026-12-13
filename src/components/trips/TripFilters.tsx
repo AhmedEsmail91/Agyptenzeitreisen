@@ -4,6 +4,7 @@ import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 
 import { Link, usePathname } from '@/i18n/navigation';
+import type { StaticPathname } from '@/i18n/routing';
 import { cn } from '@/lib/utils/cn';
 import {
   TRIP_FILTERS,
@@ -20,14 +21,16 @@ export function TripFilters({ active }: { active: TripFilter }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const hrefFor = (filter: TripFilter) => {
-    const params = new URLSearchParams(searchParams.toString());
-    if (filter === 'all') params.delete('filter');
-    else params.set('filter', filter);
-    params.delete('page');
+  // The listing pages are static routes, so the route key is always a plain pathname.
+  const listing = pathname as StaticPathname;
 
-    const query = params.toString();
-    return query ? `${pathname}?${query}` : pathname;
+  const hrefFor = (filter: TripFilter) => {
+    const query = Object.fromEntries(searchParams.entries());
+    delete query.page;
+    if (filter === 'all') delete query.filter;
+    else query.filter = filter;
+
+    return { pathname: listing, query };
   };
 
   return (
@@ -42,10 +45,10 @@ export function TripFilters({ active }: { active: TripFilter }) {
             scroll={false}
             aria-current={isActive ? 'true' : undefined}
             className={cn(
-              'shrink-0 rounded-md border px-4 py-2 text-body-sm font-semibold transition-colors duration-150',
+              'flex min-h-12 shrink-0 items-center rounded-md border-2 px-5 text-body font-semibold transition-colors duration-150',
               isActive
-                ? 'border-navy bg-navy text-cream'
-                : 'border-sand bg-surface text-ink-soft hover:border-gold/60 hover:text-navy',
+                ? 'border-secondary bg-secondary text-white'
+                : 'border-sand bg-surface text-secondary hover:border-secondary',
             )}
           >
             {t(filter)}

@@ -5,10 +5,15 @@ import { Container } from '@/components/ui/Container';
 import { Icon } from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
-import { buildWhatsappUrl } from '@/lib/utils/whatsapp';
+import { formatPhoneForDisplay, buildWhatsappUrl } from '@/lib/utils/whatsapp';
 import type { SiteSettings } from '@/modules/settings/settings.types';
 
-/** The navy closing band, mirroring the contact strip at the foot of the offer sheet. */
+/**
+ * The closing band: the one deep-blue block on the page, so the way to get in touch
+ * stands out at the end of every visit. Offers all three routes — phone (shown in
+ * full), WhatsApp, and the written enquiry — because visitors have different
+ * preferences and none of them should have to hunt.
+ */
 export async function ContactCta({
   locale,
   settings,
@@ -16,47 +21,47 @@ export async function ContactCta({
   locale: Locale;
   settings: SiteSettings;
 }) {
-  const [t, tSocial] = await Promise.all([
+  const [t, tSocial, tCommon] = await Promise.all([
     getTranslations({ locale, namespace: 'home.cta' }),
     getTranslations({ locale, namespace: 'social' }),
+    getTranslations({ locale, namespace: 'common' }),
   ]);
 
   const message = settings.whatsappMessage[locale]?.trim() || tSocial('whatsappDefaultMessage');
-  const whatsappUrl = settings.whatsappNumber
-    ? buildWhatsappUrl(settings.whatsappNumber, message)
-    : '';
+  const whatsappUrl = settings.whatsappNumber ? buildWhatsappUrl(settings.whatsappNumber, message) : '';
+  const phone = settings.contactPhone || settings.whatsappNumber;
 
   return (
-    <section className="relative isolate overflow-hidden bg-navy py-18">
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(90%_120%_at_50%_0%,rgba(193,146,88,0.22),transparent_60%)]"
-      />
+    <section className="bg-secondary py-16 sm:py-20">
+      <Container>
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="u-label mb-4 text-primary-light">{t('eyebrow')}</p>
+          <h2 className="text-h1 font-display font-semibold text-white">{t('title')}</h2>
+          <p className="mt-4 text-body-lg text-cream">{t('subtitle')}</p>
 
-      <Container className="relative">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="u-label mb-4 text-gold-light">{t('eyebrow')}</p>
-          <h2 className="text-h1 font-display text-cream">{t('title')}</h2>
-          <p className="mt-4 text-body text-cream/75">{t('subtitle')}</p>
+          {phone ? (
+            <a
+              href={`tel:${phone.replace(/[^\d+]/g, '')}`}
+              className="mt-8 inline-flex items-center gap-3 text-h2 font-bold text-white underline decoration-primary-light decoration-2 underline-offset-8"
+            >
+              <Icon name="phone" size={28} className="text-primary-light" />
+              <span className="sr-only">{tCommon('callUs')}: </span>
+              <span className="u-numeric">{formatPhoneForDisplay(phone)}</span>
+            </a>
+          ) : null}
 
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
+            <Button as={Link} href="/enquiry" variant="primary" size="lg">
+              <Icon name="mail" size={22} />
+              {t('enquiry')}
+            </Button>
+
             {whatsappUrl ? (
-              <Button
-                as="a"
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="gold"
-                size="lg"
-              >
-                <Icon name="whatsapp" size={20} />
+              <Button as="a" href={whatsappUrl} target="_blank" rel="noopener noreferrer" variant="onDark" size="lg">
+                <Icon name="whatsapp" size={22} />
                 {t('whatsapp')}
               </Button>
             ) : null}
-
-            <Button as={Link} href="/trips" variant="onDark" size="lg">
-              {t('browse')}
-            </Button>
           </div>
         </div>
       </Container>

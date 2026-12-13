@@ -5,18 +5,19 @@ import type { TripStatus } from '@/modules/trips/trip.types';
 
 const TONE_BY_STATUS: Record<TripStatus, BadgeTone> = {
   DRAFT: 'sand',
-  UPCOMING: 'gold',
+  UPCOMING: 'primary',
   ONGOING: 'success',
   COMPLETED: 'sand',
   CANCELLED: 'danger',
 };
 
+/** Solid, high-contrast chips for use on photographs. */
 const TONE_ON_IMAGE: Record<TripStatus, BadgeTone> = {
   DRAFT: 'onDark',
-  UPCOMING: 'navy',
-  ONGOING: 'success',
+  UPCOMING: 'secondary',
+  ONGOING: 'secondary',
   COMPLETED: 'onDark',
-  CANCELLED: 'danger',
+  CANCELLED: 'onDark',
 };
 
 /**

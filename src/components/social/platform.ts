@@ -22,11 +22,11 @@ export const PLATFORM_ICON: Record<SocialPlatform, IconName> = {
 /** Tailwind classes for the hover state of each platform's floating button. */
 export const PLATFORM_HOVER: Record<SocialPlatform, string> = {
   whatsapp: 'hover:bg-success hover:text-white hover:border-success',
-  facebook: 'hover:bg-navy-light hover:text-cream hover:border-navy-light',
-  instagram: 'hover:bg-gold-dark hover:text-white hover:border-gold-dark',
-  tiktok: 'hover:bg-navy hover:text-cream hover:border-navy',
-  telegram: 'hover:bg-navy-light hover:text-cream hover:border-navy-light',
+  facebook: 'hover:bg-secondary-light hover:text-cream hover:border-secondary-light',
+  instagram: 'hover:bg-primary hover:text-white hover:border-primary',
+  tiktok: 'hover:bg-secondary hover:text-cream hover:border-secondary',
+  telegram: 'hover:bg-secondary-light hover:text-cream hover:border-secondary-light',
   youtube: 'hover:bg-danger hover:text-white hover:border-danger',
-  x: 'hover:bg-navy-dark hover:text-cream hover:border-navy-dark',
-  website: 'hover:bg-gold hover:text-navy hover:border-gold',
+  x: 'hover:bg-secondary-dark hover:text-cream hover:border-secondary-dark',
+  website: 'hover:bg-primary-muted hover:text-secondary hover:border-primary-muted',
 };
