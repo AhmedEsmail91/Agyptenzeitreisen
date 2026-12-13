@@ -30,7 +30,8 @@
       "5": "Friday",
       "6": "Saturday",
       "7": "Sunday"
-    }
+    },
+    "byArrangement": "Date by arrangement"
   },
   "nav": {
     "home": "Home",
@@ -558,7 +559,9 @@
       "errors": {
         "update": "Could not update the trip. Please try again.",
         "delete": "Could not delete the trip."
-      }
+      },
+      "byArrangement": "By arrangement",
+      "noSeatLimit": "Unlimited"
     },
     "tripForm": {
       "metaNew": "New trip",
@@ -642,7 +645,15 @@
       "saving": "Saving…",
       "savedNotice": "Changes saved.",
       "errorTitle": "The trip was not saved",
-      "genericError": "Could not save the trip. Please try again."
+      "genericError": "Could not save the trip. Please try again.",
+      "options": {
+        "fixedDates": "Fixed dates (departure & return)",
+        "fixedDatesHint": "Off: the website shows “Date by arrangement”. The trip stays “Upcoming” until you set it to “Completed” by hand.",
+        "seatLimit": "Limited seats",
+        "seatLimitHint": "Off: no seat count on the website, the trip is never “sold out”, and requests are not checked against seats.",
+        "reservationWindow": "Request window",
+        "reservationWindowHint": "Off: requests are accepted for as long as the trip is bookable. On: set when requests open and/or close."
+      }
     },
     "imageManager": {
       "coverTitle": "Cover image",

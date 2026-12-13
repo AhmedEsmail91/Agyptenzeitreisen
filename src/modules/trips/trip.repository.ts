@@ -45,15 +45,19 @@ function toTrip(document: TripDocument): Trip {
     meetingPoint: toLocalized(document.meetingPoint),
     transportation: toLocalized(document.transportation),
 
-    startDate: document.startDate.toISOString(),
-    endDate: document.endDate.toISOString(),
+    hasFixedDates: document.hasFixedDates !== false,
+    startDate: document.startDate?.toISOString() ?? null,
+    endDate: document.endDate?.toISOString() ?? null,
+    hasReservationWindow:
+      document.hasReservationWindow ?? Boolean(document.reservationStartDate || document.reservationEndDate),
     reservationStartDate: document.reservationStartDate?.toISOString() ?? null,
     reservationEndDate: document.reservationEndDate?.toISOString() ?? null,
 
     price: document.price,
     currency: document.currency,
-    capacity: document.capacity,
-    availableSeats: document.availableSeats,
+    hasSeatLimit: document.hasSeatLimit !== false,
+    capacity: document.capacity ?? null,
+    availableSeats: document.availableSeats ?? null,
 
     status: document.status,
     published: document.published,
@@ -85,26 +89,32 @@ function buildFilter(options: TripListOptions, now: Date): QueryFilter<TripDocum
   if (options.featured !== undefined) filter.featured = options.featured;
   if (options.status) filter.status = options.status;
 
+  // Each condition group is its own `$and` entry, so the timeframe and the search
+  // can both use `$or` without one overwriting the other.
+  const and: QueryFilter<TripDocument>[] = [];
+
   if (options.timeframe === 'upcoming') {
-    filter.endDate = { $gte: now };
+    // Trips "by arrangement" have no end date and stay upcoming until ended by hand.
+    and.push({ $or: [{ endDate: { $gte: now } }, { endDate: null }] });
     filter.status = { $nin: ['DRAFT', 'CANCELLED', 'COMPLETED'] };
   } else if (options.timeframe === 'past') {
-    filter.$or = [{ endDate: { $lt: now } }, { status: 'COMPLETED' }];
+    and.push({ $or: [{ endDate: { $lt: now } }, { status: 'COMPLETED' }] });
     filter.status = { $ne: 'DRAFT' };
   }
 
   if (options.search) {
     // Escaped so a search for "a.b" cannot become a wildcard pattern.
     const pattern = new RegExp(escapeRegExp(options.search), 'i');
-    filter.$or = [
+    and.push({ $or: [
       { 'title.de': pattern },
       { 'title.en': pattern },
       { 'destination.de': pattern },
       { 'destination.en': pattern },
       { slug: pattern },
-    ];
+    ] });
   }
 
+  if (and.length > 0) filter.$and = and;
   return filter;
 }
 
@@ -125,13 +135,25 @@ export async function findTrips(options: TripListOptions): Promise<Paginated<Tri
   // Stable ordering when the primary sort key ties.
   if (!('_id' in sort)) sort._id = -1;
 
+  /*
+   * Sorting by date: MongoDB puts `null` first, which would list every trip "by
+   * arrangement" before the dated ones. A computed flag sorts them last instead,
+   * in both directions.
+   */
+  const byDate = (options.sortBy ?? 'createdAt') === 'startDate';
+  const skip = (page - 1) * pageSize;
+
   const [documents, total] = await Promise.all([
-    TripModel.find(filter)
-      .sort(sort)
-      .skip((page - 1) * pageSize)
-      .limit(pageSize)
-      .lean<TripDocument[]>()
-      .exec(),
+    byDate
+      ? TripModel.aggregate<TripDocument>([
+          { $match: filter },
+          { $addFields: { _undated: { $cond: [{ $eq: [{ $ifNull: ['$startDate', null] }, null] }, 1, 0] } } },
+          { $sort: { _undated: 1, ...sort } },
+          { $skip: skip },
+          { $limit: pageSize },
+          { $project: { _undated: 0 } },
+        ]).exec()
+      : TripModel.find(filter).sort(sort).skip(skip).limit(pageSize).lean<TripDocument[]>().exec(),
     TripModel.countDocuments(filter).exec(),
   ]);
 

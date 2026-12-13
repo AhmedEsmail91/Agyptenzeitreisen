@@ -84,7 +84,19 @@ export default async function TripsPage({ params, searchParams }: TripsPageProps
 /** Split out so the filter chips paint immediately while the query runs. */
 async function TripResults({ locale, filter }: { locale: Locale; filter: TripFilter }) {
   const [trips, t, tNav] = await Promise.all([
-    listPublishedTrips(optionsForFilter(filter)),
+    /*
+     * "All" reads best for a visitor as: bookable trips soonest first (trips by
+     * arrangement after the dated ones), then the archive, newest first.
+     */
+    filter === 'all'
+      ? Promise.all([
+          listPublishedTrips(optionsForFilter('upcoming')),
+          listPublishedTrips(optionsForFilter('completed')),
+        ]).then(([upcoming, past]) => {
+          const seen = new Set(upcoming.map((trip) => trip.id));
+          return [...upcoming, ...past.filter((trip) => !seen.has(trip.id))];
+        })
+      : listPublishedTrips(optionsForFilter(filter)),
     getTranslations({ locale, namespace: 'trips.empty' }),
     getTranslations({ locale, namespace: 'nav' }),
   ]);

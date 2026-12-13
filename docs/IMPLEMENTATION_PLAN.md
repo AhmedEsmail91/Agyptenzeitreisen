@@ -274,6 +274,15 @@ locale-correct.
       reservation modes, review-URL validation, admin auth, inbox status updates
 - [ ] Playwright automation of the above
 
+## PHASE 16 — Optional trip dates, seats and request window — `DONE`
+
+- [x] Per-trip switches `hasFixedDates`, `hasSeatLimit`, `hasReservationWindow` (CLAUDE.md §30)
+- [x] Form: fields disabled while a switch is off; server clears them and validates the merged trip
+- [x] Public cards, detail page, enquiry page and JSON-LD handle trips without dates or seat limits
+- [x] Undated trips sort after dated ones; manual `COMPLETED` for undated trips
+- [x] Verified against the running app: create/update with each switch, partial updates, validation,
+      unlimited-seat requests, list order
+
 ---
 
 ## Deliberately out of scope

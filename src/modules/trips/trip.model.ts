@@ -30,15 +30,21 @@ export type TripDocument = {
   meetingPoint: Localized;
   transportation: Localized;
 
-  startDate: Date;
-  endDate: Date;
+  /** Missing on trips created before the option existed; read as `true`. */
+  hasFixedDates?: boolean;
+  startDate: Date | null;
+  endDate: Date | null;
+  /** Missing on older trips; read as "set when either date is present". */
+  hasReservationWindow?: boolean;
   reservationStartDate: Date | null;
   reservationEndDate: Date | null;
 
   price: number;
   currency: Currency;
-  capacity: number;
-  availableSeats: number;
+  /** Missing on older trips; read as `true`. */
+  hasSeatLimit?: boolean;
+  capacity: number | null;
+  availableSeats: number | null;
 
   status: TripStatus;
   published: boolean;
@@ -89,15 +95,23 @@ const tripSchema = new Schema<TripDocument>(
     meetingPoint: localizedField({ maxLength: 400 }),
     transportation: localizedField({ maxLength: 600 }),
 
-    startDate: { type: Date, required: true },
-    endDate: { type: Date, required: true },
+    hasFixedDates: { type: Boolean, default: true },
+    /*
+     * Dates and seats are required only when their switch is on. That rule lives in
+     * the Zod schema and the service (which see the merged trip); a Mongoose
+     * conditional `required` cannot see the switch inside an update query.
+     */
+    startDate: { type: Date, default: null },
+    endDate: { type: Date, default: null },
+    hasReservationWindow: { type: Boolean },
     reservationStartDate: { type: Date, default: null },
     reservationEndDate: { type: Date, default: null },
 
     price: { type: Number, required: true, min: 0 },
     currency: { type: String, enum: CURRENCIES, default: 'EUR' },
-    capacity: { type: Number, required: true, min: 1, max: 5000 },
-    availableSeats: { type: Number, required: true, min: 0, max: 5000 },
+    hasSeatLimit: { type: Boolean, default: true },
+    capacity: { type: Number, default: null, min: 1, max: 5000 },
+    availableSeats: { type: Number, default: null, min: 0, max: 5000 },
 
     status: { type: String, enum: TRIP_STATUSES, default: 'DRAFT', required: true },
     published: { type: Boolean, default: false },

@@ -379,6 +379,8 @@ release. Browser end-to-end automation (Playwright) is the next step; wire it in
 6. **Status is derived, then overridden.** `deriveStatus()` computes `UPCOMING`/`ONGOING`/
    `COMPLETED` from dates; `DRAFT` and `CANCELLED` are explicit admin states that always win.
    Staff never have to shuffle trips between "past" and "upcoming" by hand.
+   A trip without fixed dates (§30) has nothing to derive from: it is `UPCOMING` until the
+   admin sets `COMPLETED` by hand.
 7. **Public pages render dynamically.** Content is admin-editable and must appear immediately
    after a save; per-request `cache()` dedupes reads within a render. No stale ISR windows.
 8. **Tailwind v4 CSS-first tokens.** The design system is declared once in `globals.css`, so
@@ -493,6 +495,28 @@ database name are unchanged on purpose, so nobody is logged out and no data is o
   empty or dead links. Both are off by default.
 
 <!-- BEGIN:nextjs-agent-rules -->
+
+## 30. Optional trip parts
+
+Three parts of a trip sit behind switches in the trip form (section "Termine & Preise").
+Price is always required.
+
+| Switch (field) | Off | On |
+| --- | --- | --- |
+| Feste Termine (`hasFixedDates`, default on) | `startDate`/`endDate` are `null`; the site shows "Termin nach Vereinbarung"; no duration; status manual (`COMPLETED` by hand) | Departure and return date required |
+| Begrenzte Plätze (`hasSeatLimit`, default on) | `capacity`/`availableSeats` are `null`; no seat count shown; never sold out; requests not checked against seats | Capacity and free seats required |
+| Anfragezeitraum (`hasReservationWindow`) | Requests accepted for as long as the trip is bookable | At least one of "requests from" / "requests until" required |
+
+- Fields of a switched-off part are disabled in the form, sent as `null`, and cleared by the
+  service, so the site never shows a stale value.
+- The "required when on" rules are enforced in `resolveOptionalParts()` (trip service) against
+  the trip *as it will be saved*, so a partial update is judged correctly. The Mongoose model
+  has no conditional `required` (it cannot see the switch inside an update query).
+- Older trips have no switch fields: they read as dates on, seats on, and the window on when
+  either window date is set. No migration is needed.
+- Sorting by date places trips without dates after the dated ones (aggregation flag in the
+  repository). The public "all trips" list shows upcoming trips soonest first, then trips by
+  arrangement, then the archive.
 
 # This is NOT the Next.js you know
 

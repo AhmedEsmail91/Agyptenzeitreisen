@@ -92,8 +92,7 @@ export function TouristTripJsonLd({
           validFrom: trip.reservationStartDate ?? undefined,
           validThrough: trip.reservationEndDate ?? undefined,
         },
-        startDate: trip.startDate,
-        endDate: trip.endDate,
+        ...(trip.startDate && trip.endDate ? { startDate: trip.startDate, endDate: trip.endDate } : {}),
       }}
     />
   );

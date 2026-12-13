@@ -45,10 +45,12 @@ export async function TripCard({
   const summary = pickLocale(trip.shortDescription, locale);
   const coverAlt = trip.coverImage ? pickLocale(trip.coverImage.alt, locale) || title : title;
 
-  const startDate = new Date(trip.startDate);
-  const endDate = new Date(trip.endDate);
+  const startDate = trip.startDate ? new Date(trip.startDate) : null;
+  const endDate = trip.endDate ? new Date(trip.endDate) : null;
   const sameDay = trip.durationDays === 1;
-  const showAvailability = trip.effectiveStatus === 'UPCOMING' || trip.effectiveStatus === 'ONGOING';
+  // Seats are only worth announcing for an active trip that has a seat limit.
+  const showAvailability =
+    trip.hasSeatLimit && (trip.effectiveStatus === 'UPCOMING' || trip.effectiveStatus === 'ONGOING');
 
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
 
@@ -108,19 +110,23 @@ export async function TripCard({
               <span className="sr-only">{t('dates')}</span>
             </dt>
             <dd className="u-numeric">
-              {sameDay
-                ? format.dateTime(startDate, 'long')
-                : `${format.dateTime(startDate, 'short')} – ${format.dateTime(endDate, 'short')}`}
+              {!startDate || !endDate
+                ? tCommon('byArrangement')
+                : sameDay
+                  ? format.dateTime(startDate, 'long')
+                  : `${format.dateTime(startDate, 'short')} – ${format.dateTime(endDate, 'short')}`}
             </dd>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <dt>
-              <Icon name="clock" size={19} className="text-primary-dark" />
-              <span className="sr-only">{t('durationLabel')}</span>
-            </dt>
-            <dd>{t('duration', { count: trip.durationDays })}</dd>
-          </div>
+          {trip.durationDays !== null ? (
+            <div className="flex items-center gap-2.5">
+              <dt>
+                <Icon name="clock" size={19} className="text-primary-dark" />
+                <span className="sr-only">{t('durationLabel')}</span>
+              </dt>
+              <dd>{t('duration', { count: trip.durationDays })}</dd>
+            </div>
+          ) : null}
         </dl>
 
         <div className="mt-auto pt-5">
@@ -135,7 +141,7 @@ export async function TripCard({
 
             {showAvailability ? (
               <p className={cn('text-body-sm font-bold', trip.soldOut ? 'text-danger' : 'text-success')}>
-                {trip.soldOut ? t('soldOut') : t('seatsLeft', { count: trip.availableSeats })}
+                {trip.soldOut ? t('soldOut') : t('seatsLeft', { count: trip.availableSeats ?? 0 })}
               </p>
             ) : null}
           </div>

@@ -39,7 +39,7 @@ export async function createReservationRequest(
       throw new AppError('TRIP_NOT_BOOKABLE', 'This trip is not accepting reservation requests', 409);
     }
 
-    if (input.travellers > trip.availableSeats) {
+    if (trip.hasSeatLimit && input.travellers > (trip.availableSeats ?? 0)) {
       throw new ValidationError('The submitted data is invalid', { travellers: ['notEnoughSeats'] });
     }
 

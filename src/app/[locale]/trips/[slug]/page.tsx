@@ -124,8 +124,14 @@ export default async function TripDetailPage({ params }: TripPageProps) {
                 <span className="flex items-center gap-2">
                   <Icon name="calendar" size={22} className="shrink-0 text-primary-dark" />
                   <span className="u-numeric">
-                    {format.dateTime(new Date(trip.startDate), 'long')}
-                    {trip.durationDays > 1 ? ` – ${format.dateTime(new Date(trip.endDate), 'long')}` : ''}
+                    {trip.startDate && trip.endDate ? (
+                      <>
+                        {format.dateTime(new Date(trip.startDate), 'long')}
+                        {(trip.durationDays ?? 1) > 1 ? ` – ${format.dateTime(new Date(trip.endDate), 'long')}` : ''}
+                      </>
+                    ) : (
+                      tCommon('byArrangement')
+                    )}
                   </span>
                 </span>
               </div>

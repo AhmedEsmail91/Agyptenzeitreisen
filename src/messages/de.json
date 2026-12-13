@@ -30,7 +30,8 @@
       "5": "Freitag",
       "6": "Samstag",
       "7": "Sonntag"
-    }
+    },
+    "byArrangement": "Termin nach Vereinbarung"
   },
   "nav": {
     "home": "Startseite",
@@ -558,7 +559,9 @@
       "errors": {
         "update": "Die Reise konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut.",
         "delete": "Die Reise konnte nicht gelöscht werden."
-      }
+      },
+      "byArrangement": "Nach Vereinbarung",
+      "noSeatLimit": "Unbegrenzt"
     },
     "tripForm": {
       "metaNew": "Neue Reise",
@@ -642,7 +645,15 @@
       "saving": "Wird gespeichert …",
       "savedNotice": "Änderungen gespeichert.",
       "errorTitle": "Die Reise wurde nicht gespeichert",
-      "genericError": "Die Reise konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+      "genericError": "Die Reise konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+      "options": {
+        "fixedDates": "Feste Termine (Abreise & Rückkehr)",
+        "fixedDatesHint": "Aus: Die Webseite zeigt „Termin nach Vereinbarung“. Die Reise bleibt „Demnächst“, bis Sie sie von Hand auf „Abgeschlossen“ setzen.",
+        "seatLimit": "Begrenzte Plätze",
+        "seatLimitHint": "Aus: Keine Platzanzahl auf der Webseite, die Reise ist nie „ausgebucht“, und Anfragen werden nicht nach Plätzen geprüft.",
+        "reservationWindow": "Anfragezeitraum",
+        "reservationWindowHint": "Aus: Anfragen sind möglich, solange die Reise buchbar ist. An: Legen Sie fest, ab wann und/oder bis wann angefragt werden kann."
+      }
     },
     "imageManager": {
       "coverTitle": "Titelbild",
