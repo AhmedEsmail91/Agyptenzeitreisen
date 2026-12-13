@@ -1,26 +1,26 @@
 # Brand assets
 
-## `logo.png` — REPLACE THIS FILE
+## `logo.png` — belongs to the previous brand
 
-The file currently committed here is a **neutral placeholder** (a navy roundel with a
-gold ring), not the company logo. It exists so the header, footer, admin login and
-favicon render correctly out of the box.
+The `logo.png` committed here is the badge of the project's previous brand, "Twin for Travel"
+(a JPEG with a black background). It is **not** used by the site any more: presenting it as
+the Agyptenzeitreisen logo would be wrong, and inventing a new logo was out of scope.
 
-Drop the supplied "Twin for Travel" badge in at this exact path, keeping:
+Until a real logo exists, `src/components/ui/Logo.tsx` draws a small, neutral placeholder
+pictogram (a pyramid under a sun in a night-blue circle) beside the company name set in type.
+The favicon (`src/app/icon.svg`) uses the same mark.
 
-- the filename `logo.png`,
-- a **square (1:1) aspect ratio** — the layout reserves a square box and the logo is
-  never stretched (CLAUDE.md §24),
-- a transparent background if possible, since the mark sits on navy, cream and white.
+### Adding the real logo
 
-Nothing else needs changing: every usage reads `SITE.logo` from `src/config/site.ts`.
+1. Put the file here, e.g. `public/brand/agyptenzeitreisen-logo.png` (PNG or SVG, ideally with a
+   transparent background, since it sits on white).
+2. In `src/config/site.ts`, set `SITE.logo` to `{ src, width, height }` with the file's real
+   pixel size. The aspect ratio is preserved everywhere; the logo is never stretched.
+3. Optionally replace `src/app/icon.svg` with a favicon derived from it.
+
+Nothing else needs changing.
 
 ## `og-image.png` — optional
 
-1200×630 social sharing card. Referenced by `SITE.ogImage`. If it is absent, social
-previews simply fall back to the site title and description.
-
-## Why the logo is an image and not CSS
-
-The badge combines photography, a script wordmark and a gold ring. Recreating it in
-CSS or type would distort the brand and break at every size. It ships as an asset.
+1200×630 social sharing card, referenced by `SITE.ogImage`. Replace it with an
+Agyptenzeitreisen card when one exists; until then it still shows the previous artwork.

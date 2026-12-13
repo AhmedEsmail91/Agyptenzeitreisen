@@ -1,4 +1,52 @@
-# Phase 0 — Visual Reference Analysis
+# Brand & Visual System
+
+> **Relaunch note (Agyptenzeitreisen).** Sections 1–3 below record the Phase 0 analysis of
+> the previous brand, "Twin for Travel", and are kept for history. The current system is
+> described in section 0. The token *names* `navy`/`gold` from the original system were renamed
+> to `secondary`/`primary`.
+
+## 0. Current system — Agyptenzeitreisen (relaunch)
+
+**Brief.** Bright, white, warm-neutral, modern and simple, for an older German-speaking
+audience: readable type, high contrast, simple navigation, clearly visible reservation buttons,
+simple forms, visible trust signals. The reference website and screenshots named in the brief
+could not be used (the site was not reachable from the build environment, and no screenshots
+were attached), so the design follows the written brief.
+
+**Palette.** Two brand colours chosen by the company, used as a pair:
+
+- **Primary copper `#b1652a`** — action: reservation buttons, the 4px rule under the header and
+  page titles, accents. White bold text at ≥ 20px on it meets WCAG AA large-text contrast
+  (4.4:1); smaller copper text and small buttons use `primary-dark #8e4c1d` (6.6:1).
+- **Secondary night blue `#243556`** — structure: headings, secondary buttons, the contact band,
+  the admin sidebar (12.2:1 on white).
+- **Blends.** Every neutral is mixed from the two so they read as one family: a blue-black body
+  text (`#1c2538`), a blue/copper grey for secondary text (`#4d4a55`), and two band tints,
+  copper-warm `#f6ebe0` and blue-cool `#eef1f6`, alternated down the homepage. On the blue band,
+  copper turns light (`#e8a96c`) and text turns copper-tinted cream (`#fbf1e6`).
+
+Full token table: CLAUDE.md §13.
+
+**Type.** Source Sans 3 for text (18px body, nothing essential below 15px), Lora for headings.
+Both cover German characters (latin-ext).
+
+**Layout for older visitors.** One clear primary action per view ("Jetzt anfragen"); the phone
+number is always visible in the header bar; a three-step "So reservieren Sie Ihre Reise"
+explanation; trip cards show dates, duration, price "pro Person" and free seats as plain rows;
+forms ask only for name, phone, number of travellers and consent, with every error written out
+under its field.
+
+**Logo.** The committed `logo.png` is the previous brand's badge, so it is not shown. A neutral
+placeholder pictogram (pyramid and sun in a night-blue circle) sits beside the company name set
+in Lora until a real logo is supplied — see `public/brand/README.md`. No new identity was
+invented.
+
+**Trust without invention.** Review platforms appear only as links to the company's real
+Tripadvisor and HolidayCheck profiles, named in text — no stars, scores, counts or quotes.
+
+---
+
+## Phase 0 — Visual Reference Analysis (previous brand)
 
 Source of truth: the two supplied references.
 
