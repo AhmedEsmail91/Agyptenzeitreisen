@@ -3,22 +3,19 @@ import { z } from 'zod';
 import { ISO_WEEKDAYS, RESERVATION_MODES, TIME_PATTERN, isValidTimeZone, parseTime } from './reservation-availability';
 import { REVIEW_PLATFORMS, checkReviewPlatformUrl, type ReviewPlatform } from './review-platforms';
 
-/** Defaulted at the object level so an omitted section means "empty", not invalid. */
+/** A bilingual value; a missing language is stored as an empty string. */
 const localized = (max: number) =>
-  z
-    .object({
-      de: z.string().trim().max(max).default(''),
-      en: z.string().trim().max(max).default(''),
-    })
-    .default({ de: '', en: '' });
+  z.object({
+    de: z.string().trim().max(max).default(''),
+    en: z.string().trim().max(max).default(''),
+  });
 
 /** Digits, spaces, +, - and parentheses. Normalised to digits before use. */
 const phone = z
   .string()
   .trim()
   .max(32, 'That number is too long')
-  .refine((value) => value === '' || /^[+\d][\d\s()-]{5,}$/.test(value), 'Enter a valid phone number')
-  .default('');
+  .refine((value) => value === '' || /^[+\d][\d\s()-]{5,}$/.test(value), 'Enter a valid phone number');
 
 /* -------------------------------------------------------------------------- *
  * Reservation availability
@@ -39,7 +36,7 @@ export const reservationSettingsSchema = z
       .max(64)
       .refine((value) => value === '' || isValidTimeZone(value), 'Choose a valid timezone, e.g. Europe/Berlin')
       .default(''),
-    unavailableMessage: localized(500),
+    unavailableMessage: localized(500).default({ de: '', en: '' }),
   })
   .superRefine((value, ctx) => {
     // The hours and days are only binding in scheduled mode, but a schedule that is
@@ -105,23 +102,20 @@ export const reviewPlatformsSchema = z.object(
  * -------------------------------------------------------------------------- */
 
 /**
- * `PUT` semantics for the original fields: the payload replaces the stored values,
- * so every field defaults to empty rather than being required. An omitted field
- * means "clear it", which is what the settings form submits when a box is left blank.
- *
- * The two newer *sections* — `reservation` and `reviewPlatforms` — are optional and
- * have no default: a client that doesn't send them (an older form, a script) leaves
- * them untouched instead of silently resetting the reservation schedule.
+ * Partial-update semantics: a field that is omitted is left exactly as stored, so a
+ * request that only changes the reservation hours can never blank the company's
+ * name or phone number. The dashboard still sends every field on save, and a box
+ * left blank there arrives as `''`, which clears that value.
  */
 export const updateSettingsSchema = z.object({
-  companyName: localized(120),
-  tagline: localized(200),
-  about: localized(3000),
+  companyName: localized(120).optional(),
+  tagline: localized(200).optional(),
+  about: localized(3000).optional(),
 
-  whatsappNumber: phone,
-  whatsappMessage: localized(300),
+  whatsappNumber: phone.optional(),
+  whatsappMessage: localized(300).optional(),
 
-  contactPhone: phone,
+  contactPhone: phone.optional(),
   contactEmail: z
     .string()
     .trim()
@@ -130,9 +124,9 @@ export const updateSettingsSchema = z.object({
       (value) => value === '' || z.string().email().safeParse(value).success,
       'Enter a valid email address',
     )
-    .default(''),
-  address: localized(300),
-  workingHours: localized(200),
+    .optional(),
+  address: localized(300).optional(),
+  workingHours: localized(200).optional(),
   mapUrl: z
     .string()
     .trim()
@@ -141,10 +135,10 @@ export const updateSettingsSchema = z.object({
       (value) => value === '' || /^https?:\/\//.test(value),
       'Enter a full URL starting with https://',
     )
-    .default(''),
+    .optional(),
 
-  seoTitle: localized(120),
-  seoDescription: localized(300),
+  seoTitle: localized(120).optional(),
+  seoDescription: localized(300).optional(),
 
   reservation: reservationSettingsSchema.optional(),
   reviewPlatforms: reviewPlatformsSchema.optional(),

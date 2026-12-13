@@ -82,7 +82,7 @@ export async function updateReservationById(
   const document = await ReservationRequestModel.findByIdAndUpdate(
     id,
     { $set: update },
-    { new: true, runValidators: true },
+    { returnDocument: 'after', runValidators: true },
   )
     .lean<ReservationRequestDocument>()
     .exec();

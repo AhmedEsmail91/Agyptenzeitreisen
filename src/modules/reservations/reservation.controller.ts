@@ -17,6 +17,12 @@ import type { ReservationRequest } from './reservation.types';
 
 /** Per-IP budget for the public form: generous for a family enquiring about several trips, useless to a bot. */
 const SUBMIT_LIMIT = 8;
+/**
+ * When no proxy reports the client address every visitor shares one key, so the
+ * budget is site-wide rather than per person: it must be large enough that real
+ * customers are never turned away, while still capping a flood.
+ */
+const SHARED_SUBMIT_LIMIT = 120;
 const SUBMIT_WINDOW_MS = 10 * 60 * 1000;
 
 /** The name of the hidden "website" field humans never fill in. */
@@ -31,7 +37,12 @@ export async function handleCreateReservation(
 ): Promise<NextResponse<ApiSuccess<{ id: string; status: string }>>> {
   const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
 
-  const limit = rateLimit(`reservation:${clientIp(request)}`, SUBMIT_LIMIT, SUBMIT_WINDOW_MS);
+  const ip = clientIp(request);
+  const limit = rateLimit(
+    `reservation:${ip}`,
+    ip === 'unknown' ? SHARED_SUBMIT_LIMIT : SUBMIT_LIMIT,
+    SUBMIT_WINDOW_MS,
+  );
   if (!limit.allowed) throw new RateLimitError(limit.retryAfterSeconds);
 
   /*

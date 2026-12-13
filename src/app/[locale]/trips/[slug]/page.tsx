@@ -13,6 +13,7 @@ import { Alert } from '@/components/ui/Alert';
 import { Container } from '@/components/ui/Container';
 import { Icon } from '@/components/ui/Icon';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { SITE } from '@/config/site';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { buildAlternates } from '@/lib/seo/metadata';
@@ -73,7 +74,7 @@ export default async function TripDetailPage({ params }: TripPageProps) {
   const location = pickLocale(trip.location, locale);
   const description = pickLocale(trip.description, locale);
   const summary = pickLocale(trip.shortDescription, locale);
-  const companyName = pickLocale(settings.companyName, locale);
+  const companyName = pickLocale(settings.companyName, locale) || SITE.name;
 
   const entertainment = pickLocaleList(trip.entertainment, locale);
   const included = pickLocaleList(trip.includedServices, locale);

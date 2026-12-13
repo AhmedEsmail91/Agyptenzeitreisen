@@ -180,7 +180,7 @@ export async function updateTripById(
   const document = await TripModel.findByIdAndUpdate(
     id,
     { $set: data },
-    { new: true, runValidators: true },
+    { returnDocument: 'after', runValidators: true },
   )
     .lean<TripDocument>()
     .exec();

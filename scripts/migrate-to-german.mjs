@@ -150,7 +150,10 @@ if (settings) {
 /* 4. Old text index ------------------------------------------------------- */
 if (existing.has('trips')) {
   const indexes = await db.collection('trips').indexes();
-  const arabicIndexes = indexes.filter((index) => Object.keys(index.key ?? {}).some((key) => key.endsWith('.ar')));
+  // Text indexes keep their fields under `weights` (the key is `_fts`), so check both.
+  const arabicIndexes = indexes.filter((index) =>
+    [...Object.keys(index.key ?? {}), ...Object.keys(index.weights ?? {})].some((key) => key.endsWith('.ar')),
+  );
   for (const index of arabicIndexes) {
     if (APPLY) await db.collection('trips').dropIndex(index.name);
     console.log(`• trips: ${APPLY ? 'dropped' : 'would drop'} index ${index.name}`);

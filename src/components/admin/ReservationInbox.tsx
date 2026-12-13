@@ -111,7 +111,7 @@ function ReservationCard({
       </header>
 
       <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <dl className="grid gap-x-6 gap-y-3 text-body-sm sm:grid-cols-2">
+        <dl className="grid content-start gap-x-6 gap-y-3 text-body-sm sm:grid-cols-2">
           <div>
             <dt className="text-caption font-semibold text-ink-soft">{t('trip')}</dt>
             <dd className="font-semibold text-ink">{item.tripTitle || t('generalEnquiry')}</dd>

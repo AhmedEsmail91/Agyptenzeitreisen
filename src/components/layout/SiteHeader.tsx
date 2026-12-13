@@ -8,6 +8,7 @@ import { Container } from '@/components/ui/Container';
 import { Icon } from '@/components/ui/Icon';
 import { Logo } from '@/components/ui/Logo';
 import { MAIN_NAV } from '@/config/navigation';
+import { SITE } from '@/config/site';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { pickLocale } from '@/lib/utils/localized';
@@ -37,7 +38,7 @@ export async function SiteHeader({
     getTranslations({ locale, namespace: 'common' }),
   ]);
 
-  const companyName = pickLocale(settings.companyName, locale);
+  const companyName = pickLocale(settings.companyName, locale) || SITE.name;
   const tagline = pickLocale(settings.tagline, locale);
   const phone = settings.contactPhone || settings.whatsappNumber;
 
@@ -78,7 +79,7 @@ export async function SiteHeader({
                 {companyName}
               </span>
               {tagline ? (
-                <span className="hidden truncate text-caption text-ink-soft sm:block">{tagline}</span>
+                <span className="hidden truncate text-caption text-ink-soft sm:block xl:hidden 2xl:block">{tagline}</span>
               ) : null}
             </span>
           </Link>

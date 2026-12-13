@@ -60,7 +60,7 @@ export async function updateSocialLinkById(
   const document = await SocialLinkModel.findByIdAndUpdate(
     id,
     { $set: input },
-    { new: true, runValidators: true },
+    { returnDocument: 'after', runValidators: true },
   )
     .lean<SocialLinkDocument>()
     .exec();

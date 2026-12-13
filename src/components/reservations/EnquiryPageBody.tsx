@@ -3,6 +3,7 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 
 import { Container } from '@/components/ui/Container';
 import { Icon } from '@/components/ui/Icon';
+import { SITE } from '@/config/site';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { pickLocale } from '@/lib/utils/localized';
@@ -121,7 +122,7 @@ export async function EnquiryPageBody({
                 {whatsapp ? (
                   <li>
                     <a
-                      href={buildWhatsappUrl(whatsapp, tDetail('whatsappMessage', { trip: tripTitle || pickLocale(settings.companyName, locale) }))}
+                      href={buildWhatsappUrl(whatsapp, tDetail('whatsappMessage', { trip: tripTitle || pickLocale(settings.companyName, locale) || SITE.name }))}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 font-semibold text-secondary hover:underline"
