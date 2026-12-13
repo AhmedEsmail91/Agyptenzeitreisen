@@ -135,6 +135,14 @@ re-running after significant UI work:
 | R22 | Undated trip, status *Abgeschlossen* | Moves to the archive |
 | R23 | `/de/reisen` (all) | Upcoming by date, then trips by arrangement, then past trips |
 
+| R24 | New request with SMTP configured | Office receives "Neue Reservierungsanfrage: …"; Reply-To is the customer |
+| R25 | *Test-E-Mail senden* | Success message naming the address; sample arrives marked "[Test]" |
+| R26 | Wrong app password / unreachable server | Test shows `MAIL_FAILED`; customer requests still succeed and are in the inbox |
+| R27 | Name with line breaks / HTML in the message | Rendered as plain text in the e-mail; no extra headers |
+
+R24–R27 were verified with a local Mailpit SMTP server (the build environment cannot reach
+Gmail); run R24 and R25 once against the real mailbox after deploying.
+
 All of R1–R23 were run against a production build, a real MongoDB 7 and Chromium during the
 relaunch.
 

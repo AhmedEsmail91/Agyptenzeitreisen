@@ -747,7 +747,15 @@
         "messageHint": "Optional. Wird angezeigt, wenn keine Anfragen angenommen werden. Leer lassen für den eingebauten Text.",
         "statusNow": "Aktuell: {state}",
         "stateOpen": "Anfragen werden angenommen",
-        "stateClosed": "Anfragen werden nicht angenommen"
+        "stateClosed": "Anfragen werden nicht angenommen",
+        "notifyTitle": "E-Mail-Benachrichtigung",
+        "notifyEmail": "Benachrichtigungen senden an",
+        "notifyEmailHint": "Jede neue Reservierungsanfrage wird an diese Adresse geschickt. Sie erscheint nicht auf der Webseite. Leer lassen: die Kontakt-E-Mail wird verwendet.",
+        "notifyTest": "Test-E-Mail senden",
+        "notifyTesting": "Wird gesendet …",
+        "notifyTestSent": "Test-E-Mail an {to} gesendet. Bitte prüfen Sie Ihr Postfach (auch den Spam-Ordner).",
+        "notifyTestSaveFirst": "Speichern Sie die Einstellungen zuerst, dann senden Sie die Test-E-Mail.",
+        "notifyNotConfigured": "Der E-Mail-Versand ist auf dem Server noch nicht eingerichtet (SMTP). Anfragen erscheinen trotzdem hier im Dashboard."
       },
       "reviews": {
         "enabled": "Auf der Webseite anzeigen",

@@ -44,6 +44,18 @@ const envSchema = z
     CLOUDINARY_API_KEY: z.string().optional(),
     CLOUDINARY_API_SECRET: z.string().optional(),
     CLOUDINARY_FOLDER: z.string().default('twin-for-travel'),
+
+    /*
+     * Outgoing mail (reservation notifications). Optional: without SMTP_HOST no mail
+     * is sent and requests still land in the dashboard inbox. Gmail: smtp.gmail.com,
+     * port 465, the Gmail address as user and an *app password* (not the normal one).
+     */
+    SMTP_HOST: z.string().trim().optional(),
+    SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(465),
+    SMTP_USER: z.string().trim().optional(),
+    SMTP_PASS: z.string().optional(),
+    /** Sender shown to the recipient, e.g. `Agyptenzeitreisen <info@example.com>`. Default: SMTP_USER. */
+    MAIL_FROM: z.string().trim().optional(),
   })
   .superRefine((value, ctx) => {
     if (value.STORAGE_PROVIDER !== 'cloudinary') return;

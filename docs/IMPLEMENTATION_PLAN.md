@@ -283,6 +283,15 @@ locale-correct.
 - [x] Verified against the running app: create/update with each switch, partial updates, validation,
       unlimited-seat requests, list order
 
+## PHASE 17 — E-mail notification of reservation requests — `DONE`
+
+- [x] SMTP mailer (`nodemailer`), configured only through `SMTP_*` environment variables
+- [x] Office e-mail for every new request, sent after the response; failures never affect the request
+- [x] Recipient setting with fallbacks, test-e-mail button and endpoint
+- [x] `GET /api/settings` made admin-only (it now holds an internal address)
+- [x] Verified with Mailpit: delivery, Reply-To, escaping, header-injection attempt, failure path
+- [ ] Verify once against the real Gmail account after deployment
+
 ---
 
 ## Deliberately out of scope

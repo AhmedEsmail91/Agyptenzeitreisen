@@ -51,6 +51,7 @@ function toSettings(document: SiteSettingsDocument): SiteSettings {
 
     contactPhone: document.contactPhone ?? '',
     contactEmail: document.contactEmail ?? '',
+    notificationEmail: document.notificationEmail ?? '',
     address: toLocalized(document.address),
     workingHours: toLocalized(document.workingHours),
     mapUrl: document.mapUrl ?? '',

@@ -1,6 +1,6 @@
 import 'server-only';
 
-import type { NextResponse } from 'next/server';
+import { after, type NextResponse } from 'next/server';
 
 import { RateLimitError } from '@/lib/http/errors';
 import { created, ok, type ApiSuccess } from '@/lib/http/response';
@@ -12,6 +12,7 @@ import {
   reservationQuerySchema,
   updateReservationSchema,
 } from './reservation.schema';
+import { notifyNewReservation } from './reservation.notify';
 import * as service from './reservation.service';
 import type { ReservationRequest } from './reservation.types';
 
@@ -55,6 +56,9 @@ export async function handleCreateReservation(
 
   const input = createReservationSchema.parse(body);
   const reservation = await service.createReservationRequest(input);
+
+  // E-mail the office once the customer has their answer; never blocks or fails the request.
+  after(() => notifyNewReservation(reservation));
 
   return created({ id: reservation.id, status: reservation.status });
 }

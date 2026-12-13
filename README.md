@@ -60,6 +60,8 @@ value, and lists content that only exists in Arabic. Details in
 ## What staff can configure (no redeploy)
 
 - **Trips** — bilingual content, dates, prices, seats, photos.
+- **E-Mail-Benachrichtigung** — the address that receives an e-mail for every new request,
+  with a test button.
 - **Reservierungsanfragen** — the inbox of reservation requests with a manual status
   (Neu → Kontaktiert → Bestätigt / Abgelehnt / Storniert) and internal notes.
 - **Einstellungen → Reservierungseinstellungen** — when the site accepts requests:
@@ -103,6 +105,10 @@ reservation hours and contact details come from the database, never from a compo
   form's rate limit is per client address.
 - Set `STORAGE_PROVIDER=cloudinary` in production. The local provider writes to the instance
   filesystem and is for development only.
+- For e-mail notifications of new reservation requests set `SMTP_HOST`, `SMTP_PORT`,
+  `SMTP_USER`, `SMTP_PASS` (and optionally `MAIL_FROM`) in the host's environment, then enter
+  the receiving address in the dashboard and press **Test-E-Mail senden**. Details in
+  [CLAUDE.md §31](./CLAUDE.md).
 - `AUTH_SECRET` must be at least 32 random characters. Rotating it signs everyone out.
 - The header currently shows a placeholder pictogram, because the committed `logo.png` belongs
   to the previous brand — see [public/brand/README.md](./public/brand/README.md).

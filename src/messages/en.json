@@ -747,7 +747,15 @@
         "messageHint": "Optional. Shown when requests are not accepted. Leave blank for the built-in text.",
         "statusNow": "Right now: {state}",
         "stateOpen": "requests are accepted",
-        "stateClosed": "requests are not accepted"
+        "stateClosed": "requests are not accepted",
+        "notifyTitle": "E-mail notification",
+        "notifyEmail": "Send notifications to",
+        "notifyEmailHint": "Every new reservation request is sent to this address. It is never shown on the website. Leave empty to use the contact e-mail.",
+        "notifyTest": "Send test e-mail",
+        "notifyTesting": "Sending …",
+        "notifyTestSent": "Test e-mail sent to {to}. Please check your inbox (and the spam folder).",
+        "notifyTestSaveFirst": "Save the settings first, then send the test e-mail.",
+        "notifyNotConfigured": "Sending e-mail is not set up on the server yet (SMTP). Requests still appear here in the dashboard."
       },
       "reviews": {
         "enabled": "Show on the website",

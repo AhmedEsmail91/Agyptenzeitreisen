@@ -41,6 +41,7 @@ Arabic/English site "Twin for Travel"; see §27 for what changed.)
 | i18n | `next-intl` 4 |
 | Auth | `scrypt` password hashing + `jose` HS256 session cookie |
 | Media | `StorageProvider` abstraction — local (dev) / Cloudinary (prod) |
+| Mail | `nodemailer` over SMTP (Node has no SMTP client) — optional, env-configured |
 
 Adding a dependency requires a reason that Next.js, React, the browser, Node's standard
 library or an existing dependency cannot satisfy.
@@ -299,6 +300,11 @@ only — a serverless deployment must use Cloudinary or another object store.
   same-origin check, a per-IP rate limit (8 per 10 minutes; a site-wide 120 when no client IP
   is reported), a honeypot field (`website`; a filled honeypot gets a fake success and nothing
   is stored), Zod validation, and the server-side availability gate (§28).
+- `GET /api/settings` is admin-only: the document holds internal values (the notification
+  address). Public pages read settings through the service, never over HTTP.
+- SMTP credentials live only in the environment (`SMTP_*`), never in the database, the code
+  or the dashboard. Notification e-mails escape every customer value; single-line fields
+  (name, phone) have whitespace collapsed so they cannot fake lines or headers.
 - Review-platform URLs are accepted only as `https` on the platform's own domain, without
   embedded credentials (`checkReviewPlatformUrl`), and rendered with
   `target="_blank" rel="noopener noreferrer"`.
@@ -517,6 +523,23 @@ Price is always required.
 - Sorting by date places trips without dates after the dated ones (aggregation flag in the
   repository). The public "all trips" list shows upcoming trips soonest first, then trips by
   arrangement, then the archive.
+
+## 31. E-mail notifications
+
+- Every new reservation request is e-mailed to the office (`reservation.notify.ts`), sent via
+  `after()` *after* the customer's response, so a slow or failing mail server never delays or
+  fails a request. Failures are logged; the request is always in the dashboard inbox.
+- **Recipient** (Settings → Reservierungseinstellungen → E-Mail-Benachrichtigung,
+  `SiteSettings.notificationEmail`): that address → the public contact e-mail → `SMTP_USER`.
+- **Sender / transport** (environment only): `SMTP_HOST`, `SMTP_PORT` (465 = TLS, 587 =
+  STARTTLS), `SMTP_USER`, `SMTP_PASS`, optional `MAIL_FROM`. Without `SMTP_HOST` mail is off and
+  the dashboard says so. Gmail needs an *app password* (Google account → Security → 2-step
+  verification → App passwords), not the normal password.
+- Reply-To is the customer's e-mail when given, so "Reply" answers the customer directly.
+- `POST /api/settings/test-email` (admin, the "Test-E-Mail senden" button) sends a marked
+  sample through the same path and reports SMTP errors.
+- The e-mail HTML uses inline hex colours from §13 — mail clients cannot read CSS variables.
+  This is the one place hex literals are allowed.
 
 # This is NOT the Next.js you know
 
