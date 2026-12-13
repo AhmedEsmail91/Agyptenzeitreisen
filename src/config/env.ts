@@ -73,8 +73,38 @@ const envSchema = z
 
 export type Env = z.infer<typeof envSchema>;
 
+/**
+ * `next build` imports every route module to collect its configuration, but no route
+ * reads the database or a secret while building — every page renders per request
+ * (CLAUDE.md §23.7). Hosts such as Vercel often do not expose runtime secrets to the
+ * build, so during the build only, missing required secrets are replaced by inert
+ * placeholders. The server process that actually serves requests runs in another
+ * phase and validates strictly, so a missing secret still fails loudly at start-up.
+ */
+const BUILD_PLACEHOLDERS: Record<string, string> = {
+  MONGODB_URI: 'mongodb://build-placeholder.invalid/unused',
+  AUTH_SECRET: 'build-placeholder-never-used-to-sign-anything-at-runtime',
+};
+
+function isBuildPhase(): boolean {
+  return process.env.NEXT_PHASE === 'phase-production-build';
+}
+
 function loadEnv(): Env {
-  const parsed = envSchema.safeParse(process.env);
+  let parsed = envSchema.safeParse(process.env);
+
+  if (!parsed.success && isBuildPhase()) {
+    const missing = Object.keys(BUILD_PLACEHOLDERS).filter((key) => !process.env[key]);
+    parsed = envSchema.safeParse({
+      ...process.env,
+      ...Object.fromEntries(missing.map((key) => [key, BUILD_PLACEHOLDERS[key]])),
+    });
+    if (parsed.success && missing.length > 0) {
+      console.warn(
+        `[env] Building without ${missing.join(', ')}. Set them in the runtime environment — the server will not start without them.`,
+      );
+    }
+  }
 
   if (!parsed.success) {
     const details = parsed.error.issues

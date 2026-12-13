@@ -321,6 +321,11 @@ only — a serverless deployment must use Cloudinary or another object store.
 
 See `.env.example` for the documented list. Validated at import time by `src/config/env.ts`,
 which throws a readable error naming the missing variable rather than failing deep in a query.
+During `next build` only (`NEXT_PHASE=phase-production-build`), missing `MONGODB_URI` /
+`AUTH_SECRET` are replaced by inert placeholders with a warning, because hosts such as Vercel
+may not expose runtime secrets to the build and no route touches them while building. The
+running server validates strictly. Never read the database or a secret at build time (no
+static pages that query data) — that would hit the placeholder.
 
 ## 19. Naming conventions
 
