@@ -73,7 +73,7 @@ export async function SiteHeader({
             href="/"
             className="flex min-w-0 shrink items-center gap-3 rounded-md py-1"
           >
-            <Logo companyName={companyName} size={48} priority />
+            <Logo companyName={companyName} decorative height={44} priority />
             <span className="flex min-w-0 flex-col">
               <span className="truncate font-display text-h3 font-semibold leading-tight text-secondary">
                 {companyName}

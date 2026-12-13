@@ -10,6 +10,12 @@ import { Input } from '@/components/ui/Input';
 import { ApiClientError, api } from '@/lib/http/client';
 import { cn } from '@/lib/utils/cn';
 import type { StoredFile } from '@/lib/storage/types';
+import {
+  MINIMUM_IMAGE_SIZE,
+  RECOMMENDED_IMAGE_SIZE,
+  SHARP_GALLERY_WIDTH,
+  assessImageSize,
+} from '@/modules/media/image-guidelines';
 import type { TripImage } from '@/modules/trips/trip.types';
 
 const ACCEPT = 'image/jpeg,image/png,image/webp,image/avif';
@@ -103,6 +109,18 @@ export function ImageManager({
     <div className="flex flex-col gap-6">
       {uploadError ? <Alert tone="danger">{uploadError}</Alert> : null}
 
+      <p className="flex items-start gap-2 rounded-md border border-sand bg-surface-cool p-3 text-caption text-ink">
+        <Icon name="info" size={18} className="mt-0.5 shrink-0 text-secondary" />
+        <span>
+          {t('sizeGuide', {
+            width: RECOMMENDED_IMAGE_SIZE.width,
+            height: RECOMMENDED_IMAGE_SIZE.height,
+            minLong: MINIMUM_IMAGE_SIZE.long,
+            minShort: MINIMUM_IMAGE_SIZE.short,
+          })}
+        </span>
+      </p>
+
       <section>
         <h3 className="mb-1 text-body-sm font-semibold text-secondary">
           {t('coverTitle')} <span className="text-danger">*</span>
@@ -111,7 +129,7 @@ export function ImageManager({
 
         {cover ? (
           <div className="flex flex-col gap-3 rounded-lg border border-sand bg-surface p-3 sm:flex-row">
-            <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-md bg-surface-sunk sm:w-56">
+            <div className="relative aspect-[3/2] w-full shrink-0 self-start overflow-hidden rounded-md bg-surface-sunk sm:w-56">
               <Image src={cover.url} alt="" fill sizes="224px" className="object-cover" />
             </div>
 
@@ -119,6 +137,7 @@ export function ImageManager({
               <p className="u-numeric text-caption text-ink-soft">
                 {cover.width}×{cover.height}
               </p>
+              <ImageSizeAdvice width={cover.width} height={cover.height} />
 
               <label className="text-caption font-semibold text-secondary">
                 {t('altEn')}
@@ -135,7 +154,6 @@ export function ImageManager({
               <label className="text-caption font-semibold text-secondary">
                 {t('altDe')}
                 <Input
-                  dir="rtl"
                   value={cover.alt.de}
                   onChange={(event) =>
                     onCoverChange({ ...cover, alt: { ...cover.alt, de: event.target.value } })
@@ -186,7 +204,7 @@ export function ImageManager({
                 key={`${image.storageKey}-${index}`}
                 className="flex flex-col gap-3 rounded-lg border border-sand bg-surface p-3 sm:flex-row"
               >
-                <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-md bg-surface-sunk sm:w-40">
+                <div className="relative aspect-[3/2] w-full shrink-0 self-start overflow-hidden rounded-md bg-surface-sunk sm:w-40">
                   <Image src={image.url} alt="" fill sizes="160px" className="object-cover" />
                 </div>
 
@@ -219,13 +237,14 @@ export function ImageManager({
                     </div>
                   </div>
 
+                  <ImageSizeAdvice width={image.width} height={image.height} />
+
                   <Input
                     value={image.alt.en}
                     onChange={(event) => updateAlt(index, 'en', event.target.value)}
                     placeholder={t('altEn')}
                   />
                   <Input
-                    dir="rtl"
                     value={image.alt.de}
                     onChange={(event) => updateAlt(index, 'de', event.target.value)}
                     placeholder={t('altDe')}
@@ -253,6 +272,32 @@ export function ImageManager({
         />
       </section>
     </div>
+  );
+}
+
+/** How well a photo suits the site's fixed landscape frames. Advice only, never blocking. */
+function ImageSizeAdvice({ width, height }: { width: number; height: number }) {
+  const t = useTranslations('admin.imageManager');
+  const advice = assessImageSize(width, height);
+
+  if (advice.length === 0) {
+    return (
+      <p className="flex items-center gap-1.5 text-caption font-semibold text-success">
+        <Icon name="check" size={16} className="shrink-0" />
+        {t('sizeOk')}
+      </p>
+    );
+  }
+
+  return (
+    <ul className="flex flex-col gap-1">
+      {advice.map((item) => (
+        <li key={item} className="flex items-start gap-1.5 text-caption font-medium text-warning">
+          <Icon name="info" size={16} className="mt-0.5 shrink-0" />
+          {t(`advice.${item}`, { width: SHARP_GALLERY_WIDTH })}
+        </li>
+      ))}
+    </ul>
   );
 }
 

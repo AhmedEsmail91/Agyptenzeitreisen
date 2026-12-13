@@ -45,10 +45,7 @@ export async function SiteFooter({
       <Container>
         <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
           <div className="sm:col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-3">
-              <Logo companyName={companyName} size={52} />
-              <span className="font-display text-h3 font-semibold text-secondary">{companyName}</span>
-            </div>
+            <Logo companyName={companyName} variant="full" height={96} />
             <p className="mt-4 max-w-sm text-body-sm text-ink-soft">{about}</p>
           </div>
 

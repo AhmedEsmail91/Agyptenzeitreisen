@@ -64,7 +64,7 @@ export function AdminSidebar({ adminName, locale }: { adminName: string; locale:
       >
         <div className="flex items-center justify-between gap-3 border-b border-secondary-light px-4 py-4">
           <Link href="/admin" className="flex min-w-0 items-center gap-2.5">
-            <Logo companyName={SITE.name} size={36} />
+            <Logo companyName={SITE.name} decorative onDark height={26} />
             <span className="min-w-0">
               <span className="block truncate text-body-sm font-bold text-cream">{SITE.name}</span>
               <span className="u-label block text-[0.6rem] text-primary-light/70">

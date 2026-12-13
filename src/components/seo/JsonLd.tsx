@@ -34,7 +34,7 @@ export function TravelAgencyJsonLd({
         name,
         description: pickLocale(settings.about, locale) || undefined,
         url: `${APP_URL}/${locale}`,
-        logo: `${APP_URL}${SITE.logo ? SITE.logo.src : '/icon.svg'}`,
+        logo: `${APP_URL}${SITE.logo ? SITE.logo.raster : '/icon.svg'}`,
         ...(settings.contactEmail ? { email: settings.contactEmail } : {}),
         ...(settings.contactPhone || settings.whatsappNumber
           ? { telephone: settings.contactPhone || settings.whatsappNumber }

@@ -657,7 +657,7 @@
     },
     "imageManager": {
       "coverTitle": "Titelbild",
-      "coverHint": "Erscheint auf Reisekarten und oben auf der Reiseseite. Zum Veröffentlichen erforderlich. JPG, PNG, WebP oder AVIF, bis 8 MB.",
+      "coverHint": "Erscheint auf Reisekarten und oben auf der Reiseseite. Zum Veröffentlichen erforderlich.",
       "altEn": "Alternativtext (Englisch)",
       "altDe": "Alternativtext (Deutsch)",
       "altPlaceholderEn": "What the photo shows",
@@ -666,12 +666,19 @@
       "uploadCover": "Titelbild hochladen",
       "uploading": "Wird hochgeladen …",
       "galleryTitle": "Galerie",
-      "galleryHint": "Fotos auf der Reiseseite und in der Bildleiste der Startseite. Die Reihenfolge legen Sie mit den Pfeilen fest; das erste Bild erscheint zuerst.",
+      "galleryHint": "Fotos für die Bildergalerie auf der Reiseseite und auf der Startseite. Die Reihenfolge legen Sie mit den Pfeilen fest; das erste Bild erscheint zuerst.",
       "addGalleryImages": "Galeriebilder hinzufügen",
       "moveEarlier": "Bild {index} nach vorne",
       "moveLater": "Bild {index} nach hinten",
       "removeImage": "Bild {index} entfernen",
-      "uploadFailed": "Das Hochladen ist fehlgeschlagen. Bitte versuchen Sie es erneut."
+      "uploadFailed": "Das Hochladen ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+      "sizeGuide": "Empfohlen: Querformat 3:2, {width} × {height} Pixel. Mindestens {minLong} × {minShort} Pixel. JPG, PNG, WebP oder AVIF, bis 8 MB. Fotos werden auf einen festen Rahmen zugeschnitten, das Wichtigste sollte daher in der Bildmitte liegen.",
+      "sizeOk": "Passende Größe",
+      "advice": {
+        "PORTRAIT": "Hochformat: Auf Karten und in der Galerie wird oben und unten viel abgeschnitten. Besser ein Foto im Querformat.",
+        "UNUSUAL_RATIO": "Ungewöhnliches Seitenverhältnis: Die Ränder werden abgeschnitten. Am besten passt 3:2.",
+        "LOW_RESOLUTION": "Geringe Auflösung: Kann in der großen Galerie unscharf wirken. Besser mindestens {width} Pixel breit."
+      }
     },
     "bilingualField": {
       "languageTabLabel": "Sprache für {label}",

@@ -136,7 +136,7 @@ and every reservation CTA on the public site.
 - [x] Hero, featured trips, upcoming trips, why-travel-with-us, previous trips, gallery, CTA
 - [x] `/[locale]/trips` with status filtering, `/[locale]/trips/[slug]` detail page
 - [x] `/[locale]/previous-trips`, `/[locale]/about`, `/[locale]/contact`
-- [x] `TripCard`, `TripGrid`, `TripGallery` (client, keyboard-navigable), `TripStatusBadge`
+- [x] `TripCard`, `TripGrid`, `TripGallery` (full-width carousel since Phase 18), `TripStatusBadge`
 - [x] Footer, floating WhatsApp button, expandable social menu
 - [x] Loading / empty / error states for every async surface
 
@@ -291,6 +291,18 @@ locale-correct.
 - [x] `GET /api/settings` made admin-only (it now holds an internal address)
 - [x] Verified with Mailpit: delivery, Reply-To, escaping, header-injection attempt, failure path
 - [ ] Verify once against the real Gmail account after deployment
+
+## PHASE 18 — Logo, galleries and image sizes — `DONE`
+
+- [x] Logo redrawn as SVG from the business card, recoloured to the brand palette; full logo and
+      mark, each with a dark-surface variant; PNG raster; ankh favicon (CLAUDE.md §33)
+- [x] Full-width `ImageCarousel` for the trip page gallery and the homepage gallery (§32)
+- [x] Trip card photo frame fixed (cannot shrink), titles clamped to two lines
+- [x] Upload minimum 1200 × 800; recommended 2400 × 1600 shown in the admin with per-photo advice
+- [x] Unit tests for the size rules; typecheck, lint, build
+- [x] Verified in a browser on a preview page (carousel buttons, arrow keys, captions, 1440 and
+      390 px; cards with portrait/panorama/small photos; admin advice; login logo)
+- [ ] Verify the header, footer, homepage and trip page against a running MongoDB
 
 ---
 

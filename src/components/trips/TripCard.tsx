@@ -56,7 +56,11 @@ export async function TripCard({
 
   return (
     <article className="group relative flex w-full flex-col overflow-hidden rounded-lg border border-sand bg-surface shadow-card transition-shadow duration-200 hover:shadow-lifted">
-      <div className="relative aspect-[3/2] overflow-hidden bg-surface-sunk">
+      {/*
+        Fixed 3:2 frame (the recommended upload ratio, see image-guidelines.ts): every
+        photo is cropped to it, whatever its own size, so cards always line up.
+      */}
+      <div className="relative aspect-[3/2] w-full shrink-0 overflow-hidden bg-surface-sunk">
         {trip.coverImage ? (
           <Image
             src={trip.coverImage.url}
@@ -91,7 +95,7 @@ export async function TripCard({
           </p>
         ) : null}
 
-        <Heading className="text-h3 font-display font-semibold">
+        <Heading className="u-clamp-2 text-h3 font-display font-semibold">
           {/* A stretched link: one focusable target, a real link for keyboards and screen readers. */}
           <Link
             href={{ pathname: '/trips/[slug]', params: { slug: trip.slug } }}

@@ -67,9 +67,9 @@ export default async function AboutPage({ params }: PageProps) {
             </div>
           </div>
 
-          {/* The badge gets a calm, light field — never photography or gold. */}
+          {/* The logo gets a calm, light field — never photography or gold. */}
           <div className="flex justify-center rounded-lg border border-sand bg-surface p-10 shadow-hairline">
-            <Logo companyName={companyName} size={168} />
+            <Logo companyName={companyName} variant="full" height={150} />
           </div>
         </div>
       </Container>
