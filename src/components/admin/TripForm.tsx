@@ -12,6 +12,7 @@ import { Checkbox, Input, Select } from '@/components/ui/Input';
 import { Field } from '@/components/ui/Field';
 import { Icon } from '@/components/ui/Icon';
 import { ApiClientError, api } from '@/lib/http/client';
+import { cn } from '@/lib/utils/cn';
 import { slugFromTitle } from '@/lib/utils/slug';
 import { CURRENCIES, TRIP_STATUSES, type TripWithDerived } from '@/modules/trips/trip.types';
 import type { Localized, LocalizedList } from '@/types/common';
@@ -32,12 +33,15 @@ type TripFormState = {
   importantNotes: LocalizedList;
   coverImage: TripWithDerived['coverImage'];
   gallery: TripWithDerived['gallery'];
+  hasFixedDates: boolean;
   startDate: string;
   endDate: string;
+  hasReservationWindow: boolean;
   reservationStartDate: string;
   reservationEndDate: string;
   price: string;
   currency: string;
+  hasSeatLimit: boolean;
   capacity: string;
   availableSeats: string;
   status: string;
@@ -66,14 +70,17 @@ function initialState(trip?: TripWithDerived): TripFormState {
     importantNotes: trip?.importantNotes ?? { ...EMPTY_LIST },
     coverImage: trip?.coverImage ?? null,
     gallery: trip?.gallery ?? [],
-    startDate: trip?.startDate.slice(0, 10) ?? '',
-    endDate: trip?.endDate.slice(0, 10) ?? '',
+    hasFixedDates: trip?.hasFixedDates ?? true,
+    startDate: trip?.startDate?.slice(0, 10) ?? '',
+    endDate: trip?.endDate?.slice(0, 10) ?? '',
+    hasReservationWindow: trip?.hasReservationWindow ?? false,
     reservationStartDate: trip?.reservationStartDate?.slice(0, 10) ?? '',
     reservationEndDate: trip?.reservationEndDate?.slice(0, 10) ?? '',
     price: trip ? String(trip.price) : '',
     currency: trip?.currency ?? 'EUR',
-    capacity: trip ? String(trip.capacity) : '',
-    availableSeats: trip ? String(trip.availableSeats) : '',
+    hasSeatLimit: trip?.hasSeatLimit ?? true,
+    capacity: trip?.capacity != null ? String(trip.capacity) : '',
+    availableSeats: trip?.availableSeats != null ? String(trip.availableSeats) : '',
     status: trip?.status ?? 'DRAFT',
     published: trip?.published ?? false,
     featured: trip?.featured ?? false,
@@ -121,14 +128,18 @@ export function TripForm({ trip }: { trip?: TripWithDerived }) {
       importantNotes: state.importantNotes,
       coverImage: state.coverImage,
       gallery: state.gallery,
-      startDate: state.startDate,
-      endDate: state.endDate,
-      reservationStartDate: state.reservationStartDate || null,
-      reservationEndDate: state.reservationEndDate || null,
+      // A switched-off part is sent as null; the server clears it as well.
+      hasFixedDates: state.hasFixedDates,
+      startDate: state.hasFixedDates ? state.startDate || null : null,
+      endDate: state.hasFixedDates ? state.endDate || null : null,
+      hasReservationWindow: state.hasReservationWindow,
+      reservationStartDate: state.hasReservationWindow ? state.reservationStartDate || null : null,
+      reservationEndDate: state.hasReservationWindow ? state.reservationEndDate || null : null,
       price: state.price,
       currency: state.currency,
-      capacity: state.capacity,
-      availableSeats: state.availableSeats,
+      hasSeatLimit: state.hasSeatLimit,
+      capacity: state.hasSeatLimit ? state.capacity || null : null,
+      availableSeats: state.hasSeatLimit ? state.availableSeats || null : null,
       status: state.status,
       published: state.published,
       featured: state.featured,
@@ -273,58 +284,6 @@ export function TripForm({ trip }: { trip?: TripWithDerived }) {
 
       <FormSection title={t('sections.schedule.title')}>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label={t('fields.departureDate')} required error={fieldErrors.startDate}>
-            {(props) => (
-              <Input
-                {...props}
-                type="date"
-                value={state.startDate}
-                onChange={(event) => set('startDate', event.target.value)}
-              />
-            )}
-          </Field>
-
-          <Field label={t('fields.returnDate')} required error={fieldErrors.endDate}>
-            {(props) => (
-              <Input
-                {...props}
-                type="date"
-                value={state.endDate}
-                onChange={(event) => set('endDate', event.target.value)}
-              />
-            )}
-          </Field>
-
-          <Field
-            label={t('fields.reservationsOpen')}
-            hint={t('fields.reservationsOpenHint')}
-            error={fieldErrors.reservationStartDate}
-          >
-            {(props) => (
-              <Input
-                {...props}
-                type="date"
-                value={state.reservationStartDate}
-                onChange={(event) => set('reservationStartDate', event.target.value)}
-              />
-            )}
-          </Field>
-
-          <Field
-            label={t('fields.reservationsClose')}
-            hint={t('fields.reservationsCloseHint')}
-            error={fieldErrors.reservationEndDate}
-          >
-            {(props) => (
-              <Input
-                {...props}
-                type="date"
-                value={state.reservationEndDate}
-                onChange={(event) => set('reservationEndDate', event.target.value)}
-              />
-            )}
-          </Field>
-
           <Field label={t('fields.price')} required error={fieldErrors.price}>
             {(props) => (
               <Input
@@ -354,45 +313,124 @@ export function TripForm({ trip }: { trip?: TripWithDerived }) {
               </Select>
             )}
           </Field>
-
-          <Field
-            label={t('fields.capacity')}
-            required
-            hint={t('fields.capacityHint')}
-            error={fieldErrors.capacity}
-          >
-            {(props) => (
-              <Input
-                {...props}
-                type="number"
-                min={1}
-                step={1}
-                inputMode="numeric"
-                value={state.capacity}
-                onChange={(event) => set('capacity', event.target.value)}
-              />
-            )}
-          </Field>
-
-          <Field
-            label={t('fields.availableSeats')}
-            required
-            hint={t('fields.availableSeatsHint')}
-            error={fieldErrors.availableSeats}
-          >
-            {(props) => (
-              <Input
-                {...props}
-                type="number"
-                min={0}
-                step={1}
-                inputMode="numeric"
-                value={state.availableSeats}
-                onChange={(event) => set('availableSeats', event.target.value)}
-              />
-            )}
-          </Field>
         </div>
+
+        <OptionalGroup
+          label={t('options.fixedDates')}
+          hint={t('options.fixedDatesHint')}
+          enabled={state.hasFixedDates}
+          onToggle={(value) => set('hasFixedDates', value)}
+        >
+            <Field label={t('fields.departureDate')} required={state.hasFixedDates} error={fieldErrors.startDate}>
+              {(props) => (
+                <Input
+                  {...props}
+                  disabled={!state.hasFixedDates}
+                  type="date"
+                  value={state.startDate}
+                  onChange={(event) => set('startDate', event.target.value)}
+                />
+              )}
+            </Field>
+
+            <Field label={t('fields.returnDate')} required={state.hasFixedDates} error={fieldErrors.endDate}>
+              {(props) => (
+                <Input
+                  {...props}
+                  disabled={!state.hasFixedDates}
+                  type="date"
+                  value={state.endDate}
+                  onChange={(event) => set('endDate', event.target.value)}
+                />
+              )}
+            </Field>
+        </OptionalGroup>
+
+        <OptionalGroup
+          label={t('options.seatLimit')}
+          hint={t('options.seatLimitHint')}
+          enabled={state.hasSeatLimit}
+          onToggle={(value) => set('hasSeatLimit', value)}
+        >
+            <Field
+              label={t('fields.capacity')}
+              required={state.hasSeatLimit}
+              hint={t('fields.capacityHint')}
+              error={fieldErrors.capacity}
+            >
+              {(props) => (
+                <Input
+                  {...props}
+                  disabled={!state.hasSeatLimit}
+                  type="number"
+                  min={1}
+                  step={1}
+                  inputMode="numeric"
+                  value={state.capacity}
+                  onChange={(event) => set('capacity', event.target.value)}
+                />
+              )}
+            </Field>
+
+            <Field
+              label={t('fields.availableSeats')}
+              required={state.hasSeatLimit}
+              hint={t('fields.availableSeatsHint')}
+              error={fieldErrors.availableSeats}
+            >
+              {(props) => (
+                <Input
+                  {...props}
+                  disabled={!state.hasSeatLimit}
+                  type="number"
+                  min={0}
+                  step={1}
+                  inputMode="numeric"
+                  value={state.availableSeats}
+                  onChange={(event) => set('availableSeats', event.target.value)}
+                />
+              )}
+            </Field>
+        </OptionalGroup>
+
+        <OptionalGroup
+          label={t('options.reservationWindow')}
+          hint={t('options.reservationWindowHint')}
+          enabled={state.hasReservationWindow}
+          onToggle={(value) => set('hasReservationWindow', value)}
+        >
+            <Field
+              label={t('fields.reservationsOpen')}
+              hint={t('fields.reservationsOpenHint')}
+              error={fieldErrors.reservationStartDate}
+            >
+              {(props) => (
+                <Input
+                  {...props}
+                  disabled={!state.hasReservationWindow}
+                  type="date"
+                  value={state.reservationStartDate}
+                  onChange={(event) => set('reservationStartDate', event.target.value)}
+                />
+              )}
+            </Field>
+
+            <Field
+              label={t('fields.reservationsClose')}
+              hint={t('fields.reservationsCloseHint')}
+              error={fieldErrors.reservationEndDate}
+            >
+              {(props) => (
+                <Input
+                  {...props}
+                  disabled={!state.hasReservationWindow}
+                  type="date"
+                  value={state.reservationEndDate}
+                  onChange={(event) => set('reservationEndDate', event.target.value)}
+                />
+              )}
+            </Field>
+        </OptionalGroup>
       </FormSection>
 
       <FormSection title={t('sections.includes.title')}>
@@ -545,5 +583,36 @@ function FormSection({
       {description ? <p className="mt-1 text-caption text-ink-soft">{description}</p> : null}
       <div className="mt-5 flex flex-col gap-5">{children}</div>
     </section>
+  );
+}
+
+/**
+ * An optional part of the trip behind a switch. While the switch is off the fields
+ * stay visible but disabled, so staff can see what they would be turning on.
+ */
+function OptionalGroup({
+  label,
+  hint,
+  enabled,
+  onToggle,
+  children,
+}: {
+  label: string;
+  hint: string;
+  enabled: boolean;
+  onToggle: (value: boolean) => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className={cn('rounded-md border p-4', enabled ? 'border-sand bg-surface' : 'border-sand bg-surface-sunk')}>
+      <Checkbox
+        label={label}
+        description={hint}
+        checked={enabled}
+        onChange={(event) => onToggle(event.target.checked)}
+        className="border-0 bg-transparent p-0 hover:border-0"
+      />
+      <div className={cn('mt-4 grid gap-4 sm:grid-cols-2', !enabled && 'opacity-60')}>{children}</div>
+    </div>
   );
 }

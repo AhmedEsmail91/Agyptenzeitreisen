@@ -29,9 +29,10 @@ const CARD_KEYS: { countKey: string; messageKey: string; icon: IconName }[] = [
 export default async function AdminOverviewPage() {
   const admin = await requireAdmin();
   const locale = await getAdminLocale();
-  const [t, tMode, counts, upcoming, reservationCounts, { settings, availability }] = await Promise.all([
+  const [t, tMode, tTrips, counts, upcoming, reservationCounts, { settings, availability }] = await Promise.all([
     getTranslations({ locale, namespace: 'admin.overview' }),
     getTranslations({ locale, namespace: 'admin.settings.reservation' }),
+    getTranslations({ locale, namespace: 'admin.trips' }),
     getTripCounts(),
     listUpcomingTrips(5),
     getReservationCounts(),
@@ -140,8 +141,10 @@ export default async function AdminOverviewPage() {
                       {trip.title.de || trip.title.en}
                     </span>
                     <span className="u-numeric block text-caption text-ink-soft">
-                      {new Date(trip.startDate).toISOString().slice(0, 10)} ·{' '}
-                      {trip.availableSeats}/{trip.capacity} {t('seats')}
+                      {trip.startDate ? trip.startDate.slice(0, 10) : tTrips('byArrangement')} ·{' '}
+                      {trip.hasSeatLimit
+                        ? `${trip.availableSeats ?? 0}/${trip.capacity ?? 0} ${t('seats')}`
+                        : tTrips('noSeatLimit')}
                     </span>
                   </span>
                   <Icon name="arrow" size={17} className="shrink-0 text-sand-muted rtl:-scale-x-100" />

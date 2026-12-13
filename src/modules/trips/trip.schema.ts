@@ -102,8 +102,16 @@ const tripFields = {
   meetingPoint: localized(400),
   transportation: localized(600),
 
-  startDate: dateInput,
-  endDate: dateInput,
+  /*
+   * Three optional parts, each behind a switch. When a switch is on, its fields are
+   * required — checked in the service against the trip as it will be saved, so a
+   * partial update is judged correctly. When it is off, the service clears them.
+   */
+  hasFixedDates: z.boolean().default(true),
+  startDate: dateInput.nullable().default(null),
+  endDate: dateInput.nullable().default(null),
+  /** Omitted on create: on when either request date is given. */
+  hasReservationWindow: z.boolean().optional(),
   reservationStartDate: dateInput.nullable().default(null),
   reservationEndDate: dateInput.nullable().default(null),
 
@@ -112,16 +120,21 @@ const tripFields = {
     .min(0, 'The price cannot be negative')
     .max(10_000_000, 'That price looks incorrect'),
   currency: z.enum(CURRENCIES).default('EUR'),
+  hasSeatLimit: z.boolean().default(true),
   capacity: z.coerce
     .number({ error: 'Enter a capacity' })
     .int('Capacity must be a whole number')
     .min(1, 'Capacity must be at least 1')
-    .max(5000, 'Capacity must be 5000 or fewer'),
+    .max(5000, 'Capacity must be 5000 or fewer')
+    .nullable()
+    .default(null),
   availableSeats: z.coerce
     .number({ error: 'Enter the number of available seats' })
     .int('Available seats must be a whole number')
     .min(0, 'Available seats cannot be negative')
-    .max(5000),
+    .max(5000)
+    .nullable()
+    .default(null),
 
   status: z.enum(TRIP_STATUSES).default('DRAFT'),
   published: z.boolean().default(false),
@@ -143,12 +156,12 @@ const tripFields = {
  * touches only the price should not be rejected for "missing" dates.
  */
 type TripInvariants = {
-  startDate?: Date;
-  endDate?: Date;
+  startDate?: Date | null;
+  endDate?: Date | null;
   reservationStartDate?: Date | null;
   reservationEndDate?: Date | null;
-  capacity?: number;
-  availableSeats?: number;
+  capacity?: number | null;
+  availableSeats?: number | null;
   published?: boolean;
   coverImage?: unknown;
 };
@@ -177,8 +190,8 @@ function checkTripInvariants(value: TripInvariants, ctx: z.RefinementCtx): void 
   }
 
   if (
-    value.capacity !== undefined &&
-    value.availableSeats !== undefined &&
+    typeof value.capacity === 'number' &&
+    typeof value.availableSeats === 'number' &&
     value.availableSeats > value.capacity
   ) {
     ctx.addIssue({

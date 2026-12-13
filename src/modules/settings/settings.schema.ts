@@ -125,6 +125,15 @@ export const updateSettingsSchema = z.object({
       'Enter a valid email address',
     )
     .optional(),
+  notificationEmail: z
+    .string()
+    .trim()
+    .max(254)
+    .refine(
+      (value) => value === '' || z.string().email().safeParse(value).success,
+      'Enter a valid email address',
+    )
+    .optional(),
   address: localized(300).optional(),
   workingHours: localized(200).optional(),
   mapUrl: z

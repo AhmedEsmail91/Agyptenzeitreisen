@@ -41,6 +41,7 @@ Arabic/English site "Twin for Travel"; see §27 for what changed.)
 | i18n | `next-intl` 4 |
 | Auth | `scrypt` password hashing + `jose` HS256 session cookie |
 | Media | `StorageProvider` abstraction — local (dev) / Cloudinary (prod) |
+| Mail | `nodemailer` over SMTP (Node has no SMTP client) — optional, env-configured |
 
 Adding a dependency requires a reason that Next.js, React, the browser, Node's standard
 library or an existing dependency cannot satisfy.
@@ -299,6 +300,11 @@ only — a serverless deployment must use Cloudinary or another object store.
   same-origin check, a per-IP rate limit (8 per 10 minutes; a site-wide 120 when no client IP
   is reported), a honeypot field (`website`; a filled honeypot gets a fake success and nothing
   is stored), Zod validation, and the server-side availability gate (§28).
+- `GET /api/settings` is admin-only: the document holds internal values (the notification
+  address). Public pages read settings through the service, never over HTTP.
+- SMTP credentials live only in the environment (`SMTP_*`), never in the database, the code
+  or the dashboard. Notification e-mails escape every customer value; single-line fields
+  (name, phone) have whitespace collapsed so they cannot fake lines or headers.
 - Review-platform URLs are accepted only as `https` on the platform's own domain, without
   embedded credentials (`checkReviewPlatformUrl`), and rendered with
   `target="_blank" rel="noopener noreferrer"`.
@@ -315,6 +321,11 @@ only — a serverless deployment must use Cloudinary or another object store.
 
 See `.env.example` for the documented list. Validated at import time by `src/config/env.ts`,
 which throws a readable error naming the missing variable rather than failing deep in a query.
+During `next build` only (`NEXT_PHASE=phase-production-build`), missing `MONGODB_URI` /
+`AUTH_SECRET` are replaced by inert placeholders with a warning, because hosts such as Vercel
+may not expose runtime secrets to the build and no route touches them while building. The
+running server validates strictly. Never read the database or a secret at build time (no
+static pages that query data) — that would hit the placeholder.
 
 ## 19. Naming conventions
 
@@ -379,6 +390,8 @@ release. Browser end-to-end automation (Playwright) is the next step; wire it in
 6. **Status is derived, then overridden.** `deriveStatus()` computes `UPCOMING`/`ONGOING`/
    `COMPLETED` from dates; `DRAFT` and `CANCELLED` are explicit admin states that always win.
    Staff never have to shuffle trips between "past" and "upcoming" by hand.
+   A trip without fixed dates (§30) has nothing to derive from: it is `UPCOMING` until the
+   admin sets `COMPLETED` by hand.
 7. **Public pages render dynamically.** Content is admin-editable and must appear immediately
    after a save; per-request `cache()` dedupes reads within a render. No stale ISR windows.
 8. **Tailwind v4 CSS-first tokens.** The design system is declared once in `globals.css`, so
@@ -493,6 +506,45 @@ database name are unchanged on purpose, so nobody is logged out and no data is o
   empty or dead links. Both are off by default.
 
 <!-- BEGIN:nextjs-agent-rules -->
+
+## 30. Optional trip parts
+
+Three parts of a trip sit behind switches in the trip form (section "Termine & Preise").
+Price is always required.
+
+| Switch (field) | Off | On |
+| --- | --- | --- |
+| Feste Termine (`hasFixedDates`, default on) | `startDate`/`endDate` are `null`; the site shows "Termin nach Vereinbarung"; no duration; status manual (`COMPLETED` by hand) | Departure and return date required |
+| Begrenzte Plätze (`hasSeatLimit`, default on) | `capacity`/`availableSeats` are `null`; no seat count shown; never sold out; requests not checked against seats | Capacity and free seats required |
+| Anfragezeitraum (`hasReservationWindow`) | Requests accepted for as long as the trip is bookable | At least one of "requests from" / "requests until" required |
+
+- Fields of a switched-off part are disabled in the form, sent as `null`, and cleared by the
+  service, so the site never shows a stale value.
+- The "required when on" rules are enforced in `resolveOptionalParts()` (trip service) against
+  the trip *as it will be saved*, so a partial update is judged correctly. The Mongoose model
+  has no conditional `required` (it cannot see the switch inside an update query).
+- Older trips have no switch fields: they read as dates on, seats on, and the window on when
+  either window date is set. No migration is needed.
+- Sorting by date places trips without dates after the dated ones (aggregation flag in the
+  repository). The public "all trips" list shows upcoming trips soonest first, then trips by
+  arrangement, then the archive.
+
+## 31. E-mail notifications
+
+- Every new reservation request is e-mailed to the office (`reservation.notify.ts`), sent via
+  `after()` *after* the customer's response, so a slow or failing mail server never delays or
+  fails a request. Failures are logged; the request is always in the dashboard inbox.
+- **Recipient** (Settings → Reservierungseinstellungen → E-Mail-Benachrichtigung,
+  `SiteSettings.notificationEmail`): that address → the public contact e-mail → `SMTP_USER`.
+- **Sender / transport** (environment only): `SMTP_HOST`, `SMTP_PORT` (465 = TLS, 587 =
+  STARTTLS), `SMTP_USER`, `SMTP_PASS`, optional `MAIL_FROM`. Without `SMTP_HOST` mail is off and
+  the dashboard says so. Gmail needs an *app password* (Google account → Security → 2-step
+  verification → App passwords), not the normal password.
+- Reply-To is the customer's e-mail when given, so "Reply" answers the customer directly.
+- `POST /api/settings/test-email` (admin, the "Test-E-Mail senden" button) sends a marked
+  sample through the same path and reports SMTP errors.
+- The e-mail HTML uses inline hex colours from §13 — mail clients cannot read CSS variables.
+  This is the one place hex literals are allowed.
 
 # This is NOT the Next.js you know
 

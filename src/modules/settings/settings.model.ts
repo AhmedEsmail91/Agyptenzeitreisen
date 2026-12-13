@@ -36,6 +36,7 @@ export type SiteSettingsDocument = {
 
   contactPhone: string;
   contactEmail: string;
+  notificationEmail?: string;
   address: Localized;
   workingHours: Localized;
   mapUrl: string;
@@ -84,6 +85,7 @@ const settingsSchema = new Schema<SiteSettingsDocument>(
 
     contactPhone: { type: String, default: '', trim: true, maxlength: 32 },
     contactEmail: { type: String, default: '', trim: true, lowercase: true, maxlength: 254 },
+    notificationEmail: { type: String, default: '', trim: true, lowercase: true, maxlength: 254 },
     address: localizedField({ maxLength: 300 }),
     workingHours: localizedField({ maxLength: 200 }),
     mapUrl: { type: String, default: '', trim: true, maxlength: 500 },

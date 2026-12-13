@@ -39,6 +39,10 @@ const MAX_SLUG_ATTEMPTS = 50;
 export function deriveStatus(trip: Pick<Trip, 'status' | 'startDate' | 'endDate'>): TripStatus {
   if (trip.status === 'DRAFT' || trip.status === 'CANCELLED') return trip.status;
 
+  // A trip "by arrangement" has no dates to derive from: it is upcoming until the
+  // admin marks it completed.
+  if (!trip.startDate || !trip.endDate) return trip.status === 'COMPLETED' ? 'COMPLETED' : 'UPCOMING';
+
   const zone = env.SITE_TIMEZONE;
   const today = startOfDayInZone(new Date(), zone).getTime();
   const start = startOfDayInZone(new Date(trip.startDate), zone).getTime();
@@ -56,6 +60,7 @@ export function deriveStatus(trip: Pick<Trip, 'status' | 'startDate' | 'endDate'
  */
 function reservationState(trip: Trip, effectiveStatus: TripStatus): ReservationState {
   if (effectiveStatus === 'COMPLETED' || effectiveStatus === 'CANCELLED') return 'none';
+  if (!trip.hasReservationWindow) return 'none';
   if (!trip.reservationStartDate && !trip.reservationEndDate) return 'none';
 
   const zone = env.SITE_TIMEZONE;
@@ -77,7 +82,7 @@ function reservationState(trip: Trip, effectiveStatus: TripStatus): ReservationS
 function isReservationOpen(trip: Trip, effectiveStatus: TripStatus, state: ReservationState): boolean {
   if (!trip.published) return false;
   if (effectiveStatus === 'COMPLETED' || effectiveStatus === 'CANCELLED') return false;
-  if (trip.availableSeats <= 0) return false;
+  if (trip.hasSeatLimit && (trip.availableSeats ?? 0) <= 0) return false;
 
   return state === 'open' || state === 'none';
 }
@@ -89,10 +94,13 @@ export function withDerived(trip: Trip): TripWithDerived {
   return {
     ...trip,
     effectiveStatus,
-    durationDays: durationInDays(new Date(trip.startDate), new Date(trip.endDate), env.SITE_TIMEZONE),
+    durationDays:
+      trip.startDate && trip.endDate
+        ? durationInDays(new Date(trip.startDate), new Date(trip.endDate), env.SITE_TIMEZONE)
+        : null,
     reservationOpen: isReservationOpen(trip, effectiveStatus, state),
     reservationState: state,
-    soldOut: trip.availableSeats <= 0,
+    soldOut: trip.hasSeatLimit && (trip.availableSeats ?? 0) <= 0,
   };
 }
 
@@ -166,14 +174,15 @@ export async function getTripCounts(): Promise<Record<string, number>> {
 
 export async function createTrip(input: CreateTripInput): Promise<TripWithDerived> {
   const published = resolvePublishState(input.status, input.published, false);
+  const options = resolveOptionalParts(input, null);
   const slug = await resolveSlug(input.slug ?? slugFromTitle(input.title));
-  const data = toDocument(input);
+  const data = { ...toDocument(input), ...options };
 
   const trip = await repository.insertTrip({
     ...data,
     slug,
     published,
-    status: normaliseStatus(input.status, input.startDate, input.endDate, published),
+    status: normaliseStatus(input.status, options.startDate, options.endDate, published),
   });
 
   return withDerived(trip);
@@ -200,7 +209,8 @@ export async function updateTrip(id: string, input: UpdateTripInput): Promise<Tr
     });
   }
 
-  const data = toDocument(input);
+  const options = resolveOptionalParts(input, existing);
+  const data = { ...toDocument(input), ...options };
 
   // `resolvePublishState` may unpublish in response to a DRAFT status, so the flag
   // is written from the resolved value rather than straight from the request.
@@ -223,14 +233,15 @@ export async function updateTrip(id: string, input: UpdateTripInput): Promise<Tr
    */
   if (
     input.status !== undefined ||
+    input.hasFixedDates !== undefined ||
     input.startDate !== undefined ||
     input.endDate !== undefined ||
     input.published !== undefined
   ) {
     data.status = normaliseStatus(
       input.status ?? existing.status,
-      input.startDate ?? new Date(existing.startDate),
-      input.endDate ?? new Date(existing.endDate),
+      options.startDate,
+      options.endDate,
       willBePublished,
     );
   }
@@ -263,18 +274,101 @@ export async function deleteTrip(id: string): Promise<TripWithDerived> {
  */
 function normaliseStatus(
   status: TripStatus | undefined,
-  startDate: Date,
-  endDate: Date,
+  startDate: Date | null,
+  endDate: Date | null,
   published: boolean,
 ): TripStatus {
   if (status === 'CANCELLED') return status;
   if (status === 'DRAFT' && !published) return status;
+
+  // Without dates nothing can be derived, so "completed" is the admin's call.
+  if (!startDate || !endDate) return status === 'COMPLETED' ? 'COMPLETED' : 'UPCOMING';
 
   return deriveStatus({
     status: 'UPCOMING',
     startDate: startDate.toISOString(),
     endDate: endDate.toISOString(),
   });
+}
+
+type OptionalParts = Pick<
+  TripDocument,
+  | 'hasFixedDates'
+  | 'startDate'
+  | 'endDate'
+  | 'hasReservationWindow'
+  | 'reservationStartDate'
+  | 'reservationEndDate'
+  | 'hasSeatLimit'
+  | 'capacity'
+  | 'availableSeats'
+> & { startDate: Date | null; endDate: Date | null };
+
+const asDate = (value: string | null): Date | null => (value ? new Date(value) : null);
+
+/**
+ * The three optional parts of a trip — fixed dates, the request window and the seat
+ * limit — each sit behind a switch.
+ *
+ * Works on the trip as it *will be* (request merged over the stored trip), so a
+ * partial update is judged correctly: switching seats on without sending a capacity
+ * fails only if none is stored. A switch that is off clears its values, so the site
+ * never shows a stale date or seat count. Returns every field, always.
+ */
+function resolveOptionalParts(input: Partial<CreateTripInput>, existing: Trip | null): OptionalParts {
+  const pick = <T>(requested: T | undefined, stored: T): T => (requested !== undefined ? requested : stored);
+
+  const hasFixedDates = pick(input.hasFixedDates, existing?.hasFixedDates ?? true);
+  const startDate = pick(input.startDate, asDate(existing?.startDate ?? null));
+  const endDate = pick(input.endDate, asDate(existing?.endDate ?? null));
+
+  const reservationStartDate = pick(input.reservationStartDate, asDate(existing?.reservationStartDate ?? null));
+  const reservationEndDate = pick(input.reservationEndDate, asDate(existing?.reservationEndDate ?? null));
+  const hasReservationWindow = pick(
+    input.hasReservationWindow,
+    existing ? existing.hasReservationWindow : Boolean(reservationStartDate || reservationEndDate),
+  );
+
+  const hasSeatLimit = pick(input.hasSeatLimit, existing?.hasSeatLimit ?? true);
+  const capacity = pick(input.capacity, existing?.capacity ?? null);
+  const availableSeats = pick(input.availableSeats, existing?.availableSeats ?? null);
+
+  const errors: Record<string, string[]> = {};
+  if (hasFixedDates) {
+    if (!startDate) errors.startDate = ['Enter a departure date, or switch fixed dates off'];
+    if (!endDate) errors.endDate = ['Enter a return date, or switch fixed dates off'];
+    if (startDate && endDate && endDate < startDate) {
+      errors.endDate = ['The return date must be on or after the departure date'];
+    }
+  }
+  if (hasReservationWindow) {
+    if (!reservationStartDate && !reservationEndDate) {
+      errors.reservationStartDate = ['Enter when requests open or close, or switch the request window off'];
+    }
+    if (reservationStartDate && reservationEndDate && reservationEndDate < reservationStartDate) {
+      errors.reservationEndDate = ['Reservations must close on or after they open'];
+    }
+  }
+  if (hasSeatLimit) {
+    if (capacity === null) errors.capacity = ['Enter a capacity, or switch the seat limit off'];
+    if (availableSeats === null) errors.availableSeats = ['Enter the free seats, or switch the seat limit off'];
+    if (capacity !== null && availableSeats !== null && availableSeats > capacity) {
+      errors.availableSeats = ['Available seats cannot exceed the capacity'];
+    }
+  }
+  if (Object.keys(errors).length > 0) throw new ValidationError('The submitted data is invalid', errors);
+
+  return {
+    hasFixedDates,
+    startDate: hasFixedDates ? startDate : null,
+    endDate: hasFixedDates ? endDate : null,
+    hasReservationWindow,
+    reservationStartDate: hasReservationWindow ? reservationStartDate : null,
+    reservationEndDate: hasReservationWindow ? reservationEndDate : null,
+    hasSeatLimit,
+    capacity: hasSeatLimit ? capacity : null,
+    availableSeats: hasSeatLimit ? availableSeats : null,
+  };
 }
 
 /**
@@ -345,15 +439,10 @@ function toDocument(input: Partial<CreateTripInput>): Partial<TripDocument> {
   assign('coverImage', input.coverImage ?? undefined);
   assign('gallery', input.gallery);
 
-  assign('startDate', input.startDate);
-  assign('endDate', input.endDate);
-  if (input.reservationStartDate !== undefined) data.reservationStartDate = input.reservationStartDate;
-  if (input.reservationEndDate !== undefined) data.reservationEndDate = input.reservationEndDate;
+  // Dates, the request window and seats are set by `resolveOptionalParts`.
 
   assign('price', input.price);
   assign('currency', input.currency);
-  assign('capacity', input.capacity);
-  assign('availableSeats', input.availableSeats);
 
   assign('published', input.published);
   assign('featured', input.featured);

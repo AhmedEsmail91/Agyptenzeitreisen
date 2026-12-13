@@ -48,6 +48,11 @@ export type SiteSettings = {
 
   contactPhone: string;
   contactEmail: string;
+  /**
+   * Where new reservation requests are e-mailed. Internal, never shown on the site.
+   * Empty: the contact e-mail, then the mailer's own address (CLAUDE.md §31).
+   */
+  notificationEmail: string;
   address: Localized;
   workingHours: Localized;
 
@@ -91,6 +96,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
 
   contactPhone: '',
   contactEmail: '',
+  notificationEmail: '',
   address: { de: '', en: '' },
   workingHours: { de: '', en: '' },
   mapUrl: '',

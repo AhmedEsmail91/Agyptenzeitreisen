@@ -14,6 +14,12 @@ export type TripStatus = (typeof TRIP_STATUSES)[number];
 /** Statuses the admin sets directly; the rest follow from the dates. */
 export const MANUAL_TRIP_STATUSES = ['DRAFT', 'CANCELLED'] as const;
 
+/**
+ * A trip without fixed dates ("Termin nach Vereinbarung") has nothing to derive a
+ * lifecycle from, so the admin also ends it by hand with `COMPLETED`.
+ */
+export const MANUAL_UNDATED_TRIP_STATUSES = ['DRAFT', 'CANCELLED', 'COMPLETED'] as const;
+
 export const CURRENCIES = ['EUR', 'USD', 'CHF', 'EGP', 'SAR', 'AED'] as const;
 export type Currency = (typeof CURRENCIES)[number];
 
@@ -42,15 +48,24 @@ export type Trip = {
   meetingPoint: Localized;
   transportation: Localized;
 
-  startDate: string;
-  endDate: string;
+  /**
+   * `false` for a trip "by arrangement": no departure or return date. Both dates are
+   * then `null`, the site says "Termin nach Vereinbarung", and the status is manual.
+   */
+  hasFixedDates: boolean;
+  startDate: string | null;
+  endDate: string | null;
+  /** `false`: requests are accepted for as long as the trip is bookable; both dates are `null`. */
+  hasReservationWindow: boolean;
   reservationStartDate: string | null;
   reservationEndDate: string | null;
 
   price: number;
   currency: Currency;
-  capacity: number;
-  availableSeats: number;
+  /** `false`: no seat limit. Capacity and free seats are `null`, never shown and never checked. */
+  hasSeatLimit: boolean;
+  capacity: number | null;
+  availableSeats: number | null;
 
   status: TripStatus;
   published: boolean;
@@ -82,7 +97,8 @@ export type ReservationState = 'open' | 'not-yet-open' | 'closed' | 'none';
  */
 export type TripWithDerived = Trip & {
   effectiveStatus: TripStatus;
-  durationDays: number;
+  /** `null` when the trip has no fixed dates. */
+  durationDays: number | null;
   reservationOpen: boolean;
   reservationState: ReservationState;
   soldOut: boolean;

@@ -44,6 +44,18 @@ const envSchema = z
     CLOUDINARY_API_KEY: z.string().optional(),
     CLOUDINARY_API_SECRET: z.string().optional(),
     CLOUDINARY_FOLDER: z.string().default('twin-for-travel'),
+
+    /*
+     * Outgoing mail (reservation notifications). Optional: without SMTP_HOST no mail
+     * is sent and requests still land in the dashboard inbox. Gmail: smtp.gmail.com,
+     * port 465, the Gmail address as user and an *app password* (not the normal one).
+     */
+    SMTP_HOST: z.string().trim().optional(),
+    SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(465),
+    SMTP_USER: z.string().trim().optional(),
+    SMTP_PASS: z.string().optional(),
+    /** Sender shown to the recipient, e.g. `Agyptenzeitreisen <info@example.com>`. Default: SMTP_USER. */
+    MAIL_FROM: z.string().trim().optional(),
   })
   .superRefine((value, ctx) => {
     if (value.STORAGE_PROVIDER !== 'cloudinary') return;
@@ -61,8 +73,38 @@ const envSchema = z
 
 export type Env = z.infer<typeof envSchema>;
 
+/**
+ * `next build` imports every route module to collect its configuration, but no route
+ * reads the database or a secret while building — every page renders per request
+ * (CLAUDE.md §23.7). Hosts such as Vercel often do not expose runtime secrets to the
+ * build, so during the build only, missing required secrets are replaced by inert
+ * placeholders. The server process that actually serves requests runs in another
+ * phase and validates strictly, so a missing secret still fails loudly at start-up.
+ */
+const BUILD_PLACEHOLDERS: Record<string, string> = {
+  MONGODB_URI: 'mongodb://build-placeholder.invalid/unused',
+  AUTH_SECRET: 'build-placeholder-never-used-to-sign-anything-at-runtime',
+};
+
+function isBuildPhase(): boolean {
+  return process.env.NEXT_PHASE === 'phase-production-build';
+}
+
 function loadEnv(): Env {
-  const parsed = envSchema.safeParse(process.env);
+  let parsed = envSchema.safeParse(process.env);
+
+  if (!parsed.success && isBuildPhase()) {
+    const missing = Object.keys(BUILD_PLACEHOLDERS).filter((key) => !process.env[key]);
+    parsed = envSchema.safeParse({
+      ...process.env,
+      ...Object.fromEntries(missing.map((key) => [key, BUILD_PLACEHOLDERS[key]])),
+    });
+    if (parsed.success && missing.length > 0) {
+      console.warn(
+        `[env] Building without ${missing.join(', ')}. Set them in the runtime environment — the server will not start without them.`,
+      );
+    }
+  }
 
   if (!parsed.success) {
     const details = parsed.error.issues

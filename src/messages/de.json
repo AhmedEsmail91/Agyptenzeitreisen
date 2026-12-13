@@ -30,7 +30,8 @@
       "5": "Freitag",
       "6": "Samstag",
       "7": "Sonntag"
-    }
+    },
+    "byArrangement": "Termin nach Vereinbarung"
   },
   "nav": {
     "home": "Startseite",
@@ -558,7 +559,9 @@
       "errors": {
         "update": "Die Reise konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut.",
         "delete": "Die Reise konnte nicht gelöscht werden."
-      }
+      },
+      "byArrangement": "Nach Vereinbarung",
+      "noSeatLimit": "Unbegrenzt"
     },
     "tripForm": {
       "metaNew": "Neue Reise",
@@ -642,7 +645,15 @@
       "saving": "Wird gespeichert …",
       "savedNotice": "Änderungen gespeichert.",
       "errorTitle": "Die Reise wurde nicht gespeichert",
-      "genericError": "Die Reise konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+      "genericError": "Die Reise konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+      "options": {
+        "fixedDates": "Feste Termine (Abreise & Rückkehr)",
+        "fixedDatesHint": "Aus: Die Webseite zeigt „Termin nach Vereinbarung“. Die Reise bleibt „Demnächst“, bis Sie sie von Hand auf „Abgeschlossen“ setzen.",
+        "seatLimit": "Begrenzte Plätze",
+        "seatLimitHint": "Aus: Keine Platzanzahl auf der Webseite, die Reise ist nie „ausgebucht“, und Anfragen werden nicht nach Plätzen geprüft.",
+        "reservationWindow": "Anfragezeitraum",
+        "reservationWindowHint": "Aus: Anfragen sind möglich, solange die Reise buchbar ist. An: Legen Sie fest, ab wann und/oder bis wann angefragt werden kann."
+      }
     },
     "imageManager": {
       "coverTitle": "Titelbild",
@@ -736,7 +747,15 @@
         "messageHint": "Optional. Wird angezeigt, wenn keine Anfragen angenommen werden. Leer lassen für den eingebauten Text.",
         "statusNow": "Aktuell: {state}",
         "stateOpen": "Anfragen werden angenommen",
-        "stateClosed": "Anfragen werden nicht angenommen"
+        "stateClosed": "Anfragen werden nicht angenommen",
+        "notifyTitle": "E-Mail-Benachrichtigung",
+        "notifyEmail": "Benachrichtigungen senden an",
+        "notifyEmailHint": "Jede neue Reservierungsanfrage wird an diese Adresse geschickt. Sie erscheint nicht auf der Webseite. Leer lassen: die Kontakt-E-Mail wird verwendet.",
+        "notifyTest": "Test-E-Mail senden",
+        "notifyTesting": "Wird gesendet …",
+        "notifyTestSent": "Test-E-Mail an {to} gesendet. Bitte prüfen Sie Ihr Postfach (auch den Spam-Ordner).",
+        "notifyTestSaveFirst": "Speichern Sie die Einstellungen zuerst, dann senden Sie die Test-E-Mail.",
+        "notifyNotConfigured": "Der E-Mail-Versand ist auf dem Server noch nicht eingerichtet (SMTP). Anfragen erscheinen trotzdem hier im Dashboard."
       },
       "reviews": {
         "enabled": "Auf der Webseite anzeigen",

@@ -86,21 +86,29 @@ export async function TripSidebar({
         </div>
 
         <dl className="divide-y divide-sand">
-          <Row icon="calendar" label={t('startDate')}>
-            <span className="u-numeric">{format.dateTime(new Date(trip.startDate), 'long')}</span>
-          </Row>
-          <Row icon="calendar" label={t('endDate')}>
-            <span className="u-numeric">{format.dateTime(new Date(trip.endDate), 'long')}</span>
-          </Row>
-          <Row icon="clock" label={t('duration')}>
-            {tCard('duration', { count: trip.durationDays })}
-          </Row>
-          {isActive ? (
+          {trip.startDate && trip.endDate && trip.durationDays !== null ? (
+            <>
+              <Row icon="calendar" label={t('startDate')}>
+                <span className="u-numeric">{format.dateTime(new Date(trip.startDate), 'long')}</span>
+              </Row>
+              <Row icon="calendar" label={t('endDate')}>
+                <span className="u-numeric">{format.dateTime(new Date(trip.endDate), 'long')}</span>
+              </Row>
+              <Row icon="clock" label={t('duration')}>
+                {tCard('duration', { count: trip.durationDays })}
+              </Row>
+            </>
+          ) : (
+            <Row icon="calendar" label={t('schedule')}>
+              {tCommon('byArrangement')}
+            </Row>
+          )}
+          {isActive && trip.hasSeatLimit ? (
             <Row icon="users" label={t('availability')}>
               <span className="u-numeric">
                 {trip.soldOut
                   ? tCard('soldOut')
-                  : t('seatsAvailable', { available: trip.availableSeats, capacity: trip.capacity })}
+                  : t('seatsAvailable', { available: trip.availableSeats ?? 0, capacity: trip.capacity ?? 0 })}
               </span>
             </Row>
           ) : null}

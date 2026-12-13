@@ -36,12 +36,15 @@ export function SettingsForm({
   settings,
   defaultTimezone,
   acceptingNow,
+  mailConfigured,
 }: {
   settings: SiteSettings;
   /** The deployment's `SITE_TIMEZONE`, used when the timezone setting is empty. */
   defaultTimezone: string;
   /** Whether requests are accepted right now under the *saved* settings. */
   acceptingNow: boolean;
+  /** Whether the server has SMTP configured; the address field is still editable without it. */
+  mailConfigured: boolean;
 }) {
   const locale = useLocale();
   const router = useRouter();
@@ -52,6 +55,27 @@ export function SettingsForm({
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [testState, setTestState] = useState<{ pending: boolean; tone?: 'success' | 'danger'; text?: string }>({
+    pending: false,
+  });
+
+  async function sendTestEmail() {
+    if (state.notificationEmail !== settings.notificationEmail) {
+      setTestState({ pending: false, tone: 'danger', text: t('reservation.notifyTestSaveFirst') });
+      return;
+    }
+    setTestState({ pending: true });
+    try {
+      const result = await api.post<{ to: string }>('/api/settings/test-email', {});
+      setTestState({ pending: false, tone: 'success', text: t('reservation.notifyTestSent', { to: result.to }) });
+    } catch (caught) {
+      setTestState({
+        pending: false,
+        tone: 'danger',
+        text: caught instanceof ApiClientError ? caught.message : t('genericError'),
+      });
+    }
+  }
 
   const set = <K extends keyof SiteSettings>(key: K, value: SiteSettings[K]) =>
     setState((current) => ({ ...current, [key]: value }));
@@ -92,6 +116,7 @@ export function SettingsForm({
         whatsappMessage: state.whatsappMessage,
         contactPhone: state.contactPhone,
         contactEmail: state.contactEmail,
+        notificationEmail: state.notificationEmail,
         address: state.address,
         workingHours: state.workingHours,
         mapUrl: state.mapUrl,
@@ -248,6 +273,43 @@ export function SettingsForm({
             state: acceptingNow ? t('reservation.stateOpen') : t('reservation.stateClosed'),
           })}
         </p>
+
+        <div className="flex flex-col gap-3 rounded-md border border-sand bg-surface-cool p-4">
+          <h3 className="text-body-sm font-bold text-secondary">{t('reservation.notifyTitle')}</h3>
+          {!mailConfigured ? <Alert tone="warning">{t('reservation.notifyNotConfigured')}</Alert> : null}
+          <Field
+            label={t('reservation.notifyEmail')}
+            hint={t('reservation.notifyEmailHint')}
+            error={fieldErrors.notificationEmail}
+          >
+            {(props) => (
+              <Input
+                {...props}
+                type="email"
+                autoComplete="email"
+                value={state.notificationEmail}
+                onChange={(event) => set('notificationEmail', event.target.value)}
+                placeholder={state.contactEmail || 'info@…'}
+              />
+            )}
+          </Field>
+          {mailConfigured ? (
+            <div className="flex flex-col gap-2">
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={sendTestEmail}
+                disabled={testState.pending}
+                className="self-start"
+              >
+                <Icon name="mail" size={16} />
+                {testState.pending ? t('reservation.notifyTesting') : t('reservation.notifyTest')}
+              </Button>
+              {testState.text ? <Alert tone={testState.tone}>{testState.text}</Alert> : null}
+            </div>
+          ) : null}
+        </div>
 
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-2 text-caption font-semibold text-secondary">{t('reservation.mode')}</legend>

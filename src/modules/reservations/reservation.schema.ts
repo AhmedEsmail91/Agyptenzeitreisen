@@ -33,6 +33,8 @@ const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 export const MAX_TRAVELLERS = 50;
 
+const singleLine = (value: string) => value.replace(/\s+/g, ' ').trim();
+
 export const createReservationSchema = z.object({
   tripSlug: z
     .string()
@@ -42,12 +44,21 @@ export const createReservationSchema = z.object({
     .refine((value) => value === '' || SLUG_PATTERN.test(value), key('invalidTrip'))
     .default(''),
 
-  name: z.string().trim().min(2, key('required')).max(120, key('tooLong')),
+  // Single-line fields: line breaks and tabs are collapsed, so a name can never fake
+  // extra lines in the notification e-mail.
+  name: z
+    .string()
+    .transform(singleLine)
+    .pipe(z.string().min(2, key('required')).max(120, key('tooLong'))),
   phone: z
     .string()
-    .trim()
-    .min(1, key('required'))
-    .refine((value) => PHONE_PATTERN.test(value) && value.replace(/\D/g, '').length >= 6, key('invalidPhone')),
+    .transform(singleLine)
+    .pipe(
+      z
+        .string()
+        .min(1, key('required'))
+        .refine((value) => PHONE_PATTERN.test(value) && value.replace(/\D/g, '').length >= 6, key('invalidPhone')),
+    ),
   email: z
     .string()
     .trim()

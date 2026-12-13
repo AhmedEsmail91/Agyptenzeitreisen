@@ -40,7 +40,10 @@ export async function EnquiryPageBody({
 
   const tripTitle = trip ? pickLocale(trip.title, locale) : '';
   const tripBookable = trip ? trip.reservationOpen : true;
-  const maxTravellers = trip ? Math.max(1, Math.min(MAX_TRAVELLERS, trip.availableSeats)) : MAX_TRAVELLERS;
+  const maxTravellers =
+    trip && trip.hasSeatLimit
+      ? Math.max(1, Math.min(MAX_TRAVELLERS, trip.availableSeats ?? MAX_TRAVELLERS))
+      : MAX_TRAVELLERS;
   const phone = settings.contactPhone;
   const whatsapp = settings.whatsappNumber;
 
@@ -87,7 +90,9 @@ export async function EnquiryPageBody({
                       <Icon name="calendar" size={20} className="mt-1 shrink-0 text-primary-dark" />
                       <span className="u-numeric">
                         <span className="sr-only">{tDetail('schedule')}: </span>
-                        {format.dateTime(new Date(trip.startDate), 'long')} – {format.dateTime(new Date(trip.endDate), 'long')}
+                        {trip.startDate && trip.endDate
+                          ? `${format.dateTime(new Date(trip.startDate), 'long')} – ${format.dateTime(new Date(trip.endDate), 'long')}`
+                          : tCommon('byArrangement')}
                       </span>
                     </p>
                     {trip.price > 0 ? (

@@ -75,6 +75,11 @@ export function TripTable({ initialTrips }: { initialTrips: TripWithDerived[] })
       if (sortKey === 'title') {
         return (a.title.de || a.title.en).localeCompare(b.title.de || b.title.en) * direction;
       }
+      // Trips by arrangement have no date; they sort after the dated ones either way.
+      if (!a.startDate || !b.startDate) {
+        if (a.startDate === b.startDate) return 0;
+        return a.startDate ? -1 : 1;
+      }
       return (new Date(a.startDate).getTime() - new Date(b.startDate).getTime()) * direction;
     });
   }, [trips, search, status, visibility, sortKey, sortAsc]);
@@ -273,7 +278,7 @@ export function TripTable({ initialTrips }: { initialTrips: TripWithDerived[] })
                     </td>
 
                     <td className="u-numeric px-4 py-3 text-ink-soft">
-                      {trip.startDate.slice(0, 10)}
+                      {trip.startDate ? trip.startDate.slice(0, 10) : t('byArrangement')}
                     </td>
 
                     <td className="u-numeric px-4 py-3 font-semibold text-secondary">
@@ -281,7 +286,7 @@ export function TripTable({ initialTrips }: { initialTrips: TripWithDerived[] })
                     </td>
 
                     <td className="u-numeric px-4 py-3 text-ink-soft">
-                      {trip.availableSeats}/{trip.capacity}
+                      {trip.hasSeatLimit ? `${trip.availableSeats ?? 0}/${trip.capacity ?? 0}` : t('noSeatLimit')}
                     </td>
 
                     <td className="px-4 py-3">
