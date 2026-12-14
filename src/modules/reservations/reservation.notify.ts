@@ -65,26 +65,26 @@ function buildMessage(reservation: ReservationRequest) {
 
   const telHref = `tel:${reservation.phone.replace(/[^\d+]/g, '')}`;
   const html = `<!doctype html>
-<html lang="de"><body style="margin:0;padding:24px;background:#f9f5f1;font-family:Arial,Helvetica,sans-serif;color:#1c2538">
-  <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e3dbd3;border-radius:8px;overflow:hidden">
-    <div style="background:#243556;color:#fbf1e6;padding:16px 24px;font-size:18px;font-weight:bold">Neue Reservierungsanfrage</div>
+<html lang="de"><body style="margin:0;padding:24px;background:#faf7f5;font-family:Arial,Helvetica,sans-serif;color:#0c1631">
+  <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e6e1e2;border-radius:8px;overflow:hidden">
+    <div style="background:#042370;color:#fff4ec;padding:16px 24px;font-size:18px;font-weight:bold">Neue Reservierungsanfrage</div>
     <div style="padding:24px">
       <table style="border-collapse:collapse;width:100%;font-size:16px">
         ${rows
           .map(
             ([label, value]) =>
-              `<tr><td style="padding:6px 12px 6px 0;color:#4d4a55;white-space:nowrap;vertical-align:top">${escapeHtml(label)}</td><td style="padding:6px 0;font-weight:bold">${
+              `<tr><td style="padding:6px 12px 6px 0;color:#4a4d5f;white-space:nowrap;vertical-align:top">${escapeHtml(label)}</td><td style="padding:6px 0;font-weight:bold">${
                 label === 'Telefon'
-                  ? `<a href="${escapeHtml(telHref)}" style="color:#243556">${escapeHtml(value)}</a>`
+                  ? `<a href="${escapeHtml(telHref)}" style="color:#042370">${escapeHtml(value)}</a>`
                   : escapeHtml(value)
               }</td></tr>`,
           )
           .join('\n        ')}
       </table>
-      <p style="margin:20px 0 6px;color:#4d4a55">Nachricht</p>
+      <p style="margin:20px 0 6px;color:#4a4d5f">Nachricht</p>
       <p style="margin:0;white-space:pre-line;font-size:16px">${escapeHtml(reservation.message || '—')}</p>
       <p style="margin:28px 0 0">
-        <a href="${escapeHtml(inboxUrl)}" style="display:inline-block;background:#b1652a;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:6px">Im Dashboard öffnen</a>
+        <a href="${escapeHtml(inboxUrl)}" style="display:inline-block;background:#fe5b02;color:#042370;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:6px">Im Dashboard öffnen</a>
       </p>
       ${reservation.email ? '' : '<p style="margin:16px 0 0;color:#8a5a1f">Der Kunde hat keine E-Mail-Adresse angegeben – bitte telefonisch melden.</p>'}
     </div>

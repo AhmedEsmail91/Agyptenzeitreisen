@@ -4,7 +4,8 @@ import { cn } from '@/lib/utils/cn';
 
 /**
  * Variants map to roles, not to abstract colours:
- * `primary` is the main call to action (copper, white bold text),
+ * `primary` is the main call to action (orange with bold navy text — white on this
+ * orange would only reach 3.1:1, navy reaches 4.5:1 at every size),
  * `secondary` the deep-blue secondary action, `outline` and `ghost` the quiet ones,
  * `onDark` the version used on secondary-blue surfaces.
  *
@@ -19,7 +20,8 @@ const BASE =
   'focus-visible:outline-3 focus-visible:outline-offset-3';
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-primary font-bold text-white shadow-hairline hover:bg-primary-dark focus-visible:outline-secondary',
+  primary:
+    'bg-primary font-bold text-secondary shadow-hairline hover:bg-primary-light focus-visible:outline-secondary',
   secondary: 'bg-secondary text-white hover:bg-secondary-light focus-visible:outline-primary',
   outline:
     'border-2 border-secondary bg-surface text-secondary hover:bg-secondary hover:text-white focus-visible:outline-primary',
@@ -68,8 +70,6 @@ export function Button<T extends ElementType = 'button'>({
         BASE,
         VARIANTS[variant],
         SIZES[size],
-        // Small copper buttons fall under the large-text size, so they use the deeper copper.
-        variant === 'primary' && size === 'sm' && 'bg-primary-dark',
         fullWidth && 'w-full',
         className,
       )}

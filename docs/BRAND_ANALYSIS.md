@@ -15,15 +15,17 @@ were attached), so the design follows the written brief.
 
 **Palette.** Two brand colours chosen by the company, used as a pair:
 
-- **Primary copper `#b1652a`** — action: reservation buttons, the 4px rule under the header and
-  page titles, accents. White bold text at ≥ 20px on it meets WCAG AA large-text contrast
-  (4.4:1); smaller copper text and small buttons use `primary-dark #8e4c1d` (6.6:1).
-- **Secondary night blue `#243556`** — structure: headings, secondary buttons, the contact band,
-  the admin sidebar (12.2:1 on white).
-- **Blends.** Every neutral is mixed from the two so they read as one family: a blue-black body
-  text (`#1c2538`), a blue/copper grey for secondary text (`#4d4a55`), and two band tints,
-  copper-warm `#f6ebe0` and blue-cool `#eef1f6`, alternated down the homepage. On the blue band,
-  copper turns light (`#e8a96c`) and text turns copper-tinted cream (`#fbf1e6`).
+- **Primary orange `#fe5b02`** — action: reservation buttons, the 4px rule under the header and
+  page titles, accents. It is too light for white text (3.1:1), so buttons carry bold navy text
+  (4.5:1, AA at every size); orange text on light surfaces uses `primary-dark #b83f00` (5.6:1).
+- **Secondary navy `#042370`** — structure: headings, secondary buttons, the contact band, the
+  admin sidebar (14.2:1 on white).
+- **Blends.** Every neutral is mixed from the two so they read as one family: a navy-black body
+  text (`#0c1631`), a blue-grey for secondary text (`#4a4d5f`), and two band tints, orange-warm
+  `#fff1e7` and navy-cool `#eef2fb`, alternated down the homepage. On the navy band, orange
+  turns light (`#ff9a5f`) and text turns cream (`#fff4ec`).
+- Both colours are taken from the company's logo (orange eyes, navy ankh). The earlier copper /
+  night-blue palette was replaced in Phase 19.
 
 Full token table: CLAUDE.md §13.
 
@@ -37,7 +39,7 @@ forms ask only for name, phone, number of travellers and consent, with every err
 under its field.
 
 **Logo.** The company's own logo (two Eyes of Horus around an ankh, "Ägypten Zeitreisen"
-beneath) was redrawn as SVG from its business card and recoloured to night blue and copper; the
+beneath) was redrawn as SVG in its own orange and navy; the
 previous brand's `logo.png` is not shown. See CLAUDE.md §33 and `public/brand/README.md`.
 
 **Trust without invention.** Review platforms appear only as links to the company's real

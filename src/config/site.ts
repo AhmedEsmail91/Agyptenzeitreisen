@@ -11,7 +11,7 @@
 export type LogoAsset = {
   /** File for light backgrounds. */
   src: string;
-  /** The same artwork in cream and light copper, for night-blue backgrounds. */
+  /** The same artwork recoloured for navy backgrounds. */
   srcOnDark: string;
   /** Intrinsic size of the file; the box keeps this ratio and is never stretched. */
   width: number;
@@ -23,6 +23,8 @@ export type BrandLogo = {
   mark: LogoAsset;
   /** The full logo with the lettering, where it is shown large enough to read. */
   full: LogoAsset;
+  /** The same lockup with smaller symbols and relatively larger lettering, for the header. */
+  compact: LogoAsset;
   /** A PNG of the full logo, for consumers that need a raster image (structured data, e-mail). */
   raster: string;
 };
@@ -47,6 +49,12 @@ export const SITE = {
       srcOnDark: '/brand/agyptenzeitreisen-logo-light.svg',
       width: 504,
       height: 225,
+    },
+    compact: {
+      src: '/brand/agyptenzeitreisen-logo-compact.svg',
+      srcOnDark: '/brand/agyptenzeitreisen-logo-compact-light.svg',
+      width: 501,
+      height: 168,
     },
     raster: '/brand/agyptenzeitreisen-logo.png',
   } as BrandLogo | null,

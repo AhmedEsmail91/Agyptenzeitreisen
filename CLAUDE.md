@@ -216,44 +216,51 @@ Tokens live in `src/app/globals.css` under `@theme`. Consume them as Tailwind ut
 (`bg-secondary`, `text-primary-dark`, `rounded-lg`, `shadow-card`). Never paste a hex literal
 into a component. Background in `docs/BRAND_ANALYSIS.md`.
 
-- Public site: bright and white. Light bands alternate between a copper-warm tint
-  (`surface-warm`) and a blue-cool tint (`surface-cool`); the night-blue `secondary` is used for
-  the closing contact band and headings; a 4px copper rule runs under the header and page titles.
+- Public site: bright and white. Light bands alternate between an orange-warm tint
+  (`surface-warm`) and a navy-cool tint (`surface-cool`); the navy `secondary` is used for the
+  closing contact band and headings; a 4px orange rule runs under the header and page titles.
+- Header: the compact logo (name under the symbols) with the slogan from Settings under it
+  (fallback `common.brandTagline`, at most two lines), five links and a small "Jetzt anfragen"
+  button. The full navigation shows from 1024px (`lg`); below that, the drawer.
 - Accessibility for older visitors: body text 18px, nothing a visitor must read below 15px,
   controls at least 44px tall (public form controls 56px), 3px focus outline, every field with
   a visible label, errors written out in full.
-- Admin: night-blue sidebar, white page, copper active states, white data surfaces.
+- Admin: navy sidebar, white page, orange active states, white data surfaces.
 - Motion: 150ms `ease-out` for feedback, 400ms `cubic-bezier(.16,1,.3,1)` for entrances.
   Everything respects `prefers-reduced-motion`.
 
 ## 13. Brand colours
 
-Two brand colours, used together: **primary copper `#b1652a`** for action and **secondary night
-blue `#243556`** for structure. Every neutral is blended from the two.
+Two brand colours, used together as in the logo: **primary orange `#fe5b02`** for action and
+**secondary navy `#042370`** for structure. Every neutral is blended from the two.
+
+The orange is bright: white text on it reaches only 3.1:1, so **text on orange is navy**
+(4.5:1, AA at every size) and orange *text* on light surfaces uses `primary-dark`.
 
 | Token | Hex | Role |
 | --- | --- | --- |
-| `primary` | `#b1652a` | Main call to action (button background, bold ≥ 20px white text), accents |
-| `primary-dark` | `#8e4c1d` | Hover; copper text on light surfaces (6.6:1); small copper buttons |
-| `primary-light` | `#e8a96c` | Copper text/icons on `secondary` only |
-| `primary-muted` | `#cf9566` | Decoration only — rules, frames, icons |
-| `secondary` | `#243556` | Headings, secondary buttons, dark bands (12.2:1 on white) |
-| `secondary-light` | `#34497a` | Hover, raised dark surfaces |
-| `secondary-dark` | `#18243c` | Deepest overlays |
-| `cream` | `#fbf1e6` | Text on `secondary` |
-| `sand` | `#e3dbd3` | Borders, dividers |
-| `sand-muted` | `#8a8489` | Hairlines, non-essential icons |
-| `ink` | `#1c2538` | Body text (15.3:1) |
-| `ink-soft` | `#4d4a55` | Secondary text (8.7:1) |
+| `primary` | `#fe5b02` | Main call to action (button background with bold navy text), rules, accents |
+| `primary-dark` | `#b83f00` | Orange text and icons on light surfaces (5.6:1 on white) |
+| `primary-light` | `#ff9a5f` | Orange text/icons on `secondary` (6.8:1); hover of the orange button |
+| `primary-muted` | `#f9a46f` | Decoration only — rules, frames, icons |
+| `secondary` | `#042370` | Headings, secondary buttons, dark bands, text on orange (14.2:1 on white) |
+| `secondary-light` | `#163a94` | Hover, raised dark surfaces |
+| `secondary-dark` | `#021a54` | Deepest overlays |
+| `cream` | `#fff4ec` | Text on `secondary` (13.1:1) |
+| `sand` | `#e6e1e2` | Borders, dividers |
+| `sand-muted` | `#858292` | Hairlines, non-essential icons |
+| `ink` | `#0c1631` | Body text (17.9:1) |
+| `ink-soft` | `#4a4d5f` | Secondary text (8.3:1) |
 | `page` / `surface` | `#ffffff` | Page and cards |
-| `surface-sunk` | `#f9f5f1` | Inputs, quiet bands |
-| `surface-warm` | `#f6ebe0` | Copper-tinted band |
-| `surface-cool` | `#eef1f6` | Blue-tinted band |
+| `surface-sunk` | `#faf7f5` | Inputs, quiet bands |
+| `surface-warm` | `#fff1e7` | Orange-tinted band |
+| `surface-cool` | `#eef2fb` | Navy-tinted band |
 | `success` / `warning` / `danger` | `#2f6d4f` / `#8a5a1f` / `#a23b2c` | Status |
 
-Button variants follow the same names: `primary` (copper CTA), `secondary` (night blue),
-`outline`, `ghost`, `onDark`, `danger`. Do not introduce hues outside this table. No
-purple/neon gradients, no glassmorphism.
+Button variants follow the same names: `primary` (orange CTA, navy text, lighter orange on
+hover), `secondary` (navy), `outline`, `ghost`, `onDark`, `danger`. Do not introduce hues
+outside this table. Never put white text on `primary`. No purple/neon gradients, no
+glassmorphism.
 
 ## 14. Component conventions
 
@@ -566,16 +573,18 @@ Price is always required.
 ## 33. Logo
 
 - Files in `public/brand/` (details in its README): `agyptenzeitreisen-logo.svg` (full logo with
-  lettering), `agyptenzeitreisen-mark.svg` (eyes and ankh only), each with a `-light` variant
-  for night-blue surfaces, and `agyptenzeitreisen-logo.png` (2000 px raster for JSON-LD and
-  e-mail). Configured in `SITE.logo` (`src/config/site.ts`); `src/app/icon.svg` is the ankh.
-- The logo was redrawn as a vector from the company's business card and recoloured to §13:
-  eyes and "ÄGYPTEN" in `secondary`, ankh and "ZEITREISEN" in `primary` (on dark: `cream` and
-  `primary-light`). The lettering is set in Cinzel and converted to outlines.
-- `<Logo variant="mark">` (default) is used small, always beside the company name in type
-  (header, mobile menu, admin) — the full logo's lettering would be unreadably small there.
-  `variant="full"` is used where it is large: footer, about page, hero fallback. Pass
-  `onDark` on `secondary` surfaces and `decorative` when the name is written beside it.
+  lettering), `agyptenzeitreisen-logo-compact.svg` (the same with smaller symbols, for the
+  header), `agyptenzeitreisen-mark.svg` (eyes and ankh only), each with a `-light` variant for
+  navy surfaces, and `agyptenzeitreisen-logo.png` (2000 px raster for JSON-LD and e-mail).
+  Configured in `SITE.logo` (`src/config/site.ts`); `src/app/icon.svg` is the orange ankh on navy.
+- Redrawn as a vector following the company's reference artwork: orange eyes, a navy ankh,
+  "ÄGYPTEN" in navy and "ZEITREISEN" in orange (on navy: the ankh and "ÄGYPTEN" turn `cream`).
+  The lettering is Cinzel Bold converted to outlines.
+- `<Logo>` variants: `compact` in the header and the mobile menu (the name under the symbols,
+  large enough to read); `full` where it is shown large (footer, about page, hero fallback);
+  `mark` (default) in tight spots on navy (admin sidebar, login), beside the name in type.
+  Pass `onDark` on `secondary` surfaces, `decorative` when the name is written beside it, and
+  `sizeClassName` (e.g. `h-12 w-auto sm:h-14`) for a height that changes by breakpoint.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

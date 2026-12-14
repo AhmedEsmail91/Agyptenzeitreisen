@@ -240,7 +240,7 @@ locale-correct.
 
 ## PHASE 12 — Bright redesign for older travellers — `DONE`
 
-- [x] Palette: primary copper `#b1652a` + secondary night blue `#243556`, blended neutrals
+- [x] Palette: primary copper `#b1652a` + secondary night blue `#243556`, blended neutrals (replaced by orange and navy in Phase 19)
 - [x] 18px body text, larger controls (≥ 44px; form fields 56px), 3px focus outline
 - [x] White header with phone and language switch, visible "Jetzt anfragen" button
 - [x] Split hero, "So reservieren Sie Ihre Reise" steps, trust section, readable trip cards
@@ -303,6 +303,21 @@ locale-correct.
 - [x] Verified in a browser on a preview page (carousel buttons, arrow keys, captions, 1440 and
       390 px; cards with portrait/panorama/small photos; admin advice; login logo)
 - [ ] Verify the header, footer, homepage and trip page against a running MongoDB
+
+## PHASE 19 — Orange and navy palette, header — `DONE`
+
+- [x] Palette changed to the logo's orange `#fe5b02` and navy `#042370`; tints, neutrals,
+      shadows, scrim and the notification e-mail re-derived (CLAUDE.md §13)
+- [x] Orange buttons carry navy text (white on this orange is only 3.1:1)
+- [x] Logo recoloured after the reference artwork (orange eyes, navy ankh, bold lettering);
+      compact header lockup; favicon re-made
+- [x] Header: logo with the name under it, slogan from Settings under that, compact enquiry
+      button; full navigation from 1024px instead of 1280px
+- [x] Fixed: the header enquiry button was never hidden on phones and pushed the menu button
+      off-screen at 390px
+- [x] Verified in a browser on a preview page at 390, 1024, 1280 and 1440px (no overflow, long
+      slogan clamps to two lines); typecheck, lint, tests, build
+- [ ] Verify against a running MongoDB with the real settings
 
 ---
 

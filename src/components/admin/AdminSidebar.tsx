@@ -13,7 +13,7 @@ import type { Locale } from '@/i18n/routing';
 import { cn } from '@/lib/utils/cn';
 
 /**
- * Night-blue sidebar, copper active state (CLAUDE.md §12). Collapses to a slide-in drawer
+ * Navy sidebar, orange active state (CLAUDE.md §12). Collapses to a slide-in drawer
  * below `lg`, driven by the header's menu button through a shared `open` state.
  */
 export function AdminSidebar({ adminName, locale }: { adminName: string; locale: Locale }) {

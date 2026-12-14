@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils/cn';
 
 /**
  * The offer sheet's card: white surface, hairline sand border, warm low shadow.
- * `accent` adds the inset copper frame used for emphasised rows.
+ * `accent` adds the inset orange frame used for emphasised rows.
  */
 export function Card({
   children,
