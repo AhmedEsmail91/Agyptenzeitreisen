@@ -9,7 +9,7 @@ import '../globals.css';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { FloatingContact } from '@/components/social/FloatingContact';
-import { APP_URL, SITE } from '@/config/site';
+import { CANONICAL_ORIGIN, SITE } from '@/config/site';
 import { LOCALES, LOCALE_DIRECTION, LOCALE_TAG, routing, type Locale } from '@/i18n/routing';
 import { buildAlternates } from '@/lib/seo/metadata';
 import { pickLocale } from '@/lib/utils/localized';
@@ -74,7 +74,8 @@ export async function generateMetadata({
   const description = pickLocale(settings.seoDescription, locale) || t('description');
 
   return {
-    metadataBase: new URL(APP_URL),
+    // Relative metadata URLs (the Open Graph image) resolve on the official domain.
+    metadataBase: new URL(CANONICAL_ORIGIN),
     title: { default: title, template: `%s — ${companyName}` },
     description,
     applicationName: companyName,
@@ -85,7 +86,6 @@ export async function generateMetadata({
       locale: LOCALE_TAG[locale],
       title,
       description,
-      url: `/${locale}`,
       alternateLocale: LOCALES.filter((entry) => entry !== locale).map((entry) => LOCALE_TAG[entry]),
       images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: companyName }],
     },

@@ -1,5 +1,6 @@
-import { APP_URL, SITE } from '@/config/site';
+import { SITE } from '@/config/site';
 import type { Locale } from '@/i18n/routing';
+import { absoluteUrl, canonicalUrl } from '@/lib/seo/metadata';
 import { pickLocale } from '@/lib/utils/localized';
 import type { SiteSettings } from '@/modules/settings/settings.types';
 import type { TripWithDerived } from '@/modules/trips/trip.types';
@@ -33,8 +34,8 @@ export function TravelAgencyJsonLd({
         '@type': 'TravelAgency',
         name,
         description: pickLocale(settings.about, locale) || undefined,
-        url: `${APP_URL}/${locale}`,
-        logo: `${APP_URL}${SITE.logo ? SITE.logo.raster : '/icon.svg'}`,
+        url: canonicalUrl('/', locale),
+        logo: absoluteUrl(SITE.logo ? SITE.logo.raster : '/icon.svg'),
         ...(settings.contactEmail ? { email: settings.contactEmail } : {}),
         ...(settings.contactPhone || settings.whatsappNumber
           ? { telephone: settings.contactPhone || settings.whatsappNumber }
@@ -71,7 +72,8 @@ export function TouristTripJsonLd({
         '@type': 'TouristTrip',
         name,
         description: pickLocale(trip.shortDescription, locale) || pickLocale(trip.description, locale),
-        url: `${APP_URL}/${locale}/trips/${trip.slug}`,
+        // Localised path: German trips live at /de/reisen/<slug>, not /de/trips/<slug>.
+        url: canonicalUrl({ pathname: '/trips/[slug]', params: { slug: trip.slug } }, locale),
         ...(trip.coverImage ? { image: trip.coverImage.url } : {}),
         ...(pickLocale(trip.destination, locale)
           ? {

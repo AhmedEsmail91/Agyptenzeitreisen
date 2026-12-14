@@ -5,7 +5,7 @@ import { cache } from 'react';
 import { env } from '@/config/env';
 import { ConflictError, NotFoundError, ValidationError } from '@/lib/http/errors';
 import { durationInDays, startOfDayInZone } from '@/lib/utils/dates';
-import { nextSlugCandidate, slugFromTitle, slugify } from '@/lib/utils/slug';
+import { SLUG_PATTERN, nextSlugCandidate, slugFromTitle, slugify } from '@/lib/utils/slug';
 import type { TripDocument } from './trip.model';
 import * as repository from './trip.repository';
 import type { CreateTripInput, UpdateTripInput } from './trip.schema';
@@ -136,6 +136,26 @@ export const listPublishedTrips = cache(
     return result.items.filter((trip) => trip.effectiveStatus !== 'DRAFT');
   },
 );
+
+/**
+ * Whether a trip's page should be offered to search engines. A cancelled trip keeps
+ * its page (people may have the link) but is not advertised. Drafts and unpublished
+ * trips are already unreachable (`getPublishedTripBySlug` returns null for them).
+ */
+export function isIndexableTrip(trip: TripWithDerived): boolean {
+  return (
+    trip.published &&
+    trip.effectiveStatus !== 'DRAFT' &&
+    trip.effectiveStatus !== 'CANCELLED' &&
+    SLUG_PATTERN.test(trip.slug)
+  );
+}
+
+/** Every trip that belongs in sitemap.xml. */
+export const listIndexableTrips = cache(async (): Promise<TripWithDerived[]> => {
+  const trips = await listPublishedTrips({ pageSize: 500, sortBy: 'startDate', sortDirection: 'desc' });
+  return trips.filter(isIndexableTrip);
+});
 
 export const listUpcomingTrips = cache(async (limit = 6): Promise<TripWithDerived[]> =>
   listPublishedTrips({

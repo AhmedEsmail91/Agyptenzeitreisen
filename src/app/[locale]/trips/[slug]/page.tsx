@@ -19,7 +19,7 @@ import type { Locale } from '@/i18n/routing';
 import { buildAlternates } from '@/lib/seo/metadata';
 import { isLocalizedEmpty, pickLocale, pickLocaleList } from '@/lib/utils/localized';
 import { getReservationAvailability } from '@/modules/settings/settings.service';
-import { getPublishedTripBySlug, listUpcomingTrips } from '@/modules/trips/trip.service';
+import { getPublishedTripBySlug, isIndexableTrip, listUpcomingTrips } from '@/modules/trips/trip.service';
 
 export const dynamic = 'force-dynamic';
 
@@ -44,6 +44,8 @@ export async function generateMetadata({ params }: TripPageProps): Promise<Metad
     title,
     description,
     alternates: buildAlternates({ pathname: '/trips/[slug]', params: { slug: trip.slug } }, locale),
+    // Same rule as the sitemap: a cancelled trip stays reachable but is not indexed.
+    ...(isIndexableTrip(trip) ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       type: 'article',
       title,
