@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils/cn';
  *
  * `usePathname` returns the internal route key (`/trips/[slug]`), and the current
  * dynamic params come from `useParams`, so the same page is re-resolved under the
- * other language's URL (`/de/reisen/x` ⇄ `/en/trips/x`). The query string is carried
+ * other language's URL (`/reisen/x` ⇄ `/en/trips/x`). The query string is carried
  * across so an active trip filter survives the switch.
  *
  * Both languages are written out in full — "Deutsch" / "English" — rather than as

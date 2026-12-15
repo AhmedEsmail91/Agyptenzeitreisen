@@ -4,7 +4,7 @@ import { CANONICAL_ORIGIN } from '@/config/site';
 import { getPathname, type AppHref } from '@/i18n/navigation';
 import { LOCALES, routing, type Locale } from '@/i18n/routing';
 
-/** The visible, locale-prefixed path of a route, e.g. `/de/reisen/nil-kreuzfahrt`. */
+/** The visible path of a route: `/reisen/nil-kreuzfahrt` (German), `/en/trips/nil-kreuzfahrt`. */
 export function localizedPath(href: AppHref, locale: Locale): string {
   return getPathname({ href, locale });
 }
@@ -16,7 +16,7 @@ export function absoluteUrl(path: string): string {
 
 /**
  * The canonical, absolute URL of a route in one language, e.g.
- * `https://agyptenzeitreisen.de/de/reisen/nil-kreuzfahrt`. The single builder used by
+ * `https://agyptenzeitreisen.de/reisen/nil-kreuzfahrt`. The single builder used by
  * canonical tags, hreflang alternates, the sitemap and JSON-LD.
  */
 export function canonicalUrl(href: AppHref, locale: Locale): string {
@@ -28,7 +28,7 @@ export function canonicalUrl(href: AppHref, locale: Locale): string {
  *
  * Every public page needs both: the canonical so the two languages aren't treated
  * as duplicates, and the alternates so a search engine can offer the right one.
- * Because German and English URLs differ (`/de/reisen` vs `/en/trips`), the
+ * Because German and English URLs differ (`/reisen` vs `/en/trips`), the
  * alternates are resolved per locale rather than by swapping the prefix.
  * `x-default` points at German, the default locale. All URLs are absolute on the official
  * production domain (`CANONICAL_ORIGIN`), never the deployment's own address.

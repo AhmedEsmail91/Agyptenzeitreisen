@@ -72,7 +72,7 @@ export function TouristTripJsonLd({
         '@type': 'TouristTrip',
         name,
         description: pickLocale(trip.shortDescription, locale) || pickLocale(trip.description, locale),
-        // Localised path: German trips live at /de/reisen/<slug>, not /de/trips/<slug>.
+        // Localised path: German trips live at /reisen/<slug>, English at /en/trips/<slug>.
         url: canonicalUrl({ pathname: '/trips/[slug]', params: { slug: trip.slug } }, locale),
         ...(trip.coverImage ? { image: trip.coverImage.url } : {}),
         ...(pickLocale(trip.destination, locale)

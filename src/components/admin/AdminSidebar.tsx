@@ -105,7 +105,7 @@ export function AdminSidebar({ adminName, locale }: { adminName: string; locale:
 
         <div className="border-t border-secondary-light p-3">
           <a
-            href="/de"
+            href="/"
             target="_blank"
             rel="noopener noreferrer"
             className="mb-3 flex items-center gap-2.5 rounded-md px-3 py-2 text-body-sm font-semibold text-cream/75 hover:bg-cream/8 hover:text-cream"

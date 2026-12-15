@@ -3,6 +3,7 @@ import 'server-only';
 import { env } from '@/config/env';
 import { AppError } from '@/lib/http/errors';
 import { isMailConfigured, mailboxOfSender, sendMail } from '@/lib/mail/mailer';
+import { canonicalUrl } from '@/lib/seo/metadata';
 import { getSiteSettingsForAdmin } from '@/modules/settings/settings.service';
 import type { ReservationRequest } from './reservation.types';
 
@@ -36,7 +37,9 @@ const LANGUAGE_NAME: Record<ReservationRequest['locale'], string> = { de: 'Deuts
 function buildMessage(reservation: ReservationRequest) {
   const tripLabel = reservation.tripTitle || 'Allgemeine Anfrage';
   const inboxUrl = `${APP_URL}/admin/reservations?status=NEW`;
-  const tripUrl = reservation.tripSlug ? `${APP_URL}/de/reisen/${reservation.tripSlug}` : '';
+  const tripUrl = reservation.tripSlug
+    ? canonicalUrl({ pathname: '/trips/[slug]', params: { slug: reservation.tripSlug } }, 'de')
+    : '';
 
   const rows: [string, string][] = [
     ['Reise', tripLabel],
