@@ -47,13 +47,18 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
-      { source: '/ar', destination: '/de', permanent: true },
-      { source: '/ar/trips', destination: '/de/reisen', permanent: true },
-      { source: '/ar/trips/:slug', destination: '/de/reisen/:slug', permanent: true },
-      { source: '/ar/previous-trips', destination: '/de/vergangene-reisen', permanent: true },
-      { source: '/ar/about', destination: '/de/ueber-uns', permanent: true },
-      { source: '/ar/contact', destination: '/de/kontakt', permanent: true },
-      { source: '/ar/:path*', destination: '/de', permanent: true },
+      // German moved from /de/... to the root: keep every indexed /de URL working.
+      { source: '/de', destination: '/', permanent: true },
+      { source: '/de/:path*', destination: '/:path*', permanent: true },
+
+      // The retired Arabic site, straight to the German pages (one hop, not two).
+      { source: '/ar', destination: '/', permanent: true },
+      { source: '/ar/trips', destination: '/reisen', permanent: true },
+      { source: '/ar/trips/:slug', destination: '/reisen/:slug', permanent: true },
+      { source: '/ar/previous-trips', destination: '/vergangene-reisen', permanent: true },
+      { source: '/ar/about', destination: '/ueber-uns', permanent: true },
+      { source: '/ar/contact', destination: '/kontakt', permanent: true },
+      { source: '/ar/:path*', destination: '/', permanent: true },
     ];
   },
 

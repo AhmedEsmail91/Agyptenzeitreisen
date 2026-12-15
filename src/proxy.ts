@@ -17,8 +17,8 @@ const intlProxy = createMiddleware(routing);
  *    admin page and every admin route handler. Middleware is never the authority.
  *    See CLAUDE.md §9.
  *
- * 2. Everything else — locale routing. `/` redirects to `/de`, and the German
- *    paths are localized (`/de/reisen`, `/de/kontakt`, …).
+ * 2. Everything else — locale routing. German is served at the root (`/`,
+ *    `/reisen`, `/kontakt`, …), English under `/en`.
  */
 export default function proxy(request: NextRequest): NextResponse {
   const { pathname } = request.nextUrl;

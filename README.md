@@ -26,7 +26,7 @@ npm install
 cp .env.example .env.local     # then fill MONGODB_URI and AUTH_SECRET
 npm run create-admin -- --email you@example.com --name "Your Name"
 npm run seed                   # optional: sample settings, social links and trips
-npm run dev                    # http://localhost:4500 → /de
+npm run dev                    # http://localhost:4500 (German at /, English at /en)
 ```
 
 `create-admin` prints a generated password once if `ADMIN_PASSWORD` is unset. Store it — it
@@ -83,7 +83,7 @@ architectural decision changes, update it in the same commit.
 
 ## Rules that bite
 
-**Link with route keys, not strings.** German URLs differ from English ones (`/de/reisen` vs
+**Link with route keys, not strings.** German URLs differ from English ones (`/reisen` vs
 `/en/trips`). Use the typed `Link` from `@/i18n/navigation` with the internal key
 (`href="/trips"`, `{ pathname: '/trips/[slug]', params }`) and the right URL is produced for
 each language.

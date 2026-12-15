@@ -13,7 +13,7 @@ npm install
 cp .env.example .env.local        # fill MONGODB_URI and AUTH_SECRET
 npm run create-admin -- --email you@example.com --name "Your Name"
 npm run seed                      # sample settings, social links and trips
-npm run dev                       # http://localhost:4500 → /de
+npm run dev                       # http://localhost:4500 (German at /, English at /en)
 ```
 
 `npm run seed -- --reset` clears trips, social links and settings first. It never
@@ -27,7 +27,7 @@ Run every row in **both** locales. German is the default and must be checked fir
 
 | # | Check | Expected |
 | --- | --- | --- |
-| P1 | Visit `/` | Redirects to `/de` |
+| P1 | Visit `/` | German home, no redirect; `/de` and `/de/...` redirect permanently (308) to the unprefixed URL |
 | P2 | `/ar` | `<html lang="ar" dir="rtl">`, layout mirrored |
 | P3 | `/en` | `<html lang="en" dir="ltr">` |
 | P4 | Locale switcher on a trip page | Stays on the same trip, keeps any query string |
@@ -111,8 +111,8 @@ re-running after significant UI work:
 
 | # | Check | Expected |
 | --- | --- | --- |
-| R1 | `/ar`, `/ar/trips/<slug>`, `/ar/about` | Permanent redirect to `/de`, `/de/reisen/<slug>`, `/de/ueber-uns` |
-| R2 | Switch language on a trip page | Same trip at `/en/trips/<slug>`; back again to `/de/reisen/<slug>` |
+| R1 | `/ar`, `/ar/trips/<slug>`, `/ar/about` | Permanent redirect to `/`, `/reisen/<slug>`, `/ueber-uns` |
+| R2 | Switch language on a trip page | Same trip at `/en/trips/<slug>`; back again to `/reisen/<slug>` |
 | R3 | View source of any page | `lang` matches; canonical + `hreflang` de, en, x-default |
 | R4 | Submit the enquiry form empty | Summary message, an error under each field, focus on the first one |
 | R5 | Submit with name, phone, consent | Success panel; request appears in `/admin/reservations` as *Neu* |
@@ -134,7 +134,7 @@ re-running after significant UI work:
 | R20 | Switch a part on without values (API or form) | `422` naming each missing field |
 | R21 | Update only the price of a trip | Dates, seats and window unchanged |
 | R22 | Undated trip, status *Abgeschlossen* | Moves to the archive |
-| R23 | `/de/reisen` (all) | Upcoming by date, then trips by arrangement, then past trips |
+| R23 | `/reisen` (all) | Upcoming by date, then trips by arrangement, then past trips |
 
 | R24 | New request with SMTP configured | Office receives "Neue Reservierungsanfrage: …"; Reply-To is the customer |
 | R25 | *Test-E-Mail senden* | Success message naming the address; sample arrives marked "[Test]" |

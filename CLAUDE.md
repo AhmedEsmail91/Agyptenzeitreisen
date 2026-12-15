@@ -172,26 +172,31 @@ same-origin check on mutating methods, catches `AppError`s, and normalises unkno
 ## 10. Internationalisation rules
 
 - Locales: `de` (default) and `en`, configured in `src/i18n/routing.ts`. Routing is prefix-based
-  and **always prefixed**; `/` redirects to `/de`. Browser language detection is off — the
+  with the **`as-needed`** prefix: German, the default, is served at the root (`/`, `/reisen`,
+  `/kontakt`), English under `/en`. Old `/de/...` URLs are permanently redirected (308) to the
+  unprefixed ones in `next.config.ts`. Browser language detection is off — the
   visitor chooses with the language switcher (full words "Deutsch" / "English"), which keeps
   the current page, its parameters and its query.
-- **Pathnames are localised** (`PATHNAMES` in `routing.ts`): `/de/reisen`, `/de/reisen/<slug>`,
-  `/de/reisen/<slug>/anfrage`, `/de/vergangene-reisen`, `/de/ueber-uns`, `/de/kontakt`,
-  `/de/anfrage`; English keeps `/en/trips`, `/en/about`, … . Always link with the typed `Link`
+- **Pathnames are localised** (`PATHNAMES` in `routing.ts`): `/reisen`, `/reisen/<slug>`,
+  `/reisen/<slug>/anfrage`, `/vergangene-reisen`, `/ueber-uns`, `/kontakt`, `/anfrage`;
+  English keeps `/en/trips`, `/en/about`, … . Always link with the typed `Link`
   / `getPathname` from `src/i18n/navigation.ts` using the *internal* key (`'/trips'`,
   `{ pathname: '/trips/[slug]', params }`), never a hand-written localised string.
 - SEO: every public page sets `alternates` via `buildAlternates()` (`src/lib/seo/metadata.ts`):
   canonical plus `hreflang` de/en and `x-default` → German, all absolute on the production
   domain (§32). The sitemap emits the same.
-- Old Arabic URLs (`/ar/...`) are permanently redirected (308) to their German equivalents in
-  `next.config.ts`.
+- Old Arabic URLs (`/ar/...`) are permanently redirected (308) straight to their German
+  equivalents in `next.config.ts`. next-intl's own `Link` alternate headers are off
+  (`alternateLinks: false`): `hreflang` comes only from page metadata, on the canonical domain.
+- Never write a literal `/de/...` path: German has no prefix. Build paths with
+  `localizedPath()` / `canonicalUrl()` or the typed `Link`.
 - UI strings live in `src/messages/{de,en}.json` (identical key sets). No hard-coded
   user-facing copy in components. Public validation errors are returned by the server as
   *keys* and translated in the browser (`reservation.errors.<key>`).
 - Database content is bilingual per document; `pickLocale(value, locale)` resolves it, falling
   back to the other language when one side is empty rather than rendering nothing.
 - Slugs are **shared across locales** — one Latin, kebab-case, unique slug per trip, used by
-  both `/de/reisen/<slug>` and `/en/trips/<slug>`. Generated from the German title (umlauts
+  both `/reisen/<slug>` and `/en/trips/<slug>`. Generated from the German title (umlauts
   spelled out: ä → ae, ß → ss), falling back to English, and editable by the admin.
 - The admin dashboard UI is bilingual (de/en) and **not** locale-prefixed. Staff toggle its
   language with a cookie (`tft_admin_locale`, scoped to `/admin`, set via the Server Action in
@@ -351,7 +356,7 @@ cp .env.example .env.local     # then fill MONGODB_URI and AUTH_SECRET
 npm run create-admin           # provision the first admin user
 npm run seed                   # optional sample settings, social links and trips (de/en)
 npm run migrate:german         # dry run of the Arabic → German migration (§27); add -- --apply
-npm run dev                    # http://localhost:4500  → /de
+npm run dev                    # http://localhost:4500  (German at /, English at /en)
 npm run typecheck
 npm run lint
 npm test                       # node:test unit suites in tests/
@@ -489,7 +494,7 @@ database name are unchanged on purpose, so nobody is logged out and no data is o
   `RESERVATIONS_UNAVAILABLE` (409), `TRIP_NOT_BOOKABLE` (409), `TRIP_NOT_FOUND` (404),
   `RESERVATION_NOT_FOUND` (404), `VALIDATION_ERROR` (422, details are message keys),
   `RATE_LIMITED` (429).
-- **Pages:** `/de/anfrage` (general) and `/de/reisen/<slug>/anfrage` (per trip, `noindex`);
+- **Pages:** `/anfrage` (general) and `/reisen/<slug>/anfrage` (per trip, `noindex`);
   admin `/admin/reservations`.
 - **Settings → Reservierungseinstellungen** (`SiteSettings.reservation`): `mode`
   (`ALWAYS_OPEN` | `SCHEDULED` | `DISABLED`), `days` (ISO 1 = Monday … 7 = Sunday),

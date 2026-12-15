@@ -35,8 +35,8 @@ export function isLocale(value: string): value is Locale {
  * Localized pathnames. The keys are the *internal* routes (the folder names under
  * `src/app/[locale]`); the values are what a visitor sees in the address bar.
  *
- * German gets German, search-friendly URLs (`/de/reisen/…`); English keeps the paths
- * it always had (`/en/trips/…`), so existing English links and rankings survive.
+ * German gets German, search-friendly URLs at the root (`/reisen/…`); English keeps
+ * the paths it always had under `/en` (`/en/trips/…`), so English links survive.
  * Always link with these keys (`<Link href="/trips">`), never with a literal URL.
  */
 export const PATHNAMES = {
@@ -59,11 +59,17 @@ export const routing = defineRouting({
   locales: LOCALES,
   defaultLocale: DEFAULT_LOCALE,
   /**
-   * Always prefix, including the default locale. One canonical URL shape for every
-   * page keeps `hreflang`, the sitemap and the locale switcher unambiguous.
-   * `/` redirects to `/de`.
+   * German, the default, lives at the root (`/`, `/reisen`, `/kontakt`); English is
+   * prefixed (`/en`, `/en/trips`). Old `/de/...` URLs are permanently redirected to the
+   * unprefixed ones in `next.config.ts` (next-intl itself would only send a 307).
    */
-  localePrefix: 'always',
+  localePrefix: 'as-needed',
+  /**
+   * next-intl would also send `Link: …; rel="alternate"` headers built from the
+   * request's own host (a Vercel preview, an old domain). The pages already declare
+   * `hreflang` on the canonical domain (`buildAlternates`), so one source is enough.
+   */
+  alternateLinks: false,
   /** German is always served at the root, whatever the browser's language. */
   localeDetection: false,
   pathnames: PATHNAMES,

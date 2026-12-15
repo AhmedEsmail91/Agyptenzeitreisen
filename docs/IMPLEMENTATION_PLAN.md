@@ -304,6 +304,13 @@ locale-correct.
       390 px; cards with portrait/panorama/small photos; admin advice; login logo)
 - [ ] Verify the header, footer, homepage and trip page against a running MongoDB
 
+## PHASE 18 — German at the root URL — `DONE`
+
+- [x] `localePrefix: 'as-needed'`: German at `/`, `/reisen`, …; English at `/en/...`
+- [x] Permanent redirects `/de/*` → `/*`; `/ar/*` straight to the unprefixed German pages
+- [x] Hardcoded `/de` links (admin "view site", admin trip preview, notification e-mail) built from routing
+- [x] Verified: every route, redirects with query strings, canonical/hreflang, sitemap, language switch both ways
+
 ---
 
 ## Deliberately out of scope

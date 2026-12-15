@@ -6,7 +6,7 @@ import { routing } from './routing';
  * Locale-aware replacements for `next/link` and the navigation hooks.
  * Always import `Link`, `redirect`, `usePathname` and `useRouter` from here on the
  * public site: they translate the internal route keys of `PATHNAMES` into the
- * visitor's language (`/trips` → `/de/reisen`) and add the locale prefix.
+ * visitor's language (`/trips` → `/reisen`) and add the locale prefix.
  *
  * Dynamic routes take an object: `{ pathname: '/trips/[slug]', params: { slug } }`.
  */

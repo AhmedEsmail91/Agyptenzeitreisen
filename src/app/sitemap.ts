@@ -8,7 +8,7 @@ import { listIndexableTrips } from '@/modules/trips/trip.service';
 const STATIC_ROUTES: AppHref[] = ['/', '/trips', '/previous-trips', '/about', '/contact', '/enquiry'];
 
 /**
- * Both languages for every page, each under its own localized URL (`/de/reisen`,
+ * Both languages for every page, each under its own localized URL (`/reisen`,
  * `/en/trips`) and cross-linked with `hreflang` alternates so a search engine can
  * serve the right language rather than guessing.
  */
