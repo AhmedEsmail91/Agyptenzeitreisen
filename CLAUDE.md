@@ -181,7 +181,8 @@ same-origin check on mutating methods, catches `AppError`s, and normalises unkno
   / `getPathname` from `src/i18n/navigation.ts` using the *internal* key (`'/trips'`,
   `{ pathname: '/trips/[slug]', params }`), never a hand-written localised string.
 - SEO: every public page sets `alternates` via `buildAlternates()` (`src/lib/seo/metadata.ts`):
-  canonical plus `hreflang` de/en and `x-default` → German. The sitemap emits the same.
+  canonical plus `hreflang` de/en and `x-default` → German, all absolute on the production
+  domain (§32). The sitemap emits the same.
 - Old Arabic URLs (`/ar/...`) are permanently redirected (308) to their German equivalents in
   `next.config.ts`.
 - UI strings live in `src/messages/{de,en}.json` (identical key sets). No hard-coded
@@ -578,6 +579,25 @@ Price is always required.
   `onDark` on `secondary` surfaces and `decorative` when the name is written beside it.
 
 <!-- BEGIN:nextjs-agent-rules -->
+
+## 32. Canonical domain and SEO URLs
+
+- The official domain is **`CANONICAL_ORIGIN = 'https://agyptenzeitreisen.de'`** in
+  `src/config/site.ts` — the single source for every URL meant for search engines: canonical
+  tags, `hreflang`, `metadataBase` (Open Graph image), JSON-LD, `sitemap.xml`, `robots.txt`.
+  Build them only with `canonicalUrl(href, locale)` / `absoluteUrl(path)` /
+  `hreflangAlternates(href)` from `src/lib/seo/metadata.ts`; never concatenate a host.
+- It is **not** read from the environment, on purpose: the old domain reached the sitemap
+  because SEO used `APP_URL` (`NEXT_PUBLIC_APP_URL`, with the previous deployment domain as a
+  hardcoded fallback). Vercel previews therefore canonicalise to production — intended.
+- `APP_URL` (`NEXT_PUBLIC_APP_URL`, falling back to `CANONICAL_ORIGIN`) is only the running
+  deployment's own origin, for the same-origin check. Set it to the production domain on Vercel.
+- The sitemap lists `listIndexableTrips()`: published, not draft, not cancelled, valid slug.
+  Cancelled trip pages render with `noindex, follow`; drafts and unpublished trips 404. A test
+  trip that is *published* is a content problem — unpublish or delete it in the dashboard and
+  it leaves the sitemap on the next request.
+- No `og:url` is set at layout level (it would be inherited by every page); crawlers use the
+  canonical. `tests/seo-domain.test.ts` fails if the retired domain reappears in `src/`.
 
 # This is NOT the Next.js you know
 
