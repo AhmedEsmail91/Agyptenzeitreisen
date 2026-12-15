@@ -21,7 +21,11 @@ import type { SiteSettings } from '@/modules/settings/settings.types';
  * 1. A slim service bar — the phone number, written out and clickable, and the
  *    language choice. Older visitors often prefer to call, so the number is never
  *    more than a glance away.
- * 2. The brand, five plain navigation links and one clear call to action.
+ * 2. The brand (the logo with the company name under it and the slogan from the
+ *    settings below that), five plain navigation links and one compact call to action.
+ *
+ * The full navigation shows from 1024px (`lg`), so ordinary laptop screens get it
+ * rather than the phone drawer; links and the button are kept compact to fit.
  *
  * A Server Component; only the drawer, the active-link marker and the language
  * switcher are client components. CLAUDE.md §14.
@@ -39,7 +43,8 @@ export async function SiteHeader({
   ]);
 
   const companyName = pickLocale(settings.companyName, locale) || SITE.name;
-  const tagline = pickLocale(settings.tagline, locale);
+  // The slogan is edited under Settings; the built-in line stands in while it is empty.
+  const tagline = pickLocale(settings.tagline, locale) || tCommon('brandTagline');
   const phone = settings.contactPhone || settings.whatsappNumber;
 
   const navItems = MAIN_NAV.map((item) => ({ href: item.href, label: t(item.labelKey) }));
@@ -68,32 +73,33 @@ export async function SiteHeader({
       </div>
 
       <Container>
-        <div className="flex min-h-20 items-center justify-between gap-4 py-2">
-          <Link
-            href="/"
-            className="flex min-w-0 shrink items-center gap-3 rounded-md py-1"
-          >
-            <Logo companyName={companyName} decorative height={44} priority />
-            <span className="flex min-w-0 flex-col">
-              <span className="truncate font-display text-h3 font-semibold leading-tight text-secondary">
-                {companyName}
-              </span>
-              {tagline ? (
-                <span className="hidden truncate text-caption text-ink-soft sm:block xl:hidden 2xl:block">{tagline}</span>
-              ) : null}
+        <div className="flex items-center justify-between gap-2 py-2 sm:gap-3 lg:gap-2 xl:gap-4">
+          <Link href="/" className="flex shrink-0 flex-col items-center gap-1 rounded-md py-1">
+            <Logo
+              variant="compact"
+              companyName={companyName}
+              priority
+              sizeClassName="h-12 w-auto sm:h-14 xl:h-16"
+            />
+            {/* Edited in the dashboard, so any length: balanced lines, at most two. */}
+            <span className="hidden max-w-[19rem] text-center text-caption leading-snug text-ink-soft sm:block xl:max-w-sm">
+              <span className="u-clamp-2 text-balance">{tagline}</span>
             </span>
           </Link>
 
-          <nav aria-label={t('mainLabel')} className="hidden items-center gap-1 xl:flex">
+          <nav aria-label={t('mainLabel')} className="hidden items-center lg:flex xl:gap-1">
             {navItems.map((item) => (
               <NavLink key={item.href} href={item.href} label={item.label} />
             ))}
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
-            <Button as={Link} href="/enquiry" variant="primary" className="hidden sm:inline-flex">
-              {t('bookNow')}
-            </Button>
+            {/* The wrapper decides visibility: the button's own `inline-flex` would beat `hidden`. */}
+            <span className="hidden sm:block">
+              <Button as={Link} href="/enquiry" variant="primary" size="sm" className="whitespace-nowrap">
+                {t('bookNow')}
+              </Button>
+            </span>
 
             <MobileMenu items={navItems} companyName={companyName} phone={phone} />
           </div>

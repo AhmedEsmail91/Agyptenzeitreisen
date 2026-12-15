@@ -55,7 +55,7 @@ export function MobileMenu({
   }, [open]);
 
   const overlay = (
-    <div className="fixed inset-0 z-100 xl:hidden">
+    <div className="fixed inset-0 z-100 lg:hidden">
       <button
         type="button"
         aria-label={t('close')}
@@ -71,10 +71,7 @@ export function MobileMenu({
         className="absolute inset-y-0 end-0 flex w-[min(24rem,92vw)] flex-col bg-surface shadow-lifted"
       >
         <div className="flex items-center justify-between gap-3 border-b border-sand px-5 py-4">
-          <span className="flex min-w-0 items-center gap-3">
-            <Logo companyName={companyName} decorative height={34} />
-            <span className="truncate font-display text-body-lg font-semibold text-secondary">{companyName}</span>
-          </span>
+          <Logo variant="compact" companyName={companyName} height={48} />
 
           <button
             type="button"
@@ -126,7 +123,7 @@ export function MobileMenu({
         onClick={() => setOpen(true)}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="flex min-h-12 items-center gap-2 rounded-md border border-sand px-3 text-body font-semibold text-secondary transition-colors duration-150 hover:bg-surface-sunk xl:hidden"
+        className="flex min-h-12 items-center gap-2 rounded-md border border-sand px-3 text-body font-semibold text-secondary transition-colors duration-150 hover:bg-surface-sunk lg:hidden"
       >
         <Icon name="menu" size={22} />
         {t('menu')}

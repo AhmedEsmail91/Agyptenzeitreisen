@@ -51,7 +51,7 @@ export async function ContactCta({
           ) : null}
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
-            <Button as={Link} href="/enquiry" variant="primary" size="lg">
+            <Button as={Link} href="/enquiry" variant="primary" size="lg" className="focus-visible:outline-cream!">
               <Icon name="mail" size={22} />
               {t('enquiry')}
             </Button>

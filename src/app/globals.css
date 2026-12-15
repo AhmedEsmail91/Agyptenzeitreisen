@@ -6,53 +6,53 @@
    travellers, so contrast, type size and calm layouts come before decoration.
    See docs/BRAND_ANALYSIS.md for the derivation and CLAUDE.md §12–13 for the rules.
 
-   Palette: primary copper #b1652a + secondary night blue #243556, with tints and
-   neutrals blended from the two. Never write a hex literal in a component.
+   Palette: primary orange #fe5b02 + secondary navy #042370 (the logo's two colours),
+   with tints and neutrals blended from the two. Never write a hex literal in a
+   component.
    ========================================================================== */
 
 @theme {
   /* --- Brand ------------------------------------------------------------ */
   /*
-   * Two brand colours, used together: a deep night-blue `secondary` that carries
-   * structure (headings, header band, footer band, secondary buttons) and a warm
-   * copper `primary` that carries action (reservation buttons, links on hover,
-   * accents). Every neutral below is mixed from the two, so the greys lean warm
-   * toward the copper and the dark text leans cool toward the blue.
+   * Two brand colours, used together as in the logo: a deep navy `secondary` that
+   * carries structure (headings, dark bands, secondary buttons) and a bright orange
+   * `primary` that carries action (reservation buttons, accents, rules). Every
+   * neutral below is mixed from the two.
    */
 
-  /* Copper — the call to action. White bold text on it at ≥19px meets WCAG AA
-     large-text contrast (4.41:1); small text uses `primary-dark`. */
-  --color-primary: #b1652a;
-  /* Deeper copper: hover state and copper text on light surfaces (6.6:1 on white). */
-  --color-primary-dark: #8e4c1d;
-  /* Light copper: text and icons on the blue bands only (6.0:1 on secondary). */
-  --color-primary-light: #e8a96c;
-  /* Soft copper: decoration only — icons, rules, card frames. */
-  --color-primary-muted: #cf9566;
+  /* Orange — the call to action. Too light for white text (3.1:1), so text ON it is
+     navy (4.5:1, AA at any size). Orange text on white uses `primary-dark`. */
+  --color-primary: #fe5b02;
+  /* Burnt orange: orange text and icons on light surfaces (5.6:1 on white). */
+  --color-primary-dark: #b83f00;
+  /* Light orange: text and icons on the navy bands only (6.8:1 on secondary). */
+  --color-primary-light: #ff9a5f;
+  /* Soft orange: decoration only — rules, frames, icons. */
+  --color-primary-muted: #f9a46f;
 
-  /* Night blue — structure and headings. 12.2:1 on white. */
-  --color-secondary: #243556;
-  --color-secondary-light: #34497a;
-  --color-secondary-dark: #18243c;
+  /* Navy — structure and headings. 14.2:1 on white. */
+  --color-secondary: #042370;
+  --color-secondary-light: #163a94;
+  --color-secondary-dark: #021a54;
 
-  /* Neutrals mixed from both: a copper-tinted cream and blue-grey sand. */
-  --color-cream: #fbf1e6;
-  --color-sand: #e3dbd3;
-  --color-sand-muted: #8a8489;
+  /* Neutrals mixed from both: an orange-tinted cream and blue-grey sand. */
+  --color-cream: #fff4ec;
+  --color-sand: #e6e1e2;
+  --color-sand-muted: #858292;
 
   /* --- Text ------------------------------------------------------------- */
-  /* Blue-black, 15.3:1 on white. */
-  --color-ink: #1c2538;
-  /* Secondary text, a blue/copper blend — 8.7:1 on white. */
-  --color-ink-soft: #4d4a55;
+  /* Navy-black, 17.9:1 on white. */
+  --color-ink: #0c1631;
+  /* Secondary text, a blue-grey — 8.3:1 on white. */
+  --color-ink-soft: #4a4d5f;
 
   /* --- Surfaces --------------------------------------------------------- */
   --color-page: #ffffff;
   --color-surface: #ffffff;
-  /* Alternating bands: a copper-warm tint and a blue-cool tint of white. */
-  --color-surface-sunk: #f9f5f1;
-  --color-surface-warm: #f6ebe0;
-  --color-surface-cool: #eef1f6;
+  /* Alternating bands: an orange-warm tint and a navy-cool tint of white. */
+  --color-surface-sunk: #faf7f5;
+  --color-surface-warm: #fff1e7;
+  --color-surface-cool: #eef2fb;
 
   /* --- Status ----------------------------------------------------------- */
   --color-success: #2f6d4f;
@@ -105,10 +105,10 @@
   --radius-xl: 22px;
 
   /* --- Depth ------------------------------------------------------------ */
-  --shadow-hairline: 0 1px 2px rgb(28 37 56 / 0.06);
-  --shadow-card: 0 1px 3px rgb(28 37 56 / 0.06), 0 8px 24px rgb(28 37 56 / 0.06);
-  --shadow-lifted: 0 4px 10px rgb(28 37 56 / 0.08), 0 18px 44px rgb(28 37 56 / 0.12);
-  --shadow-inset-sunk: inset 0 1px 2px rgb(28 37 56 / 0.05);
+  --shadow-hairline: 0 1px 2px rgb(12 22 49 / 0.06);
+  --shadow-card: 0 1px 3px rgb(12 22 49 / 0.06), 0 8px 24px rgb(12 22 49 / 0.06);
+  --shadow-lifted: 0 4px 10px rgb(12 22 49 / 0.08), 0 18px 44px rgb(12 22 49 / 0.12);
+  --shadow-inset-sunk: inset 0 1px 2px rgb(12 22 49 / 0.05);
 
   /* --- Motion ----------------------------------------------------------- */
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
@@ -233,15 +233,15 @@
 @utility u-photo-scrim {
   background-image: linear-gradient(
     to top,
-    rgb(24 36 60 / 0.82) 0%,
-    rgb(24 36 60 / 0.5) 45%,
-    rgb(24 36 60 / 0) 100%
+    rgb(2 26 84 / 0.82) 0%,
+    rgb(2 26 84 / 0.5) 45%,
+    rgb(2 26 84 / 0) 100%
   );
 }
 
 /* Copper hairline frame, inset — the offer sheet's card edge. */
 @utility u-accent-frame {
-  box-shadow: inset 0 0 0 1px rgb(177 101 42 / 0.35);
+  box-shadow: inset 0 0 0 1px rgb(254 91 2 / 0.35);
 }
 
 /* Thin copper rule used under section eyebrows and between bands. */
