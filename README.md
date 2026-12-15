@@ -105,7 +105,7 @@ In *Project → Settings → Environment Variables* (Production, and Preview if 
 | --- | --- |
 | `MONGODB_URI` | MongoDB Atlas connection string (in Atlas, allow access from `0.0.0.0/0` — Vercel has no fixed IPs) |
 | `AUTH_SECRET` | 48+ random characters |
-| `NEXT_PUBLIC_APP_URL` | The public address, e.g. `https://www.agyptenzeitreisen.de` (also needed at build time) |
+| `NEXT_PUBLIC_APP_URL` | `https://agyptenzeitreisen.de` — the deployment's own address (security check, links in e-mails). SEO URLs never use it: they come from `CANONICAL_ORIGIN` in `src/config/site.ts` |
 | `SITE_TIMEZONE` | e.g. `Africa/Cairo` or `Europe/Berlin` |
 | `STORAGE_PROVIDER` | `cloudinary` — plus `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | Optional, for e-mail notifications |

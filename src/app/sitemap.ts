@@ -1,10 +1,9 @@
 import type { MetadataRoute } from 'next';
 
-import { APP_URL } from '@/config/site';
 import type { AppHref } from '@/i18n/navigation';
-import { LOCALES, routing } from '@/i18n/routing';
-import { localizedPath } from '@/lib/seo/metadata';
-import { listPublishedTrips } from '@/modules/trips/trip.service';
+import { LOCALES } from '@/i18n/routing';
+import { canonicalUrl, hreflangAlternates } from '@/lib/seo/metadata';
+import { listIndexableTrips } from '@/modules/trips/trip.service';
 
 const STATIC_ROUTES: AppHref[] = ['/', '/trips', '/previous-trips', '/about', '/contact', '/enquiry'];
 
@@ -16,15 +15,9 @@ const STATIC_ROUTES: AppHref[] = ['/', '/trips', '/previous-trips', '/about', '/
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
 
-  const absolute = (href: AppHref, locale: (typeof LOCALES)[number]) =>
-    `${APP_URL}${localizedPath(href, locale)}`;
-
-  const alternatesFor = (href: AppHref) => ({
-    languages: {
-      ...Object.fromEntries(LOCALES.map((locale) => [locale, absolute(href, locale)])),
-      'x-default': absolute(href, routing.defaultLocale),
-    },
-  });
+  // Every URL is on the official domain (CANONICAL_ORIGIN), whatever host serves this.
+  const absolute = canonicalUrl;
+  const alternatesFor = (href: AppHref) => ({ languages: hreflangAlternates(href) });
 
   for (const href of STATIC_ROUTES) {
     for (const locale of LOCALES) {
@@ -43,7 +36,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
    * worth serving, so trips are added on a best-effort basis.
    */
   try {
-    const trips = await listPublishedTrips({ pageSize: 500, sortBy: 'startDate', sortDirection: 'desc' });
+    // Only trips a visitor should find: published, not a draft, not cancelled, valid slug.
+    const trips = await listIndexableTrips();
 
     for (const trip of trips) {
       const href: AppHref = { pathname: '/trips/[slug]', params: { slug: trip.slug } };

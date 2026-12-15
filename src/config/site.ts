@@ -53,8 +53,26 @@ export const SITE = {
   ogImage: '/brand/og-image.png',
 } as const;
 
-export const APP_URL =
-  process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') ?? 'https://aegyptenreisen.techengineers.dev';
+/**
+ * The website's one public, canonical origin — the official production domain.
+ *
+ * Every URL meant for search engines and link previews is built from this and
+ * nothing else: canonical tags, `hreflang` alternates, Open Graph, JSON-LD,
+ * sitemap.xml and robots.txt (via `canonicalUrl()` / `absoluteUrl()` in
+ * `src/lib/seo/metadata.ts`). It is deliberately *not* read from the environment: a
+ * deployment's own address (a Vercel preview, an old domain, localhost) must never
+ * become the canonical one. Change the domain here, in one place. CLAUDE.md §32.
+ */
+export const CANONICAL_ORIGIN = 'https://agyptenzeitreisen.de';
+
+/**
+ * The address this deployment is reached at — *not* for SEO.
+ *
+ * Used where the running server needs its own origin: the same-origin (CSRF) check
+ * accepts it for proxied deployments. Set `NEXT_PUBLIC_APP_URL` per deployment; when
+ * it is unset the production domain is assumed.
+ */
+export const APP_URL = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') || CANONICAL_ORIGIN;
 
 /**
  * Name of the admin session cookie. Referenced by middleware and the auth module.

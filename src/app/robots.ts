@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-import { APP_URL } from '@/config/site';
+import { absoluteUrl } from '@/lib/seo/metadata';
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -12,6 +12,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/admin', '/admin/', '/api/'],
       },
     ],
-    sitemap: `${APP_URL}/sitemap.xml`,
+    sitemap: absoluteUrl('/sitemap.xml'),
   };
 }
