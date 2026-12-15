@@ -6,15 +6,17 @@ import { cn } from '@/lib/utils/cn';
 /**
  * The brand logo.
  *
- * Two forms, both from `SITE.logo` (CLAUDE.md §24):
- * - `mark`: the eyes and the ankh alone. Used at small sizes (header, menus, admin),
- *   always beside the company name set in type, because the logo's own lettering
- *   would be too small to read there.
- * - `full`: the complete logo with "Ägypten Zeitreisen", where it is large enough to
- *   read (footer, about page, hero).
+ * Three forms, all from `SITE.logo` (CLAUDE.md §33):
+ * - `mark`: the eyes and the ankh alone, for small spaces beside the company name set
+ *   in type (mobile menu, admin).
+ * - `compact`: the name under smaller symbols, so the lettering stays readable at
+ *   header size.
+ * - `full`: the complete logo with "Ägypten Zeitreisen", where it is shown large
+ *   (footer, about page, hero).
  *
- * `onDark` swaps in the cream / light-copper artwork for night-blue surfaces. The
- * image keeps its file's aspect ratio: only the height is chosen, never both sides.
+ * `onDark` swaps in the artwork made for navy surfaces. The image keeps its file's
+ * aspect ratio: only the height is chosen, never both sides. Pass `sizeClassName`
+ * (e.g. `h-12 w-auto lg:h-16`) instead of a fixed size to vary it by breakpoint.
  *
  * Without a configured logo it renders a neutral placeholder pictogram.
  */
@@ -25,16 +27,19 @@ export function Logo({
   companyName,
   decorative = false,
   className,
+  sizeClassName,
   priority = false,
 }: {
   /** Rendered height in CSS pixels; the width follows from the file. */
   height?: number;
-  variant?: 'mark' | 'full';
+  variant?: 'mark' | 'compact' | 'full';
   onDark?: boolean;
   companyName: string;
   /** Set when the company name is written right beside the logo, so it is not read twice. */
   decorative?: boolean;
   className?: string;
+  /** Responsive height classes; replaces the fixed `height` box. Must keep `w-auto`. */
+  sizeClassName?: string;
   priority?: boolean;
 }) {
   if (SITE.logo) {
@@ -47,8 +52,8 @@ export function Logo({
         width={width}
         height={height}
         priority={priority}
-        className={cn('shrink-0 object-contain', className)}
-        style={{ width, height }}
+        className={cn('shrink-0 object-contain', sizeClassName, className)}
+        style={sizeClassName ? undefined : { width, height }}
       />
     );
   }

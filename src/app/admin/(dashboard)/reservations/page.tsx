@@ -70,7 +70,7 @@ export default async function AdminReservationsPage({ searchParams }: Reservatio
             <span
               className={cn(
                 'u-numeric rounded-sm px-1.5 text-caption',
-                filter.active ? 'bg-white/15' : filter.key === 'NEW' && filter.count > 0 ? 'bg-primary text-white' : 'bg-surface-sunk',
+                filter.active ? 'bg-white/15' : filter.key === 'NEW' && filter.count > 0 ? 'bg-primary text-secondary' : 'bg-surface-sunk',
               )}
             >
               {filter.count}

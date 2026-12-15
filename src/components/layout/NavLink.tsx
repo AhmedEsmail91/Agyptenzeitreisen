@@ -47,7 +47,8 @@ export function NavLink({
       href={href}
       aria-current={isActive ? 'page' : undefined}
       className={cn(
-        'whitespace-nowrap rounded-md px-3 py-2 text-body font-semibold transition-colors duration-150',
+        // Compact at 1024px so the full navigation fits ordinary laptop screens.
+        'whitespace-nowrap rounded-md px-1.5 py-2 text-body-sm font-semibold transition-colors duration-150 xl:px-3 xl:text-body',
         'underline-offset-8 decoration-2',
         isActive ? 'text-secondary underline decoration-primary-dark' : 'text-ink hover:text-secondary hover:underline hover:decoration-sand-muted',
       )}
