@@ -43,5 +43,5 @@ export const config = {
    * Run on application routes only. Excludes API routes (they authenticate
    * themselves), Next.js internals, and any path containing a dot (static files).
    */
-  matcher: ['/', '/((?!api|_next|_vercel|.*\\..*).*)'],
+  matcher: ['/', '/((?!api|_next|_vercel|.*\\..*).*)'], // Match all paths except API routes, Next.js internals, and static files
 };

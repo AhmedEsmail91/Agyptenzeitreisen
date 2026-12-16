@@ -155,27 +155,37 @@ export function BilingualListField({
 }) {
   const t = useTranslations('admin.bilingualField');
 
-  const asText: Localized = {
+  // The text exactly as typed, empty lines included. The form only receives the cleaned list.
+  const [text, setText] = useState<Localized>(() => ({
     de: value.de.join('\n'),
     en: value.en.join('\n'),
-  };
+  }));
+
+  // If the list is replaced from outside (e.g. after saving), show the new list.
+  const sameAsTyped =
+    sameItems(splitLines(text.de), value.de) && sameItems(splitLines(text.en), value.en);
+  if (!sameAsTyped) {
+    setText({ de: value.de.join('\n'), en: value.en.join('\n') });
+  }
 
   return (
     <BilingualField
       label={label}
-      value={asText}
+      value={text}
       multiline
       rows={5}
       hint={hint ?? t('oneItemPerLine')}
       placeholder={placeholder}
-      onChange={(next) =>
-        onChange({
-          de: splitLines(next.de),
-          en: splitLines(next.en),
-        })
-      }
+      onChange={(next) => {
+        setText(next);
+        onChange({ de: splitLines(next.de), en: splitLines(next.en) });
+      }}
     />
   );
+}
+
+function sameItems(a: string[], b: string[]): boolean {
+  return a.length === b.length && a.every((item, index) => item === b[index]);
 }
 
 function splitLines(text: string): string[] {
