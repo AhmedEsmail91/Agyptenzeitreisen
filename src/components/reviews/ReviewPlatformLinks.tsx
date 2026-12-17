@@ -4,7 +4,16 @@ import { Icon } from '@/components/ui/Icon';
 import type { Locale } from '@/i18n/routing';
 import { cn } from '@/lib/utils/cn';
 import type { ReviewPlatform } from '@/modules/settings/review-platforms';
+import Image from 'next/image';
 
+/**
+ * Official, unmodified logos from each platform's brand kit (public/brand/partners).
+ * A platform without an entry keeps the neutral star icon.
+ */
+const PLATFORM_LOGO: Partial<Record<ReviewPlatform, { src: string; width: number; height: number }>> = {
+  tripadvisor: { src: '/brand/partners/tripadvisor.svg', width: 512, height:112 },
+  holidaycheck: { src: '/brand/partners/holidaycheck.svg', width: 512, height: 112 },
+};
 export type VisibleReviewPlatform = { platform: ReviewPlatform; name: string; url: string };
 
 /**
@@ -55,13 +64,32 @@ export async function ReviewPlatformLinks({
             <span
               aria-hidden
               className={cn(
-                'flex shrink-0 items-center justify-center rounded-full bg-surface-warm text-primary-dark',
-                variant === 'cards' ? 'size-12' : 'size-9',
+                'relative flex shrink-0 items-center justify-center p-0 overflow-hidden bg-surface h-11 w-14',
+                
               )}
             >
-              <Icon name="star" size={variant === 'cards' ? 24 : 18} />
+            {PLATFORM_LOGO[platform] ? (
+              <Image
+                src={PLATFORM_LOGO[platform].src}
+                width={PLATFORM_LOGO[platform].width}
+                height={PLATFORM_LOGO[platform].height}
+                alt=""
+                aria-hidden
+                unoptimized
+                className={cn('w-auto shrink-0', variant === 'cards' ? 'h-8' : 'h-6')}
+              />
+            ) : (
+              <span
+                aria-hidden
+                className={cn(
+                  'flex shrink-0 items-center justify-center rounded-full bg-surface-warm text-primary-dark',
+                  variant === 'cards' ? 'size-12' : 'size-9',
+                )}
+              >
+                <Icon name="star" size={variant === 'cards' ? 24 : 18} />
+              </span>
+            )}
             </span>
-
             <span className="min-w-0 flex-1">
               <span className={cn('block font-bold', variant === 'cards' ? 'text-h3' : 'text-body')}>{name}</span>
               {variant === 'cards' ? (
