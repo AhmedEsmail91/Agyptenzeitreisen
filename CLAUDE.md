@@ -460,7 +460,7 @@ delivered. They were verified against a real MongoDB and a real browser; see
 `docs/IMPLEMENTATION_PLAN.md` (the authoritative status board) and `docs/TESTING.md`.
 
 Open items: browser end-to-end automation, the logo's original artwork (the current one is
-redrawn from a business card, §33), and German
+traced from a screenshot of it, §33), and German
 translations of any Arabic-only content reported by the migration.
 
 ## 26. Future planned work
@@ -583,9 +583,10 @@ Price is always required.
   header), `agyptenzeitreisen-mark.svg` (eyes and ankh only), each with a `-light` variant for
   navy surfaces, and `agyptenzeitreisen-logo.png` (2000 px raster for JSON-LD and e-mail).
   Configured in `SITE.logo` (`src/config/site.ts`); `src/app/icon.svg` is the orange ankh on navy.
-- Redrawn as a vector following the company's reference artwork: orange eyes, a navy ankh,
-  "ÄGYPTEN" in navy and "ZEITREISEN" in orange (on navy: the ankh and "ÄGYPTEN" turn `cream`).
-  The lettering is Cinzel Bold converted to outlines.
+- Eyes and ankh are traced as vectors from the company's artwork: orange eyes, a navy ankh. The
+  name is one word, "ÄgyptenZeitreisen" (large Ä and Z, small capitals between): "Ägypten" in
+  navy, "Zeitreisen" in orange (on navy: the ankh and "Ägypten" turn `cream`). The lettering is
+  Cinzel Bold converted to outlines.
 - `<Logo>` variants: `compact` in the header and the mobile menu (the name under the symbols,
   large enough to read); `full` where it is shown large (footer, about page, hero fallback);
   `mark` (default) in tight spots on navy (admin sidebar, login), beside the name in type.

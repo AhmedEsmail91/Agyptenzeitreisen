@@ -2,9 +2,10 @@
 
 ## The Agyptenzeitreisen logo
 
-Redrawn as vectors from the company's artwork in its two colours (CLAUDE.md §13, §33). The eyes
-are mirror images, the lettering is set in Cinzel Bold and converted to outlines, so no font is
-needed to display it.
+The eyes and the ankh are traced as vectors from the company's artwork, in its two colours
+(CLAUDE.md §13, §33). The name is written as one word, "ÄgyptenZeitreisen", set in Cinzel Bold
+(large Ä and Z, the rest in small capitals) and converted to outlines, so no font is needed to
+display it.
 
 | File | Use |
 | --- | --- |
@@ -14,10 +15,10 @@ needed to display it.
 | `agyptenzeitreisen-logo-compact-light.svg` | Compact logo for navy backgrounds |
 | `agyptenzeitreisen-mark.svg` | Eyes and ankh only, beside the company name in type |
 | `agyptenzeitreisen-mark-light.svg` | Mark for navy backgrounds (admin sidebar, login) |
-| `agyptenzeitreisen-logo.png` | 2000 × 893 transparent PNG of the full logo (JSON-LD, e-mail, documents) |
+| `agyptenzeitreisen-logo.png` | 2000 × 883 transparent PNG of the full logo (JSON-LD, e-mail, documents) |
 
-Colours, after the company's reference artwork: eyes and "ZEITREISEN" `primary #fe5b02`, ankh and
-"ÄGYPTEN" `secondary #042370`; on navy the ankh and "ÄGYPTEN" turn `cream #fff4ec`. The
+Colours, after the company's reference artwork: eyes and "Zeitreisen" `primary #fe5b02`, ankh and
+"Ägypten" `secondary #042370`; on navy the ankh and "Ägypten" turn `cream #fff4ec`. The
 favicon (`src/app/icon.svg`) is the orange ankh on navy.
 
 The paths and sizes are configured in `SITE.logo` (`src/config/site.ts`). If the original

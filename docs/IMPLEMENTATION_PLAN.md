@@ -326,6 +326,15 @@ locale-correct.
 - [x] Hardcoded `/de` links (admin "view site", admin trip preview, notification e-mail) built from routing
 - [x] Verified: every route, redirects with query strings, canonical/hreflang, sitemap, language switch both ways
 
+## PHASE 21 — Logo revamp — `DONE`
+
+- [x] Eyes and ankh traced from the company's newer artwork (no longer mirrored copies of one eye)
+- [x] Name written as one word, "ÄgyptenZeitreisen", with a large Ä and Z; "Ägypten" navy,
+      "Zeitreisen" orange; full, compact and mark variants, light variants, PNG and favicon re-made
+- [x] Outlines smoothed between their corners (the source is a 613px screenshot), so curves are
+      clean and the eye tips and ankh corners stay sharp
+- [x] `SITE.logo` sizes updated; header checked at 390 and 1024px
+
 ---
 
 ## Deliberately out of scope
