@@ -35,7 +35,7 @@ export async function SiteFooter({
   ]);
 
   const companyName = pickLocale(settings.companyName, locale) || SITE.name;
-  const about = pickLocale(settings.about, locale) || t('about');
+  // const about = pickLocale(settings.about, locale) || t('about');
   const address = pickLocale(settings.address, locale);
   const hours = pickLocale(settings.workingHours, locale);
   const reviewPlatforms = getVisibleReviewPlatforms(settings);
