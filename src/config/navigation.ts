@@ -15,7 +15,7 @@ export type NavItem = { href: StaticPathname; labelKey: string };
 export const MAIN_NAV: NavItem[] = [
   { href: '/', labelKey: 'home' },
   { href: '/trips', labelKey: 'trips' },
-  { href: '/previous-trips', labelKey: 'previousTrips' },
+  // { href: '/previous-trips', labelKey: 'previousTrips' },
   { href: '/about', labelKey: 'about' },
   { href: '/contact', labelKey: 'contact' },
 ];
